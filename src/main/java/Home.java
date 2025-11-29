@@ -23,28 +23,32 @@ public class Home {
         graphics.setBackgroundColor(TextColor.Factory.fromString("#000000"));
         graphics.fill(' ');
 
+        graphics.setBackgroundColor(TextColor.ANSI.BLACK);
+        graphics.setForegroundColor(TextColor.ANSI.WHITE);
+        graphics.putString(42,8,"MENU PRINCIPAL");
+
         // Set buttons
         for (int i =  0; i < home_options.size(); i++){
-            int y = 7 + 7 * i;
+            int y = 12 + 3 * i;
             if(i == select_index){
-                selected_button(graphics,home_options.get(i),40,y);
+                selected_button(graphics,home_options.get(i),45,y);
             }
             else{
-                normal_button();
+                normal_button(graphics,home_options.get(i),45,y);
             }
         }
-
-
     }
 
     private void selected_button(TextGraphics graphics,String s, int x, int y){
         graphics.setBackgroundColor(TextColor.ANSI.GREEN);
-        graphics.setForegroundColor(TextColor.ANSI.WHITE);
+        graphics.setForegroundColor(TextColor.ANSI.BLACK);
         graphics.putString(x,y,s);
     }
 
-    private void normal_button(){
-
+    private void normal_button(TextGraphics graphics,String s, int x, int y){
+        graphics.setBackgroundColor(TextColor.ANSI.BLACK);
+        graphics.setForegroundColor(TextColor.ANSI.WHITE);
+        graphics.putString(x,y,s);
     }
 
     public void moveUp(){
