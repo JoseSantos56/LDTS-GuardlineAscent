@@ -1,4 +1,5 @@
 import com.googlecode.lanterna.TerminalSize;
+import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
@@ -32,6 +33,15 @@ public class Game {
         while(true){
             try {
                 draw();
+                com.googlecode.lanterna.input.KeyStroke key = screen.readInput();
+                if (key.getKeyType() == KeyType.EOF){
+                    screen.close();
+                    break;
+                }
+                if(key.getKeyType() == KeyType.Character && key.getCharacter() == 'q'){
+                    screen.close();
+                    break;
+                }
             }
             catch (IOException e){
                 e.printStackTrace();
