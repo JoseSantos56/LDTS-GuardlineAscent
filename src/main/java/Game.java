@@ -9,8 +9,7 @@ import java.io.IOException;
 
 public class Game {
     private Screen screen;
-
-
+    private Home home;
     public Game() {
         try {
             // Terminal set up
@@ -22,6 +21,7 @@ public class Game {
             screen.setCursorPosition(null);
             screen.startScreen();
             screen.doResizeIfNecessary();
+            home = new Home();
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -34,11 +34,8 @@ public class Game {
             try {
                 draw();
                 com.googlecode.lanterna.input.KeyStroke key = screen.readInput();
+                processKey(key);
                 if (key.getKeyType() == KeyType.EOF){
-                    screen.close();
-                    break;
-                }
-                if(key.getKeyType() == KeyType.Character && key.getCharacter() == 'q'){
                     screen.close();
                     break;
                 }
@@ -47,12 +44,27 @@ public class Game {
                 e.printStackTrace();
             }
         }
-
     }
+
+    private void processKey(com.googlecode.lanterna.input.KeyStroke key){
+        switch (key.getKeyType()) {
+            case ArrowUp    -> home.moveUp();
+            case ArrowDown  -> home.moveDown();
+//            case Enter      -> selectOption(home.getSelect_index());
+        }
+    }
+
+//    private void selectOption(int select_index){
+//        switch (select_index){
+//            case 0  ->  Start();  // Start game classe
+//            case 1  ->  Settings();  // Settings classe
+//            case 2  ->  Exit();  // Exit button classe
+//        }
+//    }
 
     private void draw() throws IOException{
         screen.clear();
-        screen.newTextGraphics();
+        home.draw(screen.newTextGraphics());
         screen.refresh();
     }
 }
