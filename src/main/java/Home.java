@@ -1,10 +1,11 @@
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
-import java.io.IOException;
+import com.googlecode.lanterna.input.KeyStroke;
+
 import java.util.ArrayList;
 import java.util.List;
 
-public class Home {
+public class Home extends GameScreen {
     private List<String> home_options;
     private int select_index;
     public Home() {
@@ -15,9 +16,16 @@ public class Home {
         home_options.add("Exit");
         select_index = 0;
     }
+    @Override
+    public void processKey(KeyStroke key){
+        switch (key.getKeyType()) {
+            case ArrowUp    -> this.moveUp();
+            case ArrowDown  -> this.moveDown();
+        }
+    }
 
-
-    public void draw(TextGraphics graphics) throws IOException {
+    @Override
+    public void draw(TextGraphics graphics){
 
         // Background colour
         graphics.setBackgroundColor(TextColor.Factory.fromString("#000000"));

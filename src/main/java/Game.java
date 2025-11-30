@@ -1,4 +1,5 @@
 import com.googlecode.lanterna.TerminalSize;
+import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
@@ -9,7 +10,7 @@ import java.io.IOException;
 
 public class Game {
     private Screen screen;
-    private Home home;
+    private GameScreen currentScreen;
     public Game() {
         try {
             // Terminal set up
@@ -21,19 +22,42 @@ public class Game {
             screen.setCursorPosition(null);
             screen.startScreen();
             screen.doResizeIfNecessary();
-            home = new Home();
+            currentScreen = new Home();
 
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
+    private void processKey(KeyStroke key){
+        if (currentScreen instanceof Home && key.getKeyType() == KeyType.Enter) {
+            switch (((Home) currentScreen).getSelect_index()) {
+              //  case 0 -> Start();  // Start game classe (Chama um função como o start que depois entra na classe arena (onde decorre o jogo))  !! PARA TROCAR DE SCREEN USAR setScreen
+              //  case 1 -> Settings();  // Settings classe (Chama um função como o exit que depois entra na classe settings)
+                case 2 -> Exit();  // Exit button
+            }
+        }
+        else{
+            currentScreen.processKey(key);
+        }
+    }
 
+    private void Exit(){
+        try {
+            screen.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void setScreen(GameScreen newScreen){
+        this.currentScreen = newScreen;
+    }
 
     public void run()  {
         while(true){
             try {
                 draw();
-                com.googlecode.lanterna.input.KeyStroke key = screen.readInput();
+                KeyStroke key = screen.readInput();
                 processKey(key);
                 if (key.getKeyType() == KeyType.EOF){
                     screen.close();
@@ -46,25 +70,10 @@ public class Game {
         }
     }
 
-    private void processKey(com.googlecode.lanterna.input.KeyStroke key){
-        switch (key.getKeyType()) {
-            case ArrowUp    -> home.moveUp();
-            case ArrowDown  -> home.moveDown();
-//            case Enter      -> selectOption(home.getSelect_index());
-        }
-    }
-
-//    private void selectOption(int select_index){
-//        switch (select_index){
-//            case 0  ->  Start();  // Start game classe
-//            case 1  ->  Settings();  // Settings classe
-//            case 2  ->  Exit();  // Exit button classe
-//        }
-//    }
 
     private void draw() throws IOException{
         screen.clear();
-        home.draw(screen.newTextGraphics());
+        currentScreen.draw(screen.newTextGraphics());
         screen.refresh();
     }
 }
