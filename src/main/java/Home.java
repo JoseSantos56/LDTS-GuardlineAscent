@@ -6,74 +6,81 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Home extends GameScreen {
-    private List<String> home_options;
-    private int select_index;
-    public Home() {
-        home_options = new ArrayList<>();
+    private List<String> homeOptions;
+    private int selectIndex;
+    private String backgroundColor;
+    private String stringColor;
+    private String highlightColor;
+    public Home(String backgroundColor, String stringColor, String highlightColor) {
+        homeOptions = new ArrayList<>();
         // We can add more if we need
-        home_options.add("Start");
-        home_options.add("Settings");
-        home_options.add("Exit");
-        select_index = 0;
+        homeOptions.add("Start");
+        homeOptions.add("Settings");
+        homeOptions.add("Exit");
+        selectIndex = 0;
+        this.backgroundColor = backgroundColor == null ? "#000000" : backgroundColor;
+        this.stringColor = stringColor == null ? "#FFFFFF" : stringColor;
+        this.highlightColor = highlightColor == null ? "#00FF00" : highlightColor;
     }
+
     @Override
-    public void processKey(KeyStroke key){
+    public void processKey(KeyStroke key) {
         switch (key.getKeyType()) {
-            case ArrowUp    -> this.moveUp();
-            case ArrowDown  -> this.moveDown();
+            case ArrowUp -> this.moveUp();
+            case ArrowDown -> this.moveDown();
         }
     }
 
     @Override
-    public void draw(TextGraphics graphics){
+    public void draw(TextGraphics graphics) {
 
         // Background colour
-        graphics.setBackgroundColor(TextColor.Factory.fromString("#000000"));
+        graphics.setBackgroundColor(TextColor.Factory.fromString(backgroundColor));
         graphics.fill(' ');
 
-        graphics.setBackgroundColor(TextColor.ANSI.BLACK);
-        graphics.setForegroundColor(TextColor.ANSI.WHITE);
-        graphics.putString(42,8,"MENU PRINCIPAL");
+        graphics.setBackgroundColor(TextColor.Factory.fromString(backgroundColor));
+        graphics.setForegroundColor(TextColor.Factory.fromString(stringColor));
+        graphics.putString(44,7,"HOME PAGE");
 
         // Set buttons
-        for (int i =  0; i < home_options.size(); i++){
-            int y = 12 + 3 * i;
-            if(i == select_index){
-                selected_button(graphics,home_options.get(i),45,y);
+        for (int i =  0; i < homeOptions.size(); i++){
+            int y = 13 + 3 * i;
+            if(i == selectIndex){
+                selected_button(graphics,homeOptions.get(i),45,y);
             }
             else{
-                normal_button(graphics,home_options.get(i),45,y);
+                normal_button(graphics,homeOptions.get(i),45,y);
             }
         }
     }
 
     private void selected_button(TextGraphics graphics,String s, int x, int y){
-        graphics.setBackgroundColor(TextColor.ANSI.GREEN);
-        graphics.setForegroundColor(TextColor.ANSI.BLACK);
+        graphics.setBackgroundColor(TextColor.Factory.fromString(highlightColor));
+        graphics.setForegroundColor(TextColor.Factory.fromString(backgroundColor));
         graphics.putString(x,y,s);
     }
 
     private void normal_button(TextGraphics graphics,String s, int x, int y){
-        graphics.setBackgroundColor(TextColor.ANSI.BLACK);
-        graphics.setForegroundColor(TextColor.ANSI.WHITE);
+        graphics.setBackgroundColor(TextColor.Factory.fromString(backgroundColor));
+        graphics.setForegroundColor(TextColor.Factory.fromString(stringColor));
         graphics.putString(x,y,s);
     }
 
     public void moveUp(){
-        if(select_index == 0){
-            select_index = home_options.size() - 1;
+        if(selectIndex == 0) {
+            selectIndex = homeOptions.size() - 1;
         }
-        else select_index--;
+        else selectIndex--;
     }
 
     public void moveDown(){
-        if(select_index == home_options.size() - 1){
-            select_index = 0;
+        if(selectIndex == homeOptions.size() - 1){
+            selectIndex = 0;
         }
-        else select_index++;
+        else selectIndex++;
     }
 
-    public int getSelect_index(){
-        return select_index;
+    public int getSelectIndex() {
+        return selectIndex;
     }
 }

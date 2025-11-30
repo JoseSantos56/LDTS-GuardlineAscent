@@ -11,6 +11,8 @@ import java.io.IOException;
 public class Game {
     private Screen screen;
     private GameScreen currentScreen;
+    private Settings lastSettings;
+
     public Game() {
         try {
             // Terminal set up
@@ -22,58 +24,71 @@ public class Game {
             screen.setCursorPosition(null);
             screen.startScreen();
             screen.doResizeIfNecessary();
-            currentScreen = new Home();
-
+            currentScreen = new Home(null, null, null);
+            lastSettings = new Settings();
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
-    private void processKey(KeyStroke key){
+
+    private boolean processKey(KeyStroke key) {
+        boolean result = true;
         if (currentScreen instanceof Home && key.getKeyType() == KeyType.Enter) {
-            switch (((Home) currentScreen).getSelect_index()) {
-              //  case 0 -> Start();  // Start game classe (Chama um função como o start que depois entra na classe arena (onde decorre o jogo))  !! PARA TROCAR DE SCREEN USAR setScreen
-              //  case 1 -> Settings();  // Settings classe (Chama um função como o exit que depois entra na classe settings)
-                case 2 -> Exit();  // Exit button
+            switch (((Home) currentScreen).getSelectIndex()) {
+                case 0 -> Start();
+                case 1 -> Settings();
+                case 2 -> result = false;
             }
+        } else if (currentScreen instanceof Settings && key.getKeyType() == KeyType.Enter && ((Settings) currentScreen).getSelectIndex() == ((Settings) currentScreen).getHomeOptions().size() - 1) {
+            ((Settings) currentScreen).resetSelectIndex();
+            returnFromSettings((Settings) currentScreen);
         }
-        else{
+        else {
             currentScreen.processKey(key);
         }
+        return result;
     }
 
-    private void Exit(){
-        try {
-            screen.close();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    private void draw() throws IOException {
+        screen.clear();
+        currentScreen.draw(screen.newTextGraphics());
+        screen.refresh();
     }
 
-    private void setScreen(GameScreen newScreen){
+    private void setScreen(GameScreen newScreen) {
         this.currentScreen = newScreen;
     }
 
-    public void run()  {
-        while(true){
+    private void Start() {
+        setScreen(new Arena(lastSettings));
+    }
+
+    private void Settings() {
+        setScreen(lastSettings);
+    }
+
+    private void setLastSettings(Settings settings) {
+        lastSettings = settings;
+    }
+
+    private void returnFromSettings(Settings settings) {
+        setLastSettings(settings);
+        setScreen(new Home(settings.getHomepageBackgroundColor(), settings.getHomepageStringColor(), settings.getHomepageHighlightColor()));
+    }
+
+    public void run() {
+        while (true) {
             try {
                 draw();
                 KeyStroke key = screen.readInput();
-                processKey(key);
-                if (key.getKeyType() == KeyType.EOF){
+                if (key.getKeyType() == KeyType.EOF || (!processKey(key))) {
                     screen.close();
                     break;
                 }
             }
-            catch (IOException e){
+            catch (IOException e) {
                 e.printStackTrace();
             }
         }
-    }
-
-
-    private void draw() throws IOException{
-        screen.clear();
-        currentScreen.draw(screen.newTextGraphics());
-        screen.refresh();
     }
 }
