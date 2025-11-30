@@ -34,6 +34,4 @@ public class HomeTest {
         home.moveDown();
         Assertions.assertEquals(0,home.getSelectIndex());
     }
-
-
 }

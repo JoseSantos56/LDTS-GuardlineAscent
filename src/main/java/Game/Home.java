@@ -17,7 +17,7 @@ public class Home extends GameScreen {
         homeOptions = new ArrayList<>();
         // We can add more if we need
         homeOptions.add("Start");
-        homeOptions.add("Game.Settings");
+        homeOptions.add("Game Settings");
         homeOptions.add("Exit");
         selectIndex = 0;
         this.backgroundColor = backgroundColor == null ? "#000000" : backgroundColor;
