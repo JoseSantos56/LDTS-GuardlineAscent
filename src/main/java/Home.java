@@ -44,7 +44,7 @@ public class Home extends GameScreen {
 
         // Set buttons
         for (int i =  0; i < homeOptions.size(); i++){
-            int y = 13 + 3 * i;
+            int y = 12 + 3 * i;
             if(i == selectIndex){
                 selected_button(graphics,homeOptions.get(i),45,y);
             }
