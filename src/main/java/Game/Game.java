@@ -1,3 +1,5 @@
+package Game;
+
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
@@ -47,6 +49,10 @@ public class Game {
             currentScreen.processKey(key);
         }
         return result;
+    }
+
+    private Screen get_Screen(){
+        return screen;
     }
 
     private void draw() throws IOException {

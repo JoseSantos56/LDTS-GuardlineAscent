@@ -1,3 +1,5 @@
+package Game;
+
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
@@ -18,7 +20,7 @@ public class Settings extends GameScreen {
     private String highlightColor;
     public Settings() {
         homeOptions = new ArrayList<>();
-        homeOptions.add("Change Player Color");
+        homeOptions.add("Change Game.Player Color");
         homeOptions.add("Change Homepage Background Color");
         homeOptions.add("Change Homepage String Color");
         homeOptions.add("Change Homepage Highlight Color");
@@ -168,7 +170,7 @@ public class Settings extends GameScreen {
 
         graphics.setBackgroundColor(TextColor.Factory.fromString(backgroundColor));
         graphics.setForegroundColor(TextColor.Factory.fromString(stringColor));
-        graphics.putString(43,2,"Settings Page");
+        graphics.putString(43,2,"Game.Settings Page");
 
         // Set buttons
         for (int i =  0; i < homeOptions.size(); i++){
