@@ -95,8 +95,9 @@ public class Game {
             String color = ((ColorInput) currentScreen).getColor();
             if (isValidColor(color)) returnFromColorInput(color, ((ColorInput) currentScreen).getIndex());
             else ((ColorInput) currentScreen).printErrorMessage();
-        }
-        else {
+        } else if (currentScreen instanceof Arena && key.getKeyType() == KeyType.Escape) {
+            returnFromArena();
+        } else {
             currentScreen.processKey(key);
         }
         return result;
@@ -113,7 +114,7 @@ public class Game {
     }
 
     private void Start() {
-        setScreen(new Arena(lastSettings));
+        setScreen(new Arena(lastSettings.getPlayerColor()));
     }
 
     private void Settings() {
@@ -126,7 +127,7 @@ public class Game {
 
     private void returnFromSettings(Settings settings) {
         setLastSettings(settings);
-        setScreen(new Home(settings.getHomepageBackgroundColor(), settings.getHomepageStringColor(), settings.getHomepageHighlightColor()));
+        setScreen(new Home(lastSettings.getHomepageBackgroundColor(), lastSettings.getHomepageStringColor(), lastSettings.getHomepageHighlightColor()));
     }
 
     private boolean isValidColor(String color) {
@@ -148,6 +149,10 @@ public class Game {
             }
         }
         setScreen(lastSettings);
+    }
+
+    private void returnFromArena() {
+        setScreen(new Home(lastSettings.getHomepageBackgroundColor(), lastSettings.getHomepageStringColor(), lastSettings.getHomepageHighlightColor()));
     }
 
     public void run() {
