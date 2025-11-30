@@ -132,16 +132,16 @@ public class Settings extends GameScreen {
 
         graphics.setBackgroundColor(TextColor.Factory.fromString(backgroundColor));
         graphics.setForegroundColor(TextColor.Factory.fromString(stringColor));
-        graphics.putString(43,2,"Settings Page");
+        graphics.putString(42,2,"Settings Page");
 
         // Set buttons
         for (int i =  0; i < homeOptions.size(); i++){
             int y = 6 + 3 * i;
             if(i == selectIndex){
-                selected_button(graphics,homeOptions.get(i),40,y);
+                selected_button(graphics,homeOptions.get(i),36,y);
             }
             else{
-                normal_button(graphics,homeOptions.get(i),40,y);
+                normal_button(graphics,homeOptions.get(i),36,y);
             }
         }
     }
