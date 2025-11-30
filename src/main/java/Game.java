@@ -31,6 +31,41 @@ public class Game {
         }
     }
 
+    public void openPlayerColorSelection(Settings settings) {
+        ColorInput colorInput = new ColorInput(settings.getBackgroundColor(), settings.getStringColor(), 0);
+        setScreen(colorInput);
+    }
+
+    public void openHomepageBackgroundColorSelection(Settings settings) {
+        ColorInput colorInput = new ColorInput(settings.getBackgroundColor(), settings.getStringColor(), 1);
+        setScreen(colorInput);
+    }
+
+    public void openHomepageStringColorSelection(Settings settings) {
+        ColorInput colorInput = new ColorInput(settings.getBackgroundColor(), settings.getStringColor(), 2);
+        setScreen(colorInput);
+    }
+
+    public void openHomepageHighlightColorSelection(Settings settings) {
+        ColorInput colorInput = new ColorInput(settings.getBackgroundColor(), settings.getStringColor(), 3);
+        setScreen(colorInput);
+    }
+
+    public void openBackgroundColorSelection(Settings settings) {
+        ColorInput colorInput = new ColorInput(settings.getBackgroundColor(), settings.getStringColor(), 4);
+        setScreen(colorInput);
+    }
+
+    public void openStringColorSelection(Settings settings) {
+        ColorInput colorInput = new ColorInput(settings.getBackgroundColor(), settings.getStringColor(), 5);
+        setScreen(colorInput);
+    }
+
+    public void openHighlightColorSelection(Settings settings) {
+        ColorInput colorInput = new ColorInput(settings.getBackgroundColor(), settings.getStringColor(), 6);
+        setScreen(colorInput);
+    }
+
     private boolean processKey(KeyStroke key) {
         boolean result = true;
         if (currentScreen instanceof Home && key.getKeyType() == KeyType.Enter) {
@@ -39,9 +74,26 @@ public class Game {
                 case 1 -> Settings();
                 case 2 -> result = false;
             }
-        } else if (currentScreen instanceof Settings && key.getKeyType() == KeyType.Enter && ((Settings) currentScreen).getSelectIndex() == ((Settings) currentScreen).getHomeOptions().size() - 1) {
-            ((Settings) currentScreen).resetSelectIndex();
-            returnFromSettings((Settings) currentScreen);
+        } else if (currentScreen instanceof Settings && key.getKeyType() == KeyType.Enter) {
+            switch (((Settings) currentScreen).getSelectIndex()) {
+                case 0 -> openPlayerColorSelection((Settings) currentScreen);
+                case 1 -> openHomepageBackgroundColorSelection((Settings) currentScreen);
+                case 2 -> openHomepageStringColorSelection((Settings) currentScreen);
+                case 3 -> openHomepageHighlightColorSelection((Settings) currentScreen);
+                case 4 -> openBackgroundColorSelection((Settings) currentScreen);
+                case 5 -> openStringColorSelection((Settings) currentScreen);
+                case 6 -> openHighlightColorSelection((Settings) currentScreen);
+                case 7 -> {
+                    ((Settings) currentScreen).resetSelectIndex();
+                    returnFromSettings((Settings) currentScreen);
+                }
+            }
+        } else if (currentScreen instanceof ColorInput && key.getKeyType() == KeyType.Escape) {
+            returnFromColorInput(null, -1);
+        } else if (currentScreen instanceof ColorInput && key.getKeyType() == KeyType.Enter) {
+            String color = ((ColorInput) currentScreen).getColor();
+            if (isValidColor(color)) returnFromColorInput(color, ((ColorInput) currentScreen).getIndex());
+            else ((ColorInput) currentScreen).printErrorMessage();
         }
         else {
             currentScreen.processKey(key);
@@ -74,6 +126,29 @@ public class Game {
     private void returnFromSettings(Settings settings) {
         setLastSettings(settings);
         setScreen(new Home(settings.getHomepageBackgroundColor(), settings.getHomepageStringColor(), settings.getHomepageHighlightColor()));
+    }
+
+    private boolean isValidColor(String color) {
+        if (color == null) return false;
+        if (color.length() != 6) return false;
+        return true;
+    }
+
+    private void returnFromColorInput(String color, int index) {
+        if (color != null) {
+            String symbol = "#";
+            String finalColor = symbol.concat(color);
+            switch (index) {
+                case 0 -> lastSettings.setPlayerColor(finalColor);
+                case 1 -> lastSettings.setHomepageBackgroundColor(finalColor);
+                case 2 -> lastSettings.setHomepageStringColor(finalColor);
+                case 3 -> lastSettings.setHomepageHighlightColor(finalColor);
+                case 4 -> lastSettings.setBackgroundColor(finalColor);
+                case 5 -> lastSettings.setStringColor(finalColor);
+                case 6 -> lastSettings.setHighlightColor(finalColor);
+            }
+        }
+        setScreen(lastSettings);
     }
 
     public void run() {

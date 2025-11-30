@@ -16,6 +16,7 @@ public class Settings extends GameScreen {
     private String backgroundColor;
     private String stringColor;
     private String highlightColor;
+
     public Settings() {
         homeOptions = new ArrayList<>();
         homeOptions.add("Change Player Color");
@@ -58,7 +59,7 @@ public class Settings extends GameScreen {
         return selectIndex;
     }
 
-    private void setPlayerColor(String color) {
+    public void setPlayerColor(String color) {
         playerColor = color;
     }
 
@@ -66,7 +67,7 @@ public class Settings extends GameScreen {
         return playerColor;
     }
 
-    private void setHomepageBackgroundColor(String color) {
+    public void setHomepageBackgroundColor(String color) {
         homepageBackgroundColor = color;
     }
 
@@ -74,7 +75,7 @@ public class Settings extends GameScreen {
         return homepageBackgroundColor;
     }
 
-    private void setHomepageStringColor(String color) {
+    public void setHomepageStringColor(String color) {
         homepageStringColor = color;
     }
 
@@ -82,7 +83,7 @@ public class Settings extends GameScreen {
         return homepageStringColor;
     }
 
-    private void setHomepageHighlightColor(String color) {
+    public void setHomepageHighlightColor(String color) {
         homepageHighlightColor = color;
     }
 
@@ -90,7 +91,7 @@ public class Settings extends GameScreen {
         return homepageHighlightColor;
     }
 
-    private void setBackgroundColor(String color) {
+    public void setBackgroundColor(String color) {
         backgroundColor = color;
     }
 
@@ -98,7 +99,7 @@ public class Settings extends GameScreen {
         return backgroundColor;
     }
 
-    private void setStringColor(String color) {
+    public void setStringColor(String color) {
         stringColor = color;
     }
 
@@ -106,56 +107,15 @@ public class Settings extends GameScreen {
         return stringColor;
     }
 
-    private void setHighlightColor(String color) {
+    public void setHighlightColor(String color) {
         highlightColor = color;
-    }
-
-    public String getHighlightColor() {
-        return highlightColor;
-    }
-
-    public void openPlayerColorSelection() {
-        // vai chamar setPlayerColor() somewhere
-    }
-
-    public void openHomepageBackgroundColorSelection() {
-        // vai chamar setHomepageBackgroundColor() somewhere
-    }
-
-    public void openHomepageStringColorSelection() {
-        // vai chamar setHomepageStringColor() somewhere
-    }
-
-    public void openHomepageHighlightColorSelection() {
-        // vai chamar setHomepageHighlightColor() somewhere
-    }
-
-    public void openBackgroundColorSelection() {
-        // vai chamar setBackgroundColor() somewhere
-    }
-
-    public void openStringColorSelection() {
-        // vai chamar setStringColor() somewhere
-    }
-
-    public void openHighlightColorSelection() {
-        // vai chamar setHighlightColor() somewhere
     }
 
     @Override
     public void processKey(KeyStroke key) {
-        if (key.getKeyType() == KeyType.Enter) {
-            switch (selectIndex) {
-                case 0 -> openPlayerColorSelection();
-                case 1 -> openHomepageBackgroundColorSelection();
-                case 2 -> openHomepageStringColorSelection();
-                case 3 -> openHomepageHighlightColorSelection();
-            }
-        } else {
-            switch (key.getKeyType()) {
-                case ArrowUp -> this.moveUp();
-                case ArrowDown -> this.moveDown();
-            }
+        switch (key.getKeyType()) {
+            case ArrowUp -> this.moveUp();
+            case ArrowDown -> this.moveDown();
         }
     }
 
