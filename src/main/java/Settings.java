@@ -63,7 +63,7 @@ public class Settings extends GameScreen {
         playerColor = color;
     }
 
-    private String getPlayerColor() {
+    public String getPlayerColor() {
         return playerColor;
     }
 
@@ -109,6 +109,10 @@ public class Settings extends GameScreen {
 
     public void setHighlightColor(String color) {
         highlightColor = color;
+    }
+
+    public String getHighlightColor() {
+        return highlightColor;
     }
 
     @Override

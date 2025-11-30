@@ -1,4 +1,5 @@
 import com.googlecode.lanterna.TerminalSize;
+import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
@@ -32,37 +33,37 @@ public class Game {
     }
 
     public void openPlayerColorSelection(Settings settings) {
-        ColorInput colorInput = new ColorInput(settings.getBackgroundColor(), settings.getStringColor(), 0);
+        ColorInput colorInput = new ColorInput(settings.getBackgroundColor(), settings.getStringColor(), settings.getPlayerColor(), 0);
         setScreen(colorInput);
     }
 
     public void openHomepageBackgroundColorSelection(Settings settings) {
-        ColorInput colorInput = new ColorInput(settings.getBackgroundColor(), settings.getStringColor(), 1);
+        ColorInput colorInput = new ColorInput(settings.getBackgroundColor(), settings.getStringColor(), settings.getHomepageBackgroundColor(), 1);
         setScreen(colorInput);
     }
 
     public void openHomepageStringColorSelection(Settings settings) {
-        ColorInput colorInput = new ColorInput(settings.getBackgroundColor(), settings.getStringColor(), 2);
+        ColorInput colorInput = new ColorInput(settings.getBackgroundColor(), settings.getStringColor(), settings.getHomepageStringColor(), 2);
         setScreen(colorInput);
     }
 
     public void openHomepageHighlightColorSelection(Settings settings) {
-        ColorInput colorInput = new ColorInput(settings.getBackgroundColor(), settings.getStringColor(), 3);
+        ColorInput colorInput = new ColorInput(settings.getBackgroundColor(), settings.getStringColor(), settings.getHomepageHighlightColor(), 3);
         setScreen(colorInput);
     }
 
     public void openBackgroundColorSelection(Settings settings) {
-        ColorInput colorInput = new ColorInput(settings.getBackgroundColor(), settings.getStringColor(), 4);
+        ColorInput colorInput = new ColorInput(settings.getBackgroundColor(), settings.getStringColor(), settings.getBackgroundColor(), 4);
         setScreen(colorInput);
     }
 
     public void openStringColorSelection(Settings settings) {
-        ColorInput colorInput = new ColorInput(settings.getBackgroundColor(), settings.getStringColor(), 5);
+        ColorInput colorInput = new ColorInput(settings.getBackgroundColor(), settings.getStringColor(), settings.getStringColor(), 5);
         setScreen(colorInput);
     }
 
     public void openHighlightColorSelection(Settings settings) {
-        ColorInput colorInput = new ColorInput(settings.getBackgroundColor(), settings.getStringColor(), 6);
+        ColorInput colorInput = new ColorInput(settings.getBackgroundColor(), settings.getStringColor(), settings.getHighlightColor(), 6);
         setScreen(colorInput);
     }
 
@@ -129,9 +130,7 @@ public class Game {
     }
 
     private boolean isValidColor(String color) {
-        if (color == null) return false;
-        if (color.length() != 6) return false;
-        return true;
+        return !(color.length() < 6);
     }
 
     private void returnFromColorInput(String color, int index) {

@@ -8,23 +8,34 @@ import static java.util.HexFormat.isHexDigit;
 public class ColorInput extends GameScreen {
     private String backgroundColor;
     private String stringColor;
-    private String color;
+    private String newColor;
+    private String currentColor;
     private int index;
+    private boolean showErrorMessage;
+    private String errorMessage;
 
-    public ColorInput(String backgroundColor, String stringColor, int index) {
+    public ColorInput(String backgroundColor, String stringColor, String currentColor, int index) {
         this.backgroundColor = backgroundColor;
         this.stringColor = stringColor;
+        this.currentColor = currentColor;
         this.index = index;
-        color = null;
+        newColor = "";
+        showErrorMessage = false;
+        errorMessage = "Please provide a valid hex code.";
     }
 
     @Override
     public void processKey(KeyStroke key) {
         if (key.getKeyType() == KeyType.Character) {
             char c = key.getCharacter();
-            if (isHexDigit(c)) {
-                if (color != null) color = color.concat(String.valueOf(key.getCharacter()));
-                else color = String.valueOf(key.getCharacter());
+            if (newColor.length() < 6 && isHexDigit(c)) {
+                newColor = newColor.concat(String.valueOf(key.getCharacter()).toUpperCase());
+                if (showErrorMessage) showErrorMessage = false;
+            }
+        } else if (key.getKeyType() == KeyType.Backspace) {
+            if (!newColor.isEmpty()) {
+                newColor = newColor.substring(0, newColor.length() - 1);
+                if (showErrorMessage) showErrorMessage = false;
             }
         }
     }
@@ -38,16 +49,23 @@ public class ColorInput extends GameScreen {
 
         graphics.setBackgroundColor(TextColor.Factory.fromString(backgroundColor));
         graphics.setForegroundColor(TextColor.Factory.fromString(stringColor));
-        graphics.putString(43,7,"Color Input Page");
+        graphics.putString(43,4,"Color Input Page");
 
-        graphics.putString(44,13,"Current Value:");
+        graphics.putString(44,9,"Current Value:");
 
-        if (color != null) graphics.putString(45,16, color);
-        else graphics.putString(48,16,"None");
+        if (!currentColor.isEmpty()) graphics.putString(47,12, currentColor);
+        else graphics.putString(49,12,"None");
+
+        graphics.putString(46,17,"New Value:");
+
+        if (!newColor.isEmpty()) graphics.putString(47,20, newColor);
+        else graphics.putString(49,20,"None");
+
+        if (showErrorMessage) graphics.putString(35, 25, errorMessage);
     }
 
     public String getColor() {
-        return color;
+        return newColor;
     }
 
     public int getIndex() {
@@ -55,6 +73,6 @@ public class ColorInput extends GameScreen {
     }
 
     public void printErrorMessage() {
-        // TODO
+        showErrorMessage = true;
     }
 }
