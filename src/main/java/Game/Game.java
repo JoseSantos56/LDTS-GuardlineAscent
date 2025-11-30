@@ -51,8 +51,8 @@ public class Game {
         return result;
     }
 
-    private Screen get_Screen(){
-        return screen;
+    public GameScreen getCurrentScreen(){
+        return currentScreen;
     }
 
     private void draw() throws IOException {
