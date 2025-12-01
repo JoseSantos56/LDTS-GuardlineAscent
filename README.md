@@ -59,6 +59,7 @@ que é similar.
 
 ### TESTING
 
+![Alt text](./images/test_example.jpeg)
 ![Alt text](./images/coverage_example.jpeg)
 
 ### SELF_EVALUATION

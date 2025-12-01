@@ -134,7 +134,7 @@ public class Settings extends GameScreen {
 
         graphics.setBackgroundColor(TextColor.Factory.fromString(backgroundColor));
         graphics.setForegroundColor(TextColor.Factory.fromString(stringColor));
-        graphics.putString(43,2,"Game.Settings Page");
+        graphics.putString(43,2,"Settings Page");
 
         // Set buttons
         for (int i =  0; i < homeOptions.size(); i++){
