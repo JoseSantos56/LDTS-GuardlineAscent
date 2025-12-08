@@ -1,4 +1,4 @@
-package Game;
+package com.guardlineascent.model;
 
 public class Position {
     private int x;

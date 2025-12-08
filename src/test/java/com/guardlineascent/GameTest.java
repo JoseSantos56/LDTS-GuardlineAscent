@@ -1,23 +1,25 @@
-package Game;
+package com.guardlineascent;
 
-import com.googlecode.lanterna.input.KeyType;
-import com.googlecode.lanterna.screen.Screen;
+import com.guardlineascent.model.Game;
+import com.guardlineascent.ui.Home;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 
-import javax.swing.*;
+import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 public class GameTest {
     private Game game;
 
     @BeforeEach
-    void setUp(){
-        game = new Game();
+    void setUp() {
+        try {
+            game = new Game();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @Test

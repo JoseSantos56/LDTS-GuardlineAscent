@@ -1,7 +1,5 @@
-package Game;
+package com.guardlineascent.ui;
 
-import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 
 import java.util.ArrayList;
@@ -34,38 +32,8 @@ public class Home extends GameScreen {
     }
 
     @Override
-    public void draw(TextGraphics graphics) {
-
-        // Background colour
-        graphics.setBackgroundColor(TextColor.Factory.fromString(backgroundColor));
-        graphics.fill(' ');
-
-        graphics.setBackgroundColor(TextColor.Factory.fromString(backgroundColor));
-        graphics.setForegroundColor(TextColor.Factory.fromString(stringColor));
-        graphics.putString(44,7,"HOME PAGE");
-
-        // Set buttons
-        for (int i =  0; i < homeOptions.size(); i++){
-            int y = 12 + 3 * i;
-            if(i == selectIndex){
-                selected_button(graphics,homeOptions.get(i),45,y);
-            }
-            else{
-                normal_button(graphics,homeOptions.get(i),45,y);
-            }
-        }
-    }
-
-    private void selected_button(TextGraphics graphics,String s, int x, int y){
-        graphics.setBackgroundColor(TextColor.Factory.fromString(highlightColor));
-        graphics.setForegroundColor(TextColor.Factory.fromString(backgroundColor));
-        graphics.putString(x,y,s);
-    }
-
-    private void normal_button(TextGraphics graphics,String s, int x, int y){
-        graphics.setBackgroundColor(TextColor.Factory.fromString(backgroundColor));
-        graphics.setForegroundColor(TextColor.Factory.fromString(stringColor));
-        graphics.putString(x,y,s);
+    public void draw(GenericGUI gui) {
+        gui.drawHome(homeOptions, selectIndex, backgroundColor, stringColor, highlightColor);
     }
 
     public void moveUp(){

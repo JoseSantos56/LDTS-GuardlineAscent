@@ -1,7 +1,7 @@
-package Game;
-import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.graphics.TextGraphics;
+package com.guardlineascent.ui;
 import com.googlecode.lanterna.input.KeyStroke;
+import com.guardlineascent.model.Player;
+import com.guardlineascent.model.Position;
 
 public class Arena extends GameScreen {
     private Player player;
@@ -16,9 +16,7 @@ public class Arena extends GameScreen {
     }
 
     @Override
-    public void draw(TextGraphics graphics) {
-        graphics.setBackgroundColor(TextColor.Factory.fromString("#000000"));
-        graphics.fill(' ');
-        player.draw(graphics);
+    public void draw(GenericGUI gui) {
+        gui.drawArena(player);
     }
 }

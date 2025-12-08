@@ -1,7 +1,5 @@
-package Game;
+package com.guardlineascent.ui;
 
-import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 
@@ -43,27 +41,8 @@ public class ColorInput extends GameScreen {
     }
 
     @Override
-    public void draw(TextGraphics graphics) {
-
-        // Background colour
-        graphics.setBackgroundColor(TextColor.Factory.fromString(backgroundColor));
-        graphics.fill(' ');
-
-        graphics.setBackgroundColor(TextColor.Factory.fromString(backgroundColor));
-        graphics.setForegroundColor(TextColor.Factory.fromString(stringColor));
-        graphics.putString(43,4,"Color Input Page");
-
-        graphics.putString(44,9,"Current Value:");
-
-        if (!currentColor.isEmpty()) graphics.putString(47,12, currentColor);
-        else graphics.putString(49,12,"None");
-
-        graphics.putString(46,17,"New Value:");
-
-        if (!newColor.isEmpty()) graphics.putString(47,20, newColor);
-        else graphics.putString(49,20,"None");
-
-        if (showErrorMessage) graphics.putString(35, 25, errorMessage);
+    public void draw(GenericGUI gui) {
+        gui.drawColorInput(showErrorMessage, errorMessage, backgroundColor, stringColor, newColor, currentColor);
     }
 
     public String getColor() {

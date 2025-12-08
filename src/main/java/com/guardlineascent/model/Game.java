@@ -1,12 +1,12 @@
-package Game;
+package com.guardlineascent.model;
 import com.googlecode.lanterna.TerminalSize;
-import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
+import com.guardlineascent.ui.*;
 
 import java.io.IOException;
 
@@ -14,23 +14,21 @@ public class Game {
     private Screen screen;
     private GameScreen currentScreen;
     private Settings lastSettings;
+    private GenericGUI gui;
 
-    public Game() {
-        try {
-            // Terminal set up
-            TerminalSize terminalsize = new TerminalSize(100,30);
-            DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory();
-            Terminal terminal = terminalFactory.setInitialTerminalSize(terminalsize).createTerminal();
-            screen = new TerminalScreen(terminal);
-            // Cursor desativado
-            screen.setCursorPosition(null);
-            screen.startScreen();
-            screen.doResizeIfNecessary();
-            currentScreen = new Home(null, null, null);
-            lastSettings = new Settings();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    public Game() throws IOException {
+        // Terminal set up
+        TerminalSize terminalsize = new TerminalSize(100,30);
+        DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory();
+        Terminal terminal = terminalFactory.setInitialTerminalSize(terminalsize).createTerminal();
+        screen = new TerminalScreen(terminal);
+        // Cursor desativado
+        screen.setCursorPosition(null);
+        screen.startScreen();
+        screen.doResizeIfNecessary();
+        gui = new LanternaGUI(screen.newTextGraphics());
+        currentScreen = new Home(null, null, null);
+        lastSettings = new Settings();
     }
 
     public void openPlayerColorSelection(Settings settings) {
@@ -110,7 +108,7 @@ public class Game {
 
     private void draw() throws IOException {
         screen.clear();
-        currentScreen.draw(screen.newTextGraphics());
+        currentScreen.draw(gui);
         screen.refresh();
     }
 
@@ -160,18 +158,13 @@ public class Game {
         setScreen(new Home(lastSettings.getHomepageBackgroundColor(), lastSettings.getHomepageStringColor(), lastSettings.getHomepageHighlightColor()));
     }
 
-    public void run() {
+    public void run() throws IOException {
         while (true) {
-            try {
-                draw();
-                KeyStroke key = screen.readInput();
-                if (key.getKeyType() == KeyType.EOF || (!processKey(key))) {
-                    screen.close();
-                    break;
-                }
-            }
-            catch (IOException e) {
-                e.printStackTrace();
+            draw();
+            KeyStroke key = screen.readInput();
+            if (key.getKeyType() == KeyType.EOF || (!processKey(key))) {
+                screen.close();
+                break;
             }
         }
     }
