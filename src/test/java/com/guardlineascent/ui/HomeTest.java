@@ -1,6 +1,5 @@
-package com.guardlineascent;
+package com.guardlineascent.ui;
 
-import com.guardlineascent.ui.Home;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;

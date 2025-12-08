@@ -11,22 +11,12 @@ import com.guardlineascent.ui.*;
 import java.io.IOException;
 
 public class Game {
-    private Screen screen;
     private GameScreen currentScreen;
     private Settings lastSettings;
     private GenericGUI gui;
 
-    public Game() throws IOException {
-        // Terminal set up
-        TerminalSize terminalsize = new TerminalSize(100,30);
-        DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory();
-        Terminal terminal = terminalFactory.setInitialTerminalSize(terminalsize).createTerminal();
-        screen = new TerminalScreen(terminal);
-        // Cursor desativado
-        screen.setCursorPosition(null);
-        screen.startScreen();
-        screen.doResizeIfNecessary();
-        gui = new LanternaGUI(screen.newTextGraphics());
+    public Game(GenericGUI gui) throws IOException {
+        this.gui = gui;
         currentScreen = new Home(null, null, null);
         lastSettings = new Settings();
     }
@@ -107,9 +97,9 @@ public class Game {
     }
 
     private void draw() throws IOException {
-        screen.clear();
+        gui.clear();
         currentScreen.draw(gui);
-        screen.refresh();
+        gui.refresh();
     }
 
     private void setScreen(GameScreen newScreen) {
@@ -161,9 +151,9 @@ public class Game {
     public void run() throws IOException {
         while (true) {
             draw();
-            KeyStroke key = screen.readInput();
+            KeyStroke key = gui.readInput();
             if (key.getKeyType() == KeyType.EOF || (!processKey(key))) {
-                screen.close();
+                gui.close();
                 break;
             }
         }

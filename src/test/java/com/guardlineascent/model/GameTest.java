@@ -1,7 +1,13 @@
-package com.guardlineascent;
+package com.guardlineascent.model;
 
-import com.guardlineascent.model.Game;
+import com.googlecode.lanterna.TerminalSize;
+import com.googlecode.lanterna.screen.Screen;
+import com.googlecode.lanterna.screen.TerminalScreen;
+import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
+import com.googlecode.lanterna.terminal.Terminal;
+import com.guardlineascent.ui.GenericGUI;
 import com.guardlineascent.ui.Home;
+import com.guardlineascent.ui.LanternaGUI;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -16,7 +22,15 @@ public class GameTest {
     @BeforeEach
     void setUp() {
         try {
-            game = new Game();
+            TerminalSize terminalsize = new TerminalSize(100,30);
+            DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory();
+            Terminal terminal = terminalFactory.setInitialTerminalSize(terminalsize).createTerminal();
+            Screen screen = new TerminalScreen(terminal);
+            screen.setCursorPosition(null);
+            screen.startScreen();
+            screen.doResizeIfNecessary();
+            GenericGUI gui = new LanternaGUI(screen, screen.newTextGraphics());
+            game = new Game(gui);
         } catch (IOException e) {
             e.printStackTrace();
         }

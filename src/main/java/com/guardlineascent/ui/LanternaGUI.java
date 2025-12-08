@@ -3,15 +3,20 @@ package com.guardlineascent.ui;
 import com.googlecode.lanterna.SGR;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.screen.Screen;
 import com.guardlineascent.model.Player;
 import com.guardlineascent.model.Position;
 
+import java.io.IOException;
 import java.util.List;
 
 public class LanternaGUI implements GenericGUI {
+    private Screen screen;
     private TextGraphics graphics;
 
-    public LanternaGUI(TextGraphics graphics) {
+    public LanternaGUI(Screen screen, TextGraphics graphics) {
+        this.screen = screen;
         this.graphics = graphics;
     }
 
@@ -101,5 +106,21 @@ public class LanternaGUI implements GenericGUI {
         graphics.setBackgroundColor(TextColor.Factory.fromString("#000000"));
         graphics.fill(' ');
         drawPlayer(player.getColor(), player.getPosition(), player.getFigure());
+    }
+
+    public void clear() {
+        screen.clear();
+    }
+
+    public void refresh() throws IOException {
+        screen.refresh();
+    }
+
+    public KeyStroke readInput() throws IOException {
+        return screen.readInput();
+    }
+
+    public void close() throws IOException {
+        screen.close();
     }
 }
