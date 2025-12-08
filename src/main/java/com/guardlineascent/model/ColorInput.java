@@ -1,4 +1,4 @@
-package com.guardlineascent.ui;
+package com.guardlineascent.model;
 
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
@@ -40,12 +40,27 @@ public class ColorInput extends GameScreen {
         }
     }
 
-    @Override
-    public void draw(GenericGUI gui) {
-        gui.drawColorInput(showErrorMessage, errorMessage, backgroundColor, stringColor, newColor, currentColor);
+    public boolean getShowErrorMessage() {
+        return showErrorMessage;
     }
 
-    public String getColor() {
+    public String getErrorMessage() {
+        return errorMessage;
+    }
+
+    public String getCurrentColor() {
+        return currentColor;
+    }
+
+    public String getBackgroundColor() {
+        return backgroundColor;
+    }
+
+    public String getStringColor() {
+        return stringColor;
+    }
+
+    public String getNewColor() {
         return newColor;
     }
 
@@ -53,7 +68,7 @@ public class ColorInput extends GameScreen {
         return index;
     }
 
-    public void printErrorMessage() {
+    public void setShowErrorMessageTrue() {
         showErrorMessage = true;
     }
 }

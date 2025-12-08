@@ -1,6 +1,7 @@
 package com.guardlineascent.ui;
 
 import com.googlecode.lanterna.input.KeyStroke;
+import com.guardlineascent.model.GameScreen;
 import com.guardlineascent.model.Player;
 import com.guardlineascent.model.Position;
 
@@ -8,6 +9,7 @@ import java.io.IOException;
 import java.util.List;
 
 public interface GenericGUI {
+    void draw(GameScreen currentScreen);
     void drawPlayer(String color, Position position, String figure);
     void drawSettings(List<String> homeOptions, int selectIndex, String backgroundColor, String stringColor, String highlightColor);
     void drawHome(List<String> homeOptions, int selectIndex, String backgroundColor, String stringColor, String highlightColor);

@@ -1,7 +1,5 @@
-package com.guardlineascent.ui;
+package com.guardlineascent.model;
 import com.googlecode.lanterna.input.KeyStroke;
-import com.guardlineascent.model.Player;
-import com.guardlineascent.model.Position;
 
 public class Arena extends GameScreen {
     private Player player;
@@ -15,8 +13,7 @@ public class Arena extends GameScreen {
         // tecla para abrir menu de pausa (que inclui o botão para sair), setas para mover jogador...
     }
 
-    @Override
-    public void draw(GenericGUI gui) {
-        gui.drawArena(player);
+    public Player getPlayer() {
+        return player;
     }
 }

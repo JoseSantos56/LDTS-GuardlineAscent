@@ -1,4 +1,4 @@
-package com.guardlineascent.ui;
+package com.guardlineascent.model;
 
 import com.googlecode.lanterna.input.KeyStroke;
 
@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Settings extends GameScreen {
-    private List<String> homeOptions;
+    private List<String> settingsOptions;
     private int selectIndex;
     private String playerColor;
     private String homepageBackgroundColor;
@@ -17,15 +17,15 @@ public class Settings extends GameScreen {
     private String highlightColor;
 
     public Settings() {
-        homeOptions = new ArrayList<>();
-        homeOptions.add("Change Game.Player Color");
-        homeOptions.add("Change Homepage Background Color");
-        homeOptions.add("Change Homepage String Color");
-        homeOptions.add("Change Homepage Highlight Color");
-        homeOptions.add("Change Background Color");
-        homeOptions.add("Change String Color");
-        homeOptions.add("Change Highlight Color");
-        homeOptions.add("Return"); // Tem de estar na última posição da lista para funcionar corretamente
+        settingsOptions = new ArrayList<>();
+        settingsOptions.add("Change Game Player Color");
+        settingsOptions.add("Change Homepage Background Color");
+        settingsOptions.add("Change Homepage String Color");
+        settingsOptions.add("Change Homepage Highlight Color");
+        settingsOptions.add("Change Background Color");
+        settingsOptions.add("Change String Color");
+        settingsOptions.add("Change Highlight Color");
+        settingsOptions.add("Return"); // Tem de estar na última posição da lista para funcionar corretamente
         selectIndex = 0;
         playerColor = "#FF0000";
         homepageBackgroundColor = "#000000";
@@ -36,19 +36,19 @@ public class Settings extends GameScreen {
         highlightColor = "#0000FF";
     }
 
-    public List<String> getHomeOptions() {
-        return homeOptions;
+    public List<String> getSettingsOptions() {
+        return settingsOptions;
     }
 
     public void moveUp(){
         if(selectIndex == 0) {
-            selectIndex = homeOptions.size() - 1;
+            selectIndex = settingsOptions.size() - 1;
         }
         else selectIndex--;
     }
 
     public void moveDown(){
-        if(selectIndex == homeOptions.size() - 1){
+        if(selectIndex == settingsOptions.size() - 1){
             selectIndex = 0;
         }
         else selectIndex++;
@@ -120,11 +120,6 @@ public class Settings extends GameScreen {
             case ArrowUp -> this.moveUp();
             case ArrowDown -> this.moveDown();
         }
-    }
-
-    @Override
-    public void draw(GenericGUI gui) {
-        gui.drawSettings(homeOptions, selectIndex, backgroundColor, stringColor, highlightColor);
     }
 
     public void resetSelectIndex() {

@@ -1,4 +1,4 @@
-package com.guardlineascent.ui;
+package com.guardlineascent.model;
 
 import com.googlecode.lanterna.input.KeyStroke;
 
@@ -31,11 +31,6 @@ public class Home extends GameScreen {
         }
     }
 
-    @Override
-    public void draw(GenericGUI gui) {
-        gui.drawHome(homeOptions, selectIndex, backgroundColor, stringColor, highlightColor);
-    }
-
     public void moveUp(){
         if(selectIndex == 0) {
             selectIndex = homeOptions.size() - 1;
@@ -52,6 +47,22 @@ public class Home extends GameScreen {
 
     public int getSelectIndex() {
         return selectIndex;
+    }
+
+    public List<String> getHomeOptions() {
+        return homeOptions;
+    }
+
+    public String getBackgroundColor() {
+        return backgroundColor;
+    }
+
+    public String getStringColor() {
+        return stringColor;
+    }
+
+    public String getHighlightColor() {
+        return highlightColor;
     }
 
     public void setIndex(int newSelectIndex){       // Created for the tests

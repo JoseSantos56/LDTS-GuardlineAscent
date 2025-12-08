@@ -24,6 +24,4 @@ public abstract class Element {
     public String getFigure() {
         return figure;
     }
-
-    public abstract void draw(GenericGUI gui);
 }

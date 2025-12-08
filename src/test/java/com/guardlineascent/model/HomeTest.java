@@ -1,4 +1,4 @@
-package com.guardlineascent.ui;
+package com.guardlineascent.model;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

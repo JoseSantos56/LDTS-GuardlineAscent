@@ -5,8 +5,7 @@ import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.screen.Screen;
-import com.guardlineascent.model.Player;
-import com.guardlineascent.model.Position;
+import com.guardlineascent.model.*;
 
 import java.io.IOException;
 import java.util.List;
@@ -106,6 +105,22 @@ public class LanternaGUI implements GenericGUI {
         graphics.setBackgroundColor(TextColor.Factory.fromString("#000000"));
         graphics.fill(' ');
         drawPlayer(player.getColor(), player.getPosition(), player.getFigure());
+    }
+
+    public void draw(GameScreen currentScreen) {
+        if (currentScreen instanceof Home) {
+            Home home = (Home) currentScreen;
+            drawHome(home.getHomeOptions(), home.getSelectIndex(), home.getBackgroundColor(), home.getStringColor(), home.getHighlightColor());
+        } else if (currentScreen instanceof Settings) {
+            Settings settings = (Settings) currentScreen;
+            drawSettings(settings.getSettingsOptions(), settings.getSelectIndex(), settings.getBackgroundColor(), settings.getStringColor(), settings.getHighlightColor());
+        } else if (currentScreen instanceof Arena) {
+            Arena arena = (Arena) currentScreen;
+            drawArena(arena.getPlayer());
+        } else if (currentScreen instanceof ColorInput)  {
+            ColorInput colorInput = (ColorInput) currentScreen;
+            drawColorInput(colorInput.getShowErrorMessage(), colorInput.getErrorMessage(), colorInput.getBackgroundColor(), colorInput.getStringColor(), colorInput.getNewColor(), colorInput.getCurrentColor());
+        }
     }
 
     public void clear() {

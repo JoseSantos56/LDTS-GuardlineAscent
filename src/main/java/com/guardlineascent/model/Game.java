@@ -1,11 +1,6 @@
 package com.guardlineascent.model;
-import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
-import com.googlecode.lanterna.screen.Screen;
-import com.googlecode.lanterna.screen.TerminalScreen;
-import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
-import com.googlecode.lanterna.terminal.Terminal;
 import com.guardlineascent.ui.*;
 
 import java.io.IOException;
@@ -81,9 +76,9 @@ public class Game {
         } else if (currentScreen instanceof ColorInput && key.getKeyType() == KeyType.Escape) {
             returnFromColorInput(null, -1);
         } else if (currentScreen instanceof ColorInput && key.getKeyType() == KeyType.Enter) {
-            String color = ((ColorInput) currentScreen).getColor();
+            String color = ((ColorInput) currentScreen).getNewColor();
             if (isValidColor(color)) returnFromColorInput(color, ((ColorInput) currentScreen).getIndex());
-            else ((ColorInput) currentScreen).printErrorMessage();
+            else ((ColorInput) currentScreen).setShowErrorMessageTrue();
         } else if (currentScreen instanceof Arena && key.getKeyType() == KeyType.Escape) {
             returnFromArena();
         } else {
@@ -98,7 +93,7 @@ public class Game {
 
     private void draw() throws IOException {
         gui.clear();
-        currentScreen.draw(gui);
+        gui.draw(currentScreen);
         gui.refresh();
     }
 
