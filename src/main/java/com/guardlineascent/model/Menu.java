@@ -5,16 +5,21 @@ import java.util.List;
 
 public class Menu {
     private List<String> options;
-    private int currentOption = 0;
+    private int currentOption;
     private String backgroundColor;
     private String stringColor;
     private String highlightColor;
 
-    public Menu(String backgroundColor, String stringColor, String highlightColor) {
-        options = Arrays.asList("Start", "Settings", "Exit");
-        this.backgroundColor = backgroundColor == null ? "#000000" : backgroundColor;
-        this.stringColor = stringColor == null ? "#FFFFFF" : stringColor;
-        this.highlightColor = highlightColor == null ? "#00FF00" : highlightColor;
+    public Menu() {
+        options = Arrays.asList(
+                "Start",
+                "Settings",
+                "Exit"
+        );
+        currentOption = 0;
+        backgroundColor = "#000000";
+        stringColor = "#FFFFFF";
+        highlightColor = "#FFDD00";
     }
 
     public void selectPreviousOption (){
@@ -53,5 +58,17 @@ public class Menu {
 
     public void setCurrentOption(int newOption){       // Created for the tests
         currentOption = newOption;
+    }
+
+    public void setBackgroundColor(String newBackgroundColor) {
+        backgroundColor = newBackgroundColor;
+    }
+
+    public void setStringColor(String newStringColor) {
+        stringColor = newStringColor;
+    }
+
+    public void setHighlightColor(String newHighlightColor) {
+        highlightColor = newHighlightColor;
     }
 }

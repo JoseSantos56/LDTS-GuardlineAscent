@@ -65,10 +65,13 @@ public class LanternaGUI implements GUI {
 
         if (keyStroke.getKeyType() == KeyType.EOF) return ACTION.SHUTDOWN;
 
-        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'w') return ACTION.UP;
-        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'd') return ACTION.RIGHT;
-        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 's') return ACTION.DOWN;
+        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'w') return ACTION.PLAY_UP;
+        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 's') return ACTION.PLAY_DOWN;
         if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'a') return ACTION.LEFT;
+        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'd') return ACTION.RIGHT;
+
+        if (keyStroke.getKeyType() == KeyType.ArrowUp) return ACTION.LIST_UP;
+        if (keyStroke.getKeyType() == KeyType.ArrowDown) return ACTION.LIST_DOWN;
 
         if (keyStroke.getKeyType() == KeyType.Enter) return ACTION.SELECT;
 
@@ -88,17 +91,10 @@ public class LanternaGUI implements GUI {
     }
 
     @Override
-    public void drawText(String text, String color, Position position) {
+    public void drawText(String text, String fgColor, String bgColor, Position position) {
         TextGraphics tg = screen.newTextGraphics();
-        tg.setForegroundColor(TextColor.Factory.fromString(color));
-        tg.putString(position.getX(), position.getY(), text);
-    }
-
-    @Override
-    public void drawButton(String text, String bgColor, String fgColor, Position position) {
-        TextGraphics tg = screen.newTextGraphics();
-        tg.setBackgroundColor(TextColor.Factory.fromString(bgColor));
         tg.setForegroundColor(TextColor.Factory.fromString(fgColor));
+        tg.setBackgroundColor(TextColor.Factory.fromString(bgColor));
         tg.putString(position.getX(), position.getY(), text);
     }
 

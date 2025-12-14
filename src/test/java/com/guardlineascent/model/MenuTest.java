@@ -16,14 +16,14 @@ public class MenuTest {
 
     @BeforeEach
     public void setUp(){
-        menu = new Menu(null,null,null);
+        menu = new Menu();
     }
 
     @Test
     public void minUp(){
         setUp();
         menu.selectPreviousOption();
-        Assertions.assertEquals(2,menu.getCurrentOption());
+        Assertions.assertEquals(2, menu.getCurrentOption());
     }
 
     @Test
@@ -31,6 +31,6 @@ public class MenuTest {
         setUp();
         menu.setCurrentOption(index('h'));
         menu.selectNextOption();
-        Assertions.assertEquals(0,menu.getCurrentOption());
+        Assertions.assertEquals(0, menu.getCurrentOption());
     }
 }

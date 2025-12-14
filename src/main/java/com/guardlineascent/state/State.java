@@ -12,8 +12,8 @@ public abstract class State<T> {
     private final Viewer<T> viewer;
     private final Controller<T> controller;
 
-    public State() {
-        model = getSubClassModel();
+    public State(T model) {
+        this.model = model;
         viewer = getSubClassViewer();
         controller = getSubClassController();
     }
@@ -21,8 +21,6 @@ public abstract class State<T> {
     public T getModel() {
         return model;
     }
-
-    protected abstract T getSubClassModel();
 
     protected abstract Viewer<T> getSubClassViewer();
 

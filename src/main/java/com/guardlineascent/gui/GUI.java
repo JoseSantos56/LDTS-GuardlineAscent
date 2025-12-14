@@ -7,13 +7,12 @@ import java.io.IOException;
 import java.util.List;
 
 public interface GUI {
-    enum ACTION {UP, DOWN, LEFT, RIGHT, SELECT, NONE, SHUTDOWN}
+    enum ACTION {LIST_UP, LIST_DOWN, PLAY_UP, PLAY_DOWN, LEFT, RIGHT, SELECT, NONE, SHUTDOWN}
 
     ACTION getAction() throws IOException;
 
     void drawFill(String color);
-    void drawText(String text, String color, Position position);
-    void drawButton(String text, String bgColor, String fgColor, Position position);
+    void drawText(String text, String fgColor, String bgColor, Position position);
     void clear();
     void refresh() throws IOException;
     void close() throws IOException;

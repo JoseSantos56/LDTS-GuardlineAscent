@@ -2,7 +2,11 @@ package com.guardlineascent;
 
 import com.guardlineascent.gui.GUI;
 import com.guardlineascent.gui.LanternaGUI;
+import com.guardlineascent.model.Battlefield;
+import com.guardlineascent.model.Menu;
 import com.guardlineascent.state.HomeState;
+import com.guardlineascent.state.PlayState;
+import com.guardlineascent.state.SettingsState;
 import com.guardlineascent.state.State;
 
 import java.awt.*;
@@ -11,25 +15,43 @@ import java.net.URISyntaxException;
 
 public class Game {
     private final GUI gui;
-    private State state;
+    private final HomeState homeState;
+    private final PlayState playState;
+    private final SettingsState settingsState;
+    private State currentState;
 
     public Game() throws IOException, FontFormatException, URISyntaxException {
-        this.gui = new LanternaGUI(64, 32);
-        this.state = new HomeState();
+        gui = new LanternaGUI(64, 32);
+        homeState = new HomeState();
+        playState = new PlayState();
+        settingsState = new SettingsState(homeState.getModel(), playState.getModel());
+        currentState = homeState;
     }
 
     public void setState(State state) {
-        this.state = state;
+        this.currentState = state;
+    }
+
+    public void setHomeState() {
+        currentState = homeState;
+    }
+
+    public void setPlayState() {
+        currentState = playState;
+    }
+
+    public void setSettingsState() {
+        currentState = settingsState;
     }
 
     public void start() throws InterruptedException, IOException {
         int FPS = 12;
         int frameTime = 1000 / FPS;
 
-        while (state != null) {
+        while (currentState != null) {
             long startTime = System.currentTimeMillis();
 
-            state.step(this, gui);
+            currentState.step(this, gui);
 
             long elapsedTime = System.currentTimeMillis() - startTime;
             long sleepTime = frameTime - elapsedTime;

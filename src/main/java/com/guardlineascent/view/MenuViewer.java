@@ -1,6 +1,5 @@
 package com.guardlineascent.view;
 
-import com.googlecode.lanterna.TextColor;
 import com.guardlineascent.gui.GUI;
 import com.guardlineascent.model.Menu;
 
@@ -14,19 +13,20 @@ public class MenuViewer extends Viewer<Menu> {
     }
 
     public void drawModel(GUI gui) {
-        gui.drawFill(getModel().getBackgroundColor());
-
-        gui.drawText("HOME PAGE", getModel().getStringColor(), new Position(28, 10));
-
         Menu menu = getModel();
+
+        gui.drawFill(menu.getBackgroundColor());
+
+        gui.drawText("HOME PAGE", menu.getStringColor(), menu.getBackgroundColor(), new Position(28, 10));
+
         List<String> options = menu.getOptions();
         for (int i =  0; i < options.size(); i++){
             int y = 15 + 3 * i;
             if(i == menu.getCurrentOption()){
-                gui.drawButton(options.get(i), menu.getHighlightColor(), menu.getBackgroundColor(), new Position(29, y));
+                gui.drawText(options.get(i), menu.getHighlightColor(), menu.getBackgroundColor(), new Position(29, y));
             }
             else{
-                gui.drawButton(options.get(i), menu.getBackgroundColor(), menu.getStringColor(), new Position(29, y));
+                gui.drawText(options.get(i), menu.getStringColor(), menu.getBackgroundColor(), new Position(29, y));
             }
         }
     }
