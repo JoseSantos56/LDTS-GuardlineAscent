@@ -1,11 +1,11 @@
 package com.guardlineascent.model;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Assertions;
 
-public class HomeTest {
-    private Home home;
+public class MenuTest {
+    private Menu menu;
 
     private int index(Character s){
         if(s == 'h'){
@@ -16,21 +16,21 @@ public class HomeTest {
 
     @BeforeEach
     public void setUp(){
-        home = new Home(null,null,null);
+        menu = new Menu(null,null,null);
     }
 
     @Test
     public void minUp(){
         setUp();
-        home.moveUp();
-        Assertions.assertEquals(2,home.getSelectIndex());
+        menu.selectPreviousOption();
+        Assertions.assertEquals(2,menu.getCurrentOption());
     }
 
     @Test
     public void maxDown(){
         setUp();
-        home.setIndex(index('h'));
-        home.moveDown();
-        Assertions.assertEquals(0,home.getSelectIndex());
+        menu.setCurrentOption(index('h'));
+        menu.selectNextOption();
+        Assertions.assertEquals(0,menu.getCurrentOption());
     }
 }
