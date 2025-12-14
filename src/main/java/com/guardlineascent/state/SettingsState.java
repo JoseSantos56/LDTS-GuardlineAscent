@@ -9,21 +9,11 @@ import com.guardlineascent.view.SettingsViewer;
 import com.guardlineascent.view.Viewer;
 
 public class SettingsState extends State<Settings> {
-    private Menu homeStateModel;
-    private Battlefield playStateModel;
-    public SettingsState(Menu homeStateModel, Battlefield playStateModel) {
-        super(new Settings());
-        this.homeStateModel = homeStateModel;
-        this.playStateModel = playStateModel;
-    }
-
-    @Override
-    protected Viewer<Settings> getSubClassViewer() {
-        return new SettingsViewer(getModel());
-    }
-
-    @Override
-    protected Controller<Settings> getSubClassController() {
-        return new SettingsController(getModel(), homeStateModel, playStateModel);
+    public SettingsState(Settings model, Menu homeStateModel, Battlefield playStateModel) {
+        super(
+                model,
+                new SettingsViewer(model),
+                new SettingsController(model, homeStateModel, playStateModel)
+        );
     }
 }

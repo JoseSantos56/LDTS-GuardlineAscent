@@ -3,9 +3,6 @@ package com.guardlineascent.controller;
 import com.guardlineascent.Game;
 import com.guardlineascent.gui.GUI;
 import com.guardlineascent.model.Menu;
-//import com.guardlineascent.state.PlayState;
-import com.guardlineascent.state.PlayState;
-import com.guardlineascent.state.SettingsState;
 
 public class MenuController extends Controller<Menu> {
     public MenuController(Menu model) {

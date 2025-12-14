@@ -4,6 +4,7 @@ import com.guardlineascent.gui.GUI;
 import com.guardlineascent.gui.LanternaGUI;
 import com.guardlineascent.model.Battlefield;
 import com.guardlineascent.model.Menu;
+import com.guardlineascent.model.Settings;
 import com.guardlineascent.state.HomeState;
 import com.guardlineascent.state.PlayState;
 import com.guardlineascent.state.SettingsState;
@@ -18,13 +19,22 @@ public class Game {
     private final HomeState homeState;
     private final PlayState playState;
     private final SettingsState settingsState;
+    private final Settings settings;
+    private final Menu menu;
+    private final Battlefield battlefield;
     private State currentState;
 
     public Game() throws IOException, FontFormatException, URISyntaxException {
         gui = new LanternaGUI(64, 32);
-        homeState = new HomeState();
-        playState = new PlayState();
-        settingsState = new SettingsState(homeState.getModel(), playState.getModel());
+
+        menu = new Menu();
+        settings = new Settings();
+        battlefield = new Battlefield();
+
+        homeState = new HomeState(menu);
+        playState = new PlayState(battlefield);
+        settingsState = new SettingsState(settings, homeState.getModel(), playState.getModel());
+
         currentState = homeState;
     }
 

@@ -9,17 +9,11 @@ import com.guardlineascent.view.SettingsViewer;
 import com.guardlineascent.view.Viewer;
 
 public class HomeState extends State<Menu> {
-    public HomeState() {
-        super(new Menu());
-    }
-
-    @Override
-    protected Viewer<Menu> getSubClassViewer() {
-        return new MenuViewer(getModel());
-    }
-
-    @Override
-    protected Controller<Menu> getSubClassController() {
-        return new MenuController(getModel());
+    public HomeState(Menu model) {
+        super(
+                model,
+                new MenuViewer(model),
+                new MenuController(model)
+        );
     }
 }

@@ -12,19 +12,15 @@ public abstract class State<T> {
     private final Viewer<T> viewer;
     private final Controller<T> controller;
 
-    public State(T model) {
+    public State(T model, Viewer<T> viewer, Controller<T> controller) {
         this.model = model;
-        viewer = getSubClassViewer();
-        controller = getSubClassController();
+        this.viewer = viewer;
+        this.controller = controller;
     }
 
     public T getModel() {
         return model;
     }
-
-    protected abstract Viewer<T> getSubClassViewer();
-
-    protected abstract Controller<T> getSubClassController();
 
     public void step(Game game, GUI gui) throws IOException {
         GUI.ACTION action = gui.getAction();
