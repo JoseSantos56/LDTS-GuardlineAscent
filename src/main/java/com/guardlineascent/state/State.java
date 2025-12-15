@@ -1,8 +1,10 @@
 package com.guardlineascent.state;
 
+import com.googlecode.lanterna.input.KeyStroke;
 import com.guardlineascent.Game;
 import com.guardlineascent.controller.Controller;
 import com.guardlineascent.gui.GUI;
+import com.guardlineascent.model.ColorSelection;
 import com.guardlineascent.view.Viewer;
 
 import java.io.IOException;
@@ -23,8 +25,13 @@ public abstract class State<T> {
     }
 
     public void step(Game game, GUI gui) throws IOException {
-        GUI.ACTION action = gui.getAction();
-        controller.step(game, action);
+        if (model instanceof ColorSelection) {
+            GUI.Input input = gui.getActionAndChar();
+            controller.step(game, input.action(), input.c());
+        } else {
+            GUI.ACTION action = gui.getAction();
+            controller.step(game, action, null);
+        }
         viewer.draw(gui);
     }
 }

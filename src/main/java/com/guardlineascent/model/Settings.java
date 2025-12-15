@@ -1,12 +1,9 @@
 package com.guardlineascent.model;
 
-import com.guardlineascent.state.HomeState;
-import com.guardlineascent.state.SettingsState;
-
 import java.util.Arrays;
 import java.util.List;
 
-public class Settings {
+public class Settings implements Customizable {
     private List<String> options;
     private int currentOption = 0;
     private String backgroundColor = "#000000";
@@ -18,7 +15,6 @@ public class Settings {
                 "Change Homepage Background Color",
                 "Change Homepage String Color",
                 "Change Homepage Highlight Color",
-                "Change Game Player Color",
                 "Change Background Color",
                 "Change String Color",
                 "Change Highlight Color",
@@ -60,7 +56,7 @@ public class Settings {
         return highlightColor;
     }
 
-    public void setCurrentOption(int newOption){       // Created for the tests
+    public void setCurrentOption(int newOption) {
         currentOption = newOption;
     }
 

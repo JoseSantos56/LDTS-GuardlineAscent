@@ -17,7 +17,9 @@ import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
 import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
 
-import com.guardlineascent.Position;
+import com.guardlineascent.model.Position;
+
+import static java.util.HexFormat.isHexDigit;
 
 public class LanternaGUI implements GUI {
     private final Screen screen;
@@ -75,7 +77,25 @@ public class LanternaGUI implements GUI {
 
         if (keyStroke.getKeyType() == KeyType.Enter) return ACTION.SELECT;
 
-        return ACTION.NONE;
+        return ACTION.INVALID;
+    }
+
+    public Input getActionAndChar() throws IOException {
+        KeyStroke k = screen.pollInput();
+
+        if (k == null) return new Input(ACTION.NONE, null);
+
+        if (k.getKeyType() == KeyType.EOF) return new Input(ACTION.SHUTDOWN, null);
+
+        if (k.getKeyType() == KeyType.Character && isHexDigit(k.getCharacter())) return new Input(ACTION.INVALID, k.getCharacter());
+
+        if (k.getKeyType() == KeyType.Enter) return new Input(ACTION.SELECT, null);
+
+        if (k.getKeyType() == KeyType.Backspace) return new Input(ACTION.BACK, null);
+
+        if (k.getKeyType() == KeyType.Escape) return new Input(ACTION.ESCAPE, null);
+
+        return new Input(ACTION.INVALID, null);
     }
 
     public void clear() {

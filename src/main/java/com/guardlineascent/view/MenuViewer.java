@@ -3,7 +3,7 @@ package com.guardlineascent.view;
 import com.guardlineascent.gui.GUI;
 import com.guardlineascent.model.Menu;
 
-import com.guardlineascent.Position;
+import com.guardlineascent.model.Position;
 
 import java.util.List;
 

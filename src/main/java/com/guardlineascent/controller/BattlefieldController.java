@@ -10,7 +10,11 @@ public class BattlefieldController extends Controller<Battlefield> {
     }
 
     @Override
-    public void step(Game game, GUI.ACTION action) {
-
+    public void step(Game game, GUI.ACTION action, Character c) {
+        switch (action) {
+            case SHUTDOWN:
+                game.setState(null);
+                break;
+        }
     }
 }

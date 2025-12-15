@@ -14,5 +14,5 @@ public abstract class Controller<T> {
         return model;
     }
 
-    public abstract void step(Game game, GUI.ACTION action);
+    public abstract void step(Game game, GUI.ACTION action, Character c);
 }

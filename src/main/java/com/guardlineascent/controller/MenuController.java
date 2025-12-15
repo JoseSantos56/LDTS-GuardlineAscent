@@ -2,7 +2,9 @@ package com.guardlineascent.controller;
 
 import com.guardlineascent.Game;
 import com.guardlineascent.gui.GUI;
+import com.guardlineascent.model.Battlefield;
 import com.guardlineascent.model.Menu;
+import com.guardlineascent.state.PlayState;
 
 public class MenuController extends Controller<Menu> {
     public MenuController(Menu model) {
@@ -10,7 +12,7 @@ public class MenuController extends Controller<Menu> {
     }
 
     @Override
-    public void step(Game game, GUI.ACTION action) {
+    public void step(Game game, GUI.ACTION action, Character c) {
         switch (action) {
             case SHUTDOWN:
                 game.setState(null);
@@ -24,7 +26,7 @@ public class MenuController extends Controller<Menu> {
             case SELECT:
                 switch (getModel().getCurrentOption()) {
                     case 0:
-                        game.setPlayState();
+                        game.setState(new PlayState(new Battlefield()));
                         break;
                     case 1:
                         game.setSettingsState();

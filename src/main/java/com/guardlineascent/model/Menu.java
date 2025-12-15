@@ -3,7 +3,7 @@ package com.guardlineascent.model;
 import java.util.Arrays;
 import java.util.List;
 
-public class Menu {
+public class Menu implements Customizable {
     private List<String> options;
     private int currentOption;
     private String backgroundColor;
@@ -56,7 +56,7 @@ public class Menu {
         return highlightColor;
     }
 
-    public void setCurrentOption(int newOption){       // Created for the tests
+    public void setCurrentOption(int newOption) {
         currentOption = newOption;
     }
 

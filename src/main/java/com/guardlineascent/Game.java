@@ -2,11 +2,9 @@ package com.guardlineascent;
 
 import com.guardlineascent.gui.GUI;
 import com.guardlineascent.gui.LanternaGUI;
-import com.guardlineascent.model.Battlefield;
 import com.guardlineascent.model.Menu;
 import com.guardlineascent.model.Settings;
 import com.guardlineascent.state.HomeState;
-import com.guardlineascent.state.PlayState;
 import com.guardlineascent.state.SettingsState;
 import com.guardlineascent.state.State;
 
@@ -17,23 +15,19 @@ import java.net.URISyntaxException;
 public class Game {
     private final GUI gui;
     private final HomeState homeState;
-    private final PlayState playState;
     private final SettingsState settingsState;
     private final Settings settings;
     private final Menu menu;
-    private final Battlefield battlefield;
     private State currentState;
 
     public Game() throws IOException, FontFormatException, URISyntaxException {
-        gui = new LanternaGUI(64, 32);
+        gui = new LanternaGUI(67, 34);
 
         menu = new Menu();
         settings = new Settings();
-        battlefield = new Battlefield();
 
         homeState = new HomeState(menu);
-        playState = new PlayState(battlefield);
-        settingsState = new SettingsState(settings, homeState.getModel(), playState.getModel());
+        settingsState = new SettingsState(settings, menu);
 
         currentState = homeState;
     }
@@ -44,10 +38,6 @@ public class Game {
 
     public void setHomeState() {
         currentState = homeState;
-    }
-
-    public void setPlayState() {
-        currentState = playState;
     }
 
     public void setSettingsState() {
