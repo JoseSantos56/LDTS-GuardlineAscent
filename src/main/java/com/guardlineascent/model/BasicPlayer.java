@@ -7,8 +7,8 @@ public class BasicPlayer extends Element implements Player {
     private long recoilTime;
     private String color;
 
-    public BasicPlayer(int x, int y) {
-        super(x, y);
+    public BasicPlayer() {
+        super(33, 27);
         hp = 400;
         damagePerBullet = 27;
         speed = 1;

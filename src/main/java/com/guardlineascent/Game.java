@@ -48,7 +48,7 @@ public class Game {
     }
 
     public void start() throws InterruptedException, IOException {
-        int FPS = 12;
+        int FPS = 20;
         int frameTime = 1000 / FPS;
 
         while (currentState != null) {

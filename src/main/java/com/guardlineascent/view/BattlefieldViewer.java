@@ -11,9 +11,11 @@ public class BattlefieldViewer extends Viewer<Battlefield> {
     }
 
     public void drawModel(GUI gui) {
-        Player player = getModel().getPlayer();
+        Battlefield model = getModel();
+        Player player = model.getPlayer();
         gui.drawPlayer(player.getColor(), player.getPosition());
 
-        gui.drawText("Health: " + player.getHp(), getModel().getStringColor(), getModel().getBackgroundColor(), new Position(29, 30));
+        gui.drawText("Health: " + player.getHp(), model.getStringColor(), model.getBackgroundColor(), new Position(29, 32));
+        gui.drawText("Level: " + model.getCurrentLevel(), model.getStringColor(), model.getBackgroundColor(), new Position(29, 30));
     }
 }

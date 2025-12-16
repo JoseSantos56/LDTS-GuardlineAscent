@@ -35,9 +35,9 @@ public class Battlefield implements ObservableBattlefield {
     }
 
     private int calculatePlayerLevel(int playerY) {
-        if (playerY < 75) return 0;
-        else if (playerY < 150) return 1;
-        else return 2;
+        if (playerY < 12) return 2;
+        else if (playerY < 24) return 1;
+        else return 0;
     }
 
     private void notifyLevelChange() {
@@ -61,5 +61,9 @@ public class Battlefield implements ObservableBattlefield {
 
     public String getStringColor() {
         return stringColor;
+    }
+
+    public int getCurrentLevel() {
+        return currentLevel;
     }
 }

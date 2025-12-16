@@ -26,17 +26,17 @@ public class SuperpowerSelectionController extends Controller<SuperpowerSelectio
                 switch (getModel().getCurrentOption()) {
                     case 0:
                         game.setState(new PlayState(new Battlefield(
-                                new SpeedBoostDecorator(new BasicPlayer(33, 17))
+                                new SpeedBoostDecorator(new BasicPlayer())
                         )));
                         break;
                     case 1:
                         game.setState(new PlayState(new Battlefield(
-                                new ShieldDecorator(new BasicPlayer(33, 17))
+                                new ShieldDecorator(new BasicPlayer())
                         )));
                         break;
                     case 2:
                         game.setState(new PlayState(new Battlefield(
-                                new WeaponBoostDecorator(new BasicPlayer(33, 17))
+                                new WeaponBoostDecorator(new BasicPlayer())
                         )));
                         break;
                     case 3:
