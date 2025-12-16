@@ -9,6 +9,9 @@ public class Battlefield implements ObservableBattlefield {
     private Viewport viewport;
     private Player player;
     private List<Wall> walls;
+    private List<Obstacle> obstacles;
+    private int firstDelimiter;
+    private int secondDelimiter;
     private int currentLevel = 0;
     private boolean hasWon = false;
     private String backgroundColor = "#000000";
@@ -16,24 +19,31 @@ public class Battlefield implements ObservableBattlefield {
 
     private final List<LevelEventsListener> listeners = new ArrayList<>();
 
-    public Player getPlayer() {
-        return player;
+    public Battlefield(Player player, Viewport viewport, int firstDelimiter, int secondDelimiter) {
+        this.player = player;
+        this.viewport = viewport;
+        this.firstDelimiter = firstDelimiter;
+        this.secondDelimiter = secondDelimiter;
     }
 
-    public void setPlayer(Player player) {
-        this.player = player;
+    public Player getPlayer() {
+        return player;
     }
 
     public List<Wall> getWalls() {
         return walls;
     }
 
+    public List<Obstacle> getObstacles() {
+        return obstacles;
+    }
+
     public void setWalls(List<Wall> walls) {
         this.walls = walls;
     }
 
-    public void setViewport(Viewport viewport) {
-        this.viewport = viewport;
+    public void setObstacles(List<Obstacle> obstacles) {
+        this.obstacles = obstacles;
     }
 
     public void addListener(LevelEventsListener listener) {
@@ -51,8 +61,8 @@ public class Battlefield implements ObservableBattlefield {
     }
 
     private int calculatePlayerLevel(int playerY) {
-        if (playerY < 12) return 2;
-        else if (playerY < 24) return 1;
+        if (playerY < secondDelimiter) return 2;
+        else if (playerY < firstDelimiter) return 1;
         else return 0;
     }
 

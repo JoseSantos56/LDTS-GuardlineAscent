@@ -30,4 +30,16 @@ public class Viewport {
         int lowerBound = mapHeight - offset - screenHeight;
         return new Position(worldPos.getX(), worldPos.getY() - lowerBound);
     }
+
+    public int getMapHeight() {
+        return mapHeight;
+    }
+
+    public int getScreenHeight() {
+        return screenHeight;
+    }
+
+    public int getOffset() {
+        return offset;
+    }
 }

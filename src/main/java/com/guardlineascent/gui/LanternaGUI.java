@@ -144,11 +144,11 @@ public class LanternaGUI implements GUI {
     }
 
     public void drawWall(Position position) {
-        drawCharacter("#FFFFFF", '*', position);
+        drawCharacter("#FFFFFF", '+', position);
     }
 
-    public int getWidth() {
-        return width;
+    public void drawObstacle(Position position) {
+        drawCharacter("#FF0000", '-', position);
     }
 
     public int getHeight() {

@@ -8,7 +8,7 @@ public class BasicPlayer extends Element implements Player {
     private String color;
 
     public BasicPlayer() {
-        super(33, 27);
+        super(27, 46);
         hp = 400;
         damagePerBullet = 27;
         speed = 1;

@@ -28,13 +28,21 @@ public class PlayerController extends Controller<Battlefield> {
             case ARROW_UP:
                 if (getModel().isClear(position)) {
                     player.setPosition(position.getUp(player.getSpeed()));
-                    getModel().getViewport().incrementOffset();
+                    Viewport vp = getModel().getViewport();
+                    if (
+                            (vp.getMapHeight() - player.getPosition().getY() > vp.getScreenHeight() / 2) &&
+                                    (player.getPosition().getY() > vp.getScreenHeight() / 2 || vp.getOffset() < vp.getMapHeight() - vp.getScreenHeight())
+                    ) vp.incrementOffset();
                 }
                 break;
             case ARROW_DOWN:
                 if (getModel().isClear(position)) {
                     player.setPosition(position.getDown(player.getSpeed()));
-                    getModel().getViewport().decrementOffset();
+                    Viewport vp = getModel().getViewport();
+                    if (
+                            (vp.getMapHeight() - player.getPosition().getY() > vp.getScreenHeight() / 2 || vp.getOffset() > 0) &&
+                                    (player.getPosition().getY() > vp.getScreenHeight() / 2)
+                    ) vp.decrementOffset();
                 }
                 break;
             case ARROW_RIGHT:
