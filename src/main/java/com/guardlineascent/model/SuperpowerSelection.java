@@ -23,6 +23,20 @@ public class SuperpowerSelection {
         return currentOption;
     }
 
+    public void selectPreviousOption (){
+        if(currentOption == 0) {
+            currentOption = options.size() - 1;
+        }
+        else currentOption--;
+    }
+
+    public void selectNextOption(){
+        if(currentOption == options.size() - 1){
+            currentOption = 0;
+        }
+        else currentOption++;
+    }
+
     public String getBackgroundColor() {
         return backgroundColor;
     }

@@ -16,6 +16,12 @@ public class SuperpowerSelectionController extends Controller<SuperpowerSelectio
             case SHUTDOWN:
                 game.setState(null);
                 break;
+            case LIST_UP:
+                getModel().selectPreviousOption();
+                break;
+            case LIST_DOWN:
+                getModel().selectNextOption();
+                break;
             case SELECT:
                 switch (getModel().getCurrentOption()) {
                     case 0:
