@@ -24,13 +24,13 @@ public abstract class State<T> {
         return model;
     }
 
-    public void step(Game game, GUI gui) throws IOException {
+    public void step(Game game, GUI gui, long time) throws IOException {
         if (model instanceof ColorSelection) {
             GUI.Input input = gui.getActionAndChar();
-            controller.step(game, input.action(), input.c());
+            controller.step(game, input.action(), input.c(), time);
         } else {
             GUI.ACTION action = gui.getAction();
-            controller.step(game, action, null);
+            controller.step(game, action, null, time);
         }
         viewer.draw(gui);
     }

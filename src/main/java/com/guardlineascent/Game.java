@@ -14,10 +14,13 @@ import java.net.URISyntaxException;
 
 public class Game {
     private final GUI gui;
+
+    // storing of persistent states (personalizable)
     private final HomeState homeState;
     private final SettingsState settingsState;
     private final Settings settings;
     private final Menu menu;
+
     private State currentState;
 
     public Game() throws IOException, FontFormatException, URISyntaxException {
@@ -51,7 +54,7 @@ public class Game {
         while (currentState != null) {
             long startTime = System.currentTimeMillis();
 
-            currentState.step(this, gui);
+            currentState.step(this, gui, startTime);
 
             long elapsedTime = System.currentTimeMillis() - startTime;
             long sleepTime = frameTime - elapsedTime;

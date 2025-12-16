@@ -21,7 +21,7 @@ public class ColorSelectionController extends Controller<ColorSelection> {
     }
 
     @Override
-    public void step(Game game, GUI.ACTION action, Character c) {
+    public void step(Game game, GUI.ACTION action, Character c, long time) {
         String newColor = getModel().getNewColor();
         if (c != null) {
             if (newColor.length() < 6) {

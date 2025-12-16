@@ -1,4 +1,55 @@
 package com.guardlineascent.model;
 
-public class Battlefield {
+import java.util.ArrayList;
+import java.util.List;
+
+public class Battlefield implements ObservableBattlefield {
+    private Player player;
+    private int currentLevel = 0;
+    private boolean hasWon = false;
+
+    private final List<LevelEventsListener> listeners = new ArrayList<>();
+
+    public Battlefield(Player player) {
+        this.player = player;
+    }
+
+    public Player getPlayer() {
+        return player;
+    }
+
+    public void addListener(LevelEventsListener listener) {
+        listeners.add(listener);
+    }
+
+    public void updatePlayer(Player player) {
+        int newLevel = calculatePlayerLevel(player.getPosition().getY());
+        if (newLevel != currentLevel) {
+            currentLevel = newLevel;
+            notifyLevelChange();
+        }
+
+        // other update logic: enemies, bullets, collisions
+    }
+
+    private int calculatePlayerLevel(int playerY) {
+        if (playerY < 75) return 0;
+        else if (playerY < 150) return 1;
+        else return 2;
+    }
+
+    private void notifyLevelChange() {
+        LevelChangeEvent event = new LevelChangeEvent(currentLevel);
+        for (LevelEventsListener l : listeners) {
+            l.onLevelChange(event);
+        }
+    }
+
+    public boolean hasWon() {
+        return hasWon;
+    }
+
+    public boolean isClear(Position position) {
+        return true;
+    }
 }

@@ -72,10 +72,19 @@ public class LanternaGUI implements GUI {
         if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'a') return ACTION.LEFT;
         if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'd') return ACTION.RIGHT;
 
+        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'i') return ACTION.SHOOT_UP;
+        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'k') return ACTION.SHOOT_DOWN;
+        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'j') return ACTION.SHOOT_LEFT;
+        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'l') return ACTION.SHOOT_RIGHT;
+
+        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'h') return ACTION.ACTIVATE;
+
         if (keyStroke.getKeyType() == KeyType.ArrowUp) return ACTION.LIST_UP;
         if (keyStroke.getKeyType() == KeyType.ArrowDown) return ACTION.LIST_DOWN;
 
         if (keyStroke.getKeyType() == KeyType.Enter) return ACTION.SELECT;
+
+        if (keyStroke.getKeyType() == KeyType.Escape) return ACTION.ESCAPE;
 
         return ACTION.INVALID;
     }

@@ -5,7 +5,7 @@ import com.guardlineascent.model.Position;
 import java.io.IOException;
 
 public interface GUI {
-    enum ACTION {LIST_UP, LIST_DOWN, PLAY_UP, PLAY_DOWN, LEFT, RIGHT, SELECT, BACK, ESCAPE, NONE, SHUTDOWN, INVALID}
+    enum ACTION {LIST_UP, LIST_DOWN, PLAY_UP, PLAY_DOWN, SHOOT_UP, SHOOT_DOWN, SHOOT_LEFT, SHOOT_RIGHT, ACTIVATE, LEFT, RIGHT, SELECT, BACK, ESCAPE, NONE, SHUTDOWN, INVALID}
 
     record Input(ACTION action, Character c) {};
 

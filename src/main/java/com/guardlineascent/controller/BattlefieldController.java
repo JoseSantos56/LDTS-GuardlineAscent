@@ -3,18 +3,30 @@ package com.guardlineascent.controller;
 import com.guardlineascent.Game;
 import com.guardlineascent.gui.GUI;
 import com.guardlineascent.model.Battlefield;
+import com.guardlineascent.model.GameOver;
+import com.guardlineascent.model.ShieldUser;
+import com.guardlineascent.state.GameOverState;
+
+import static com.guardlineascent.gui.GUI.ACTION.SHUTDOWN;
 
 public class BattlefieldController extends Controller<Battlefield> {
+    private final PlayerController playerController;
+
     public BattlefieldController(Battlefield model) {
         super(model);
+
+        playerController = new PlayerController(model);
     }
 
     @Override
-    public void step(Game game, GUI.ACTION action, Character c) {
-        switch (action) {
-            case SHUTDOWN:
-                game.setState(null);
-                break;
+    public void step(Game game, GUI.ACTION action, Character c, long time) {
+        if (action == SHUTDOWN) game.setState(null);
+        else if (getModel().getPlayer().getHp() == 0) game.setState(new GameOverState(new GameOver(0)));
+        else if (getModel().hasWon()) game.setState(new GameOverState(new GameOver(getModel().getPlayer().getHp())));
+        // if (action == ESCAPE) game.setState(new Pause(currentPlayState))
+        else {
+            playerController.step(game, action, c, time);
+            // shooterController.step(game, action, c, time);
         }
     }
 }

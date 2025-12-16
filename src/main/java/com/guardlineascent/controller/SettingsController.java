@@ -17,7 +17,7 @@ public class SettingsController extends Controller<Settings> {
     }
 
     @Override
-    public void step(Game game, GUI.ACTION action, Character c) {
+    public void step(Game game, GUI.ACTION action, Character c, long time) {
         switch (action) {
             case SHUTDOWN:
                 game.setState(null);

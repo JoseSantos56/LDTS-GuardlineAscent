@@ -4,7 +4,9 @@ import com.guardlineascent.Game;
 import com.guardlineascent.gui.GUI;
 import com.guardlineascent.model.Battlefield;
 import com.guardlineascent.model.Menu;
+import com.guardlineascent.model.SuperpowerSelection;
 import com.guardlineascent.state.PlayState;
+import com.guardlineascent.state.SuperpowerSelectionState;
 
 public class MenuController extends Controller<Menu> {
     public MenuController(Menu model) {
@@ -12,7 +14,7 @@ public class MenuController extends Controller<Menu> {
     }
 
     @Override
-    public void step(Game game, GUI.ACTION action, Character c) {
+    public void step(Game game, GUI.ACTION action, Character c, long time) {
         switch (action) {
             case SHUTDOWN:
                 game.setState(null);
@@ -26,7 +28,7 @@ public class MenuController extends Controller<Menu> {
             case SELECT:
                 switch (getModel().getCurrentOption()) {
                     case 0:
-                        game.setState(new PlayState(new Battlefield()));
+                        game.setState(new SuperpowerSelectionState(new SuperpowerSelection()));
                         break;
                     case 1:
                         game.setSettingsState();
