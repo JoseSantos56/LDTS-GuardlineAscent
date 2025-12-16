@@ -1,5 +1,7 @@
 package com.guardlineascent.model;
 
+import com.guardlineascent.view.Viewport;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
@@ -36,10 +38,12 @@ public class BattlefieldBuilder {
         return walls;
     }
 
-    public Battlefield build(Player player) {
+    public Battlefield build(Player player, int screenHeight) {
         Battlefield battlefield = new Battlefield();
+        Viewport viewport = new Viewport(screenHeight, lines.size());
         battlefield.setPlayer(player);
         battlefield.setWalls(createWalls());
+        battlefield.setViewport(viewport);
         return battlefield;
     }
 }

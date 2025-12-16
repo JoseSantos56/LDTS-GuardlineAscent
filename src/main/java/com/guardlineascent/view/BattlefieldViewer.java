@@ -16,8 +16,14 @@ public class BattlefieldViewer extends Viewer<Battlefield> {
         Player player = model.getPlayer();
         gui.drawPlayer(player.getColor(), player.getPosition());
 
+        Viewport vp = model.getViewport();
+
         for (Wall w : model.getWalls()) {
-            gui.drawWall(w.getPosition());
+            Position worldPos = w.getPosition();
+            if (vp.isVisible(worldPos)) {
+                Position screenPos = vp.worldToScreen(worldPos);
+                gui.drawWall(screenPos);
+            }
         }
 
         gui.drawText("Health: " + player.getHp(), model.getStringColor(), model.getBackgroundColor(), new Position(29, 32));

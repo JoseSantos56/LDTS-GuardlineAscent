@@ -23,10 +23,14 @@ import static java.util.HexFormat.isHexDigit;
 
 public class LanternaGUI implements GUI {
     private final Screen screen;
+    private int width;
+    private int height;
 
     public LanternaGUI(int w, int h) throws IOException, FontFormatException, URISyntaxException {
+        width = w;
+        height = h;
         AWTTerminalFontConfiguration fontConfig = loadSquareFont();
-        Terminal terminal = createTerminal(w, h, fontConfig);
+        Terminal terminal = createTerminal(width, height, fontConfig);
         this.screen = createScreen(terminal);
     }
 
@@ -141,5 +145,13 @@ public class LanternaGUI implements GUI {
 
     public void drawWall(Position position) {
         drawCharacter("#FFFFFF", '*', position);
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
     }
 }

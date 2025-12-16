@@ -1,9 +1,12 @@
 package com.guardlineascent.model;
 
+import com.guardlineascent.view.Viewport;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class Battlefield implements ObservableBattlefield {
+    private Viewport viewport;
     private Player player;
     private List<Wall> walls;
     private int currentLevel = 0;
@@ -27,6 +30,10 @@ public class Battlefield implements ObservableBattlefield {
 
     public void setWalls(List<Wall> walls) {
         this.walls = walls;
+    }
+
+    public void setViewport(Viewport viewport) {
+        this.viewport = viewport;
     }
 
     public void addListener(LevelEventsListener listener) {
@@ -74,5 +81,9 @@ public class Battlefield implements ObservableBattlefield {
 
     public int getCurrentLevel() {
         return currentLevel;
+    }
+
+    public Viewport getViewport() {
+        return viewport;
     }
 }

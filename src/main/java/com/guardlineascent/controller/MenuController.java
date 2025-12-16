@@ -14,7 +14,7 @@ public class MenuController extends Controller<Menu> {
     }
 
     @Override
-    public void step(Game game, GUI.ACTION action, Character c, long time) {
+    public void step(Game game, GUI.ACTION action, Character c, long time, int height) {
         switch (action) {
             case SHUTDOWN:
                 game.setState(null);

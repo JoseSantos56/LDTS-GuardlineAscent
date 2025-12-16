@@ -21,4 +21,6 @@ public interface GUI {
     void drawCharacter(String color, char c, Position position);
     void drawPlayer(String color, Position position);
     void drawWall(Position position);
+    int getWidth();
+    int getHeight();
 }

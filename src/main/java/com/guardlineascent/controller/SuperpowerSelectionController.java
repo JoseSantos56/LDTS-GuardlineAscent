@@ -4,6 +4,7 @@ import com.guardlineascent.Game;
 import com.guardlineascent.gui.GUI;
 import com.guardlineascent.model.*;
 import com.guardlineascent.state.PlayState;
+import com.guardlineascent.view.Viewport;
 
 import java.io.IOException;
 
@@ -13,7 +14,7 @@ public class SuperpowerSelectionController extends Controller<SuperpowerSelectio
     }
 
     @Override
-    public void step(Game game, GUI.ACTION action, Character c, long time) throws IOException {
+    public void step(Game game, GUI.ACTION action, Character c, long time, int screenHeight) throws IOException {
         switch (action) {
             case SHUTDOWN:
                 game.setState(null);
@@ -27,13 +28,13 @@ public class SuperpowerSelectionController extends Controller<SuperpowerSelectio
             case SELECT:
                 switch (getModel().getCurrentOption()) {
                     case 0:
-                        game.setState(new PlayState(new BattlefieldBuilder().build(new SpeedBoostDecorator(new BasicPlayer()))));
+                        game.setState(new PlayState(new BattlefieldBuilder().build(new SpeedBoostDecorator(new BasicPlayer()), screenHeight)));
                         break;
                     case 1:
-                        game.setState(new PlayState(new BattlefieldBuilder().build(new ShieldDecorator(new BasicPlayer()))));
+                        game.setState(new PlayState(new BattlefieldBuilder().build(new ShieldDecorator(new BasicPlayer()), screenHeight)));
                         break;
                     case 2:
-                        game.setState(new PlayState(new BattlefieldBuilder().build(new WeaponBoostDecorator(new BasicPlayer()))));
+                        game.setState(new PlayState(new BattlefieldBuilder().build(new WeaponBoostDecorator(new BasicPlayer()), screenHeight)));
                         break;
                     case 3:
                         game.setHomeState();

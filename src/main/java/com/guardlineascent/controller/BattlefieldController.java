@@ -21,13 +21,13 @@ public class BattlefieldController extends Controller<Battlefield> {
     }
 
     @Override
-    public void step(Game game, GUI.ACTION action, Character c, long time) {
+    public void step(Game game, GUI.ACTION action, Character c, long time, int height) {
         if (action == SHUTDOWN) game.setState(null);
         else if (getModel().getPlayer().getHp() == 0) game.setState(new GameOverState(new GameOver(0)));
         else if (getModel().hasWon()) game.setState(new GameOverState(new GameOver(getModel().getPlayer().getHp())));
         else if (action == ESCAPE) game.setState(new PauseState(new Pause(getModel())));
         else {
-            playerController.step(game, action, c, time);
+            playerController.step(game, action, c, time, height);
             // shooterController.step(game, action, c, time);
         }
     }

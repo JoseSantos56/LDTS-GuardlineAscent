@@ -6,6 +6,7 @@ import com.guardlineascent.model.Battlefield;
 import com.guardlineascent.model.Player;
 import com.guardlineascent.model.Position;
 import com.guardlineascent.model.ShieldUser;
+import com.guardlineascent.view.Viewport;
 
 public class PlayerController extends Controller<Battlefield> {
     public PlayerController(Battlefield battlefield) {
@@ -13,7 +14,7 @@ public class PlayerController extends Controller<Battlefield> {
     }
 
     @Override
-    public void step(Game game, GUI.ACTION action, Character c, long time) {
+    public void step(Game game, GUI.ACTION action, Character c, long time, int height) {
 
         Player player = getModel().getPlayer();
         Position position = player.getPosition();
@@ -25,10 +26,16 @@ public class PlayerController extends Controller<Battlefield> {
                 }
                 break;
             case ARROW_UP:
-                if (getModel().isClear(position)) player.setPosition(position.getUp(player.getSpeed()));
+                if (getModel().isClear(position)) {
+                    player.setPosition(position.getUp(player.getSpeed()));
+                    getModel().getViewport().incrementOffset();
+                }
                 break;
             case ARROW_DOWN:
-                if (getModel().isClear(position)) player.setPosition(position.getDown(player.getSpeed()));
+                if (getModel().isClear(position)) {
+                    player.setPosition(position.getDown(player.getSpeed()));
+                    getModel().getViewport().decrementOffset();
+                }
                 break;
             case ARROW_RIGHT:
                 if (getModel().isClear(position)) player.setPosition(position.getRight(player.getSpeed()));

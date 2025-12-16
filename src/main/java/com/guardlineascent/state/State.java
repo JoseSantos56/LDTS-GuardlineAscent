@@ -25,12 +25,13 @@ public abstract class State<T> {
     }
 
     public void step(Game game, GUI gui, long time) throws IOException {
+        int screenHeight = gui.getHeight();
         if (model instanceof ColorSelection) {
             GUI.Input input = gui.getActionAndChar();
-            controller.step(game, input.action(), input.c(), time);
+            controller.step(game, input.action(), input.c(), time, screenHeight);
         } else {
             GUI.ACTION action = gui.getAction();
-            controller.step(game, action, null, time);
+            controller.step(game, action, null, time, screenHeight);
         }
         viewer.draw(gui);
     }
