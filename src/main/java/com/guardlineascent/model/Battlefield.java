@@ -7,6 +7,8 @@ public class Battlefield implements ObservableBattlefield {
     private Player player;
     private int currentLevel = 0;
     private boolean hasWon = false;
+    private String backgroundColor = "#000000";
+    private String stringColor = "#FFFFFF";
 
     private final List<LevelEventsListener> listeners = new ArrayList<>();
 
@@ -51,5 +53,13 @@ public class Battlefield implements ObservableBattlefield {
 
     public boolean isClear(Position position) {
         return true;
+    }
+
+    public String getBackgroundColor() {
+        return backgroundColor;
+    }
+
+    public String getStringColor() {
+        return stringColor;
     }
 }

@@ -12,6 +12,10 @@ public class GameOverController extends Controller<GameOver> {
 
     @Override
     public void step(Game game, GUI.ACTION action, Character c, long time) {
-
+        switch (action) {
+            case SHUTDOWN:
+                game.setState(null);
+                break;
+        }
     }
 }

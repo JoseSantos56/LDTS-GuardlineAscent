@@ -8,4 +8,5 @@ public interface Player {
     void setPosition(Position position);
     void takeDamage(int amount);
     long getRecoilTime();
+    String getColor();
 }

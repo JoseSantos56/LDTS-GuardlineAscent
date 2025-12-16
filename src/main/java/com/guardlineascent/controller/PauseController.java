@@ -1,0 +1,36 @@
+package com.guardlineascent.controller;
+
+import com.guardlineascent.Game;
+import com.guardlineascent.gui.GUI;
+import com.guardlineascent.model.Pause;
+import com.guardlineascent.state.PlayState;
+
+public class PauseController extends Controller<Pause> {
+    public PauseController(Pause model) {
+        super(model);
+    }
+    @Override
+    public void step(Game game, GUI.ACTION action, Character c, long time) {
+        switch (action) {
+            case SHUTDOWN:
+                game.setState(null);
+                break;
+            case SELECT:
+                switch (getModel().getCurrentOption()) {
+                    case 0:
+                        game.setState(new PlayState(getModel().getCallingBattlefield()));
+                        break;
+                    case 1:
+                        game.setHomeState();
+                        break;
+                }
+                break;
+            case LIST_UP:
+                getModel().selectPreviousOption();
+                break;
+            case LIST_DOWN:
+                getModel().selectNextOption();
+                break;
+        }
+    }
+}

@@ -18,4 +18,6 @@ public interface GUI {
     void clear();
     void refresh() throws IOException;
     void close() throws IOException;
+    void drawCharacter(String color, char c, Position position);
+    void drawPlayer(String color, Position position);
 }

@@ -4,9 +4,11 @@ import com.guardlineascent.Game;
 import com.guardlineascent.gui.GUI;
 import com.guardlineascent.model.Battlefield;
 import com.guardlineascent.model.GameOver;
-import com.guardlineascent.model.ShieldUser;
+import com.guardlineascent.model.Pause;
 import com.guardlineascent.state.GameOverState;
+import com.guardlineascent.state.PauseState;
 
+import static com.guardlineascent.gui.GUI.ACTION.ESCAPE;
 import static com.guardlineascent.gui.GUI.ACTION.SHUTDOWN;
 
 public class BattlefieldController extends Controller<Battlefield> {
@@ -23,7 +25,7 @@ public class BattlefieldController extends Controller<Battlefield> {
         if (action == SHUTDOWN) game.setState(null);
         else if (getModel().getPlayer().getHp() == 0) game.setState(new GameOverState(new GameOver(0)));
         else if (getModel().hasWon()) game.setState(new GameOverState(new GameOver(getModel().getPlayer().getHp())));
-        // if (action == ESCAPE) game.setState(new Pause(currentPlayState))
+        else if (action == ESCAPE) game.setState(new PauseState(new Pause(getModel())));
         else {
             playerController.step(game, action, c, time);
             // shooterController.step(game, action, c, time);

@@ -119,7 +119,6 @@ public class LanternaGUI implements GUI {
         screen.close();
     }
 
-    @Override
     public void drawText(String text, String fgColor, String bgColor, Position position) {
         TextGraphics tg = screen.newTextGraphics();
         tg.setForegroundColor(TextColor.Factory.fromString(fgColor));
@@ -127,10 +126,19 @@ public class LanternaGUI implements GUI {
         tg.putString(position.getX(), position.getY(), text);
     }
 
-    @Override
     public void drawFill(String color) {
         TextGraphics tg = screen.newTextGraphics();
         tg.setBackgroundColor(TextColor.Factory.fromString(color));
         tg.fill(' ');
+    }
+
+    public void drawCharacter(String color, char c, Position position) {
+        TextGraphics tg = screen.newTextGraphics();
+        tg.setForegroundColor(TextColor.Factory.fromString(color));
+        tg.putString(position.getX(), position.getY() + 1, "" + c);
+    }
+
+    public void drawPlayer(String color, Position position) {
+        drawCharacter(color, '!', position);
     }
 }
