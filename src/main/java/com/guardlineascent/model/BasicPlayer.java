@@ -13,7 +13,6 @@ public class BasicPlayer extends Element implements Player {
         damagePerBullet = 27;
         speed = 1;
         recoilTime = 2000;
-        color = "#FFDD00";
     }
 
     public int getHp() {
@@ -34,9 +33,5 @@ public class BasicPlayer extends Element implements Player {
 
     public void takeDamage(int amount) {
         hp = Math.max(0, hp - amount);
-    }
-
-    public String getColor() {
-        return color;
     }
 }

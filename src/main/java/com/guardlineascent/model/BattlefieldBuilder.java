@@ -56,12 +56,25 @@ public class BattlefieldBuilder {
     private void setDelimiters() {
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
-            if (line.charAt(1) == 'S') secondDelimiter = y;
-            else if (line.charAt(1) == 'F') {
+            if (line.charAt(1) == 'S') {
+                secondDelimiter = y;
+            } else if (line.charAt(1) == 'F') {
                 firstDelimiter = y;
                 break;
             }
         }
+    }
+
+    private List<Delimiter> createDelimiters() {
+        List<Delimiter> delimiters = new ArrayList<>();
+
+        String line = lines.get(0);
+
+        for (int x = 1; x < line.length() - 1; x++) delimiters.add(new Delimiter(x,firstDelimiter));
+
+        for (int x = 1; x < line.length() - 1; x++) delimiters.add(new Delimiter(x,secondDelimiter));
+
+        return delimiters;
     }
 
     public Battlefield build(Player player, int screenHeight) {
@@ -69,6 +82,7 @@ public class BattlefieldBuilder {
         Battlefield battlefield = new Battlefield(player, viewport, firstDelimiter, secondDelimiter);
         battlefield.setWalls(createWalls());
         battlefield.setObstacles(createObstacles());
+        battlefield.setDelimiters(createDelimiters());
         return battlefield;
     }
 }

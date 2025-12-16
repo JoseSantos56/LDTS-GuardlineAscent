@@ -139,8 +139,8 @@ public class LanternaGUI implements GUI {
         tg.putString(position.getX(), position.getY(), "" + c);
     }
 
-    public void drawPlayer(String color, Position position) {
-        drawCharacter(color, '!', position);
+    public void drawPlayer(Position position) {
+        drawCharacter("#12BFFF", '!', position);
     }
 
     public void drawWall(Position position) {
@@ -148,7 +148,11 @@ public class LanternaGUI implements GUI {
     }
 
     public void drawObstacle(Position position) {
-        drawCharacter("#FF0000", '-', position);
+        drawCharacter("#FFDD00", 'O', position);
+    }
+
+    public void drawDelimiter(Position position) {
+        drawCharacter("#FF0000", '_', position);
     }
 
     public int getHeight() {

@@ -34,8 +34,4 @@ public class PlayerDecorator implements Player {
     public void takeDamage(int amount) {
         decorated.takeDamage(amount);
     }
-
-    public String getColor() {
-        return decorated.getColor();
-    }
 }

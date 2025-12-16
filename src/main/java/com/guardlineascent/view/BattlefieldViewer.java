@@ -14,8 +14,6 @@ public class BattlefieldViewer extends Viewer<Battlefield> {
 
         Viewport vp = model.getViewport();
 
-        gui.drawPlayer(player.getColor(), vp.worldToScreen(player.getPosition()));
-
         for (Wall w : model.getWalls()) {
             Position worldPos = w.getPosition();
             if (vp.isVisible(worldPos)) {
@@ -31,6 +29,16 @@ public class BattlefieldViewer extends Viewer<Battlefield> {
                 gui.drawObstacle(screenPos);
             }
         }
+
+        for (Delimiter d : model.getDelimiters()) {
+            Position worldPos = d.getPosition();
+            if (vp.isVisible(worldPos)) {
+                Position screenPos = vp.worldToScreen(worldPos);
+                gui.drawDelimiter(screenPos);
+            }
+        }
+
+        gui.drawPlayer(vp.worldToScreen(player.getPosition()));
 
         gui.drawText("Health: " + player.getHp(), model.getStringColor(), model.getBackgroundColor(), new Position(54, 32));
         gui.drawText("Level: " + model.getCurrentLevel(), model.getStringColor(), model.getBackgroundColor(), new Position(54, 30));

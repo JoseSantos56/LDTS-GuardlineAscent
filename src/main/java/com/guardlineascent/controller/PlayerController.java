@@ -18,6 +18,7 @@ public class PlayerController extends Controller<Battlefield> {
 
         Player player = getModel().getPlayer();
         Position position = player.getPosition();
+        Position newPos;
 
         switch (action) {
             case ACTIVATE:
@@ -26,30 +27,34 @@ public class PlayerController extends Controller<Battlefield> {
                 }
                 break;
             case ARROW_UP:
-                if (getModel().isClear(position)) {
-                    player.setPosition(position.getUp(player.getSpeed()));
+                newPos = position.getUp(player.getSpeed());
+                if (getModel().isClear(newPos)) {
+                    player.setPosition(newPos);
                     Viewport vp = getModel().getViewport();
                     if (
-                            (vp.getMapHeight() - player.getPosition().getY() > vp.getScreenHeight() / 2) &&
-                                    (player.getPosition().getY() > vp.getScreenHeight() / 2 || vp.getOffset() < vp.getMapHeight() - vp.getScreenHeight())
+                            (vp.getMapHeight() - position.getY() > vp.getScreenHeight() / 2) &&
+                                    (position.getY() > vp.getScreenHeight() / 2 || vp.getOffset() < vp.getMapHeight() - vp.getScreenHeight())
                     ) vp.incrementOffset();
                 }
                 break;
             case ARROW_DOWN:
-                if (getModel().isClear(position)) {
-                    player.setPosition(position.getDown(player.getSpeed()));
+                newPos = position.getDown(player.getSpeed());
+                if (getModel().isClear(newPos)) {
+                    player.setPosition(newPos);
                     Viewport vp = getModel().getViewport();
                     if (
-                            (vp.getMapHeight() - player.getPosition().getY() > vp.getScreenHeight() / 2 || vp.getOffset() > 0) &&
-                                    (player.getPosition().getY() > vp.getScreenHeight() / 2)
+                            (vp.getMapHeight() - position.getY() > vp.getScreenHeight() / 2 || vp.getOffset() > 0) &&
+                                    (position.getY() > vp.getScreenHeight() / 2)
                     ) vp.decrementOffset();
                 }
                 break;
             case ARROW_RIGHT:
-                if (getModel().isClear(position)) player.setPosition(position.getRight(player.getSpeed()));
+                newPos = position.getRight(player.getSpeed());
+                if (getModel().isClear(newPos)) player.setPosition(newPos);
                 break;
             case ARROW_LEFT:
-                if (getModel().isClear(position)) player.setPosition(position.getLeft(player.getSpeed()));
+                newPos = position.getLeft(player.getSpeed());
+                if (getModel().isClear(newPos)) player.setPosition(newPos);
                 break;
         }
 

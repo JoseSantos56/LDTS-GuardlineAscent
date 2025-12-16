@@ -19,9 +19,9 @@ public interface GUI {
     void refresh() throws IOException;
     void close() throws IOException;
     void drawCharacter(String color, char c, Position position);
-    void drawPlayer(String color, Position position);
+    void drawPlayer(Position position);
     void drawWall(Position position);
     void drawObstacle(Position position);
+    void drawDelimiter(Position position);
     int getHeight();
-
 }
