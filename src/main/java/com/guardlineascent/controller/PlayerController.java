@@ -24,17 +24,17 @@ public class PlayerController extends Controller<Battlefield> {
                     shieldUser.changeShield();
                 }
                 break;
-            case PLAY_UP:
-                if (getModel().isClear(position)) player.setPosition(position.getUp());
+            case ARROW_UP:
+                if (getModel().isClear(position)) player.setPosition(position.getUp(player.getSpeed()));
                 break;
-            case PLAY_DOWN:
-                if (getModel().isClear(position)) player.setPosition(position.getDown());
+            case ARROW_DOWN:
+                if (getModel().isClear(position)) player.setPosition(position.getDown(player.getSpeed()));
                 break;
-            case RIGHT:
-                if (getModel().isClear(position)) player.setPosition(position.getRight());
+            case ARROW_RIGHT:
+                if (getModel().isClear(position)) player.setPosition(position.getRight(player.getSpeed()));
                 break;
-            case LEFT:
-                if (getModel().isClear(position)) player.setPosition(position.getLeft());
+            case ARROW_LEFT:
+                if (getModel().isClear(position)) player.setPosition(position.getLeft(player.getSpeed()));
                 break;
         }
 

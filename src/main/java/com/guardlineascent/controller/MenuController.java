@@ -19,10 +19,10 @@ public class MenuController extends Controller<Menu> {
             case SHUTDOWN:
                 game.setState(null);
                 break;
-            case LIST_UP:
+            case ARROW_UP:
                 getModel().selectPreviousOption();
                 break;
-            case LIST_DOWN:
+            case ARROW_DOWN:
                 getModel().selectNextOption();
                 break;
             case SELECT:

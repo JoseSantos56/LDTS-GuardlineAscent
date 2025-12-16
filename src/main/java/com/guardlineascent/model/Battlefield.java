@@ -5,6 +5,7 @@ import java.util.List;
 
 public class Battlefield implements ObservableBattlefield {
     private Player player;
+    private List<Wall> walls;
     private int currentLevel = 0;
     private boolean hasWon = false;
     private String backgroundColor = "#000000";
@@ -12,12 +13,20 @@ public class Battlefield implements ObservableBattlefield {
 
     private final List<LevelEventsListener> listeners = new ArrayList<>();
 
-    public Battlefield(Player player) {
+    public Player getPlayer() {
+        return player;
+    }
+
+    public void setPlayer(Player player) {
         this.player = player;
     }
 
-    public Player getPlayer() {
-        return player;
+    public List<Wall> getWalls() {
+        return walls;
+    }
+
+    public void setWalls(List<Wall> walls) {
+        this.walls = walls;
     }
 
     public void addListener(LevelEventsListener listener) {

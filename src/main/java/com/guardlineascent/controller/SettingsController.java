@@ -22,10 +22,10 @@ public class SettingsController extends Controller<Settings> {
             case SHUTDOWN:
                 game.setState(null);
                 break;
-            case LIST_UP:
+            case ARROW_UP:
                 getModel().selectPreviousOption();
                 break;
-            case LIST_DOWN:
+            case ARROW_DOWN:
                 getModel().selectNextOption();
                 break;
             case SELECT:

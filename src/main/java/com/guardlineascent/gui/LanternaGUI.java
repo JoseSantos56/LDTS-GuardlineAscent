@@ -67,20 +67,17 @@ public class LanternaGUI implements GUI {
 
         if (keyStroke.getKeyType() == KeyType.EOF) return ACTION.SHUTDOWN;
 
-        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'w') return ACTION.PLAY_UP;
-        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 's') return ACTION.PLAY_DOWN;
-        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'a') return ACTION.LEFT;
-        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'd') return ACTION.RIGHT;
+        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'w') return ACTION.SHOOT_UP;
+        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 's') return ACTION.SHOOT_DOWN;
+        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'a') return ACTION.SHOOT_LEFT;
+        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'd') return ACTION.SHOOT_RIGHT;
 
-        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'i') return ACTION.SHOOT_UP;
-        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'k') return ACTION.SHOOT_DOWN;
-        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'j') return ACTION.SHOOT_LEFT;
-        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'l') return ACTION.SHOOT_RIGHT;
+        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'r') return ACTION.ACTIVATE;
 
-        if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'h') return ACTION.ACTIVATE;
-
-        if (keyStroke.getKeyType() == KeyType.ArrowUp) return ACTION.LIST_UP;
-        if (keyStroke.getKeyType() == KeyType.ArrowDown) return ACTION.LIST_DOWN;
+        if (keyStroke.getKeyType() == KeyType.ArrowUp) return ACTION.ARROW_UP;
+        if (keyStroke.getKeyType() == KeyType.ArrowDown) return ACTION.ARROW_DOWN;
+        if (keyStroke.getKeyType() == KeyType.ArrowLeft) return ACTION.ARROW_LEFT;
+        if (keyStroke.getKeyType() == KeyType.ArrowRight) return ACTION.ARROW_RIGHT;
 
         if (keyStroke.getKeyType() == KeyType.Enter) return ACTION.SELECT;
 
@@ -135,10 +132,14 @@ public class LanternaGUI implements GUI {
     public void drawCharacter(String color, char c, Position position) {
         TextGraphics tg = screen.newTextGraphics();
         tg.setForegroundColor(TextColor.Factory.fromString(color));
-        tg.putString(position.getX(), position.getY() + 1, "" + c);
+        tg.putString(position.getX(), position.getY(), "" + c);
     }
 
     public void drawPlayer(String color, Position position) {
         drawCharacter(color, '!', position);
+    }
+
+    public void drawWall(Position position) {
+        drawCharacter("#FFFFFF", '*', position);
     }
 }

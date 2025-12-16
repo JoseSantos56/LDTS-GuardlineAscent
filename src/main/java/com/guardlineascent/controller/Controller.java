@@ -3,6 +3,8 @@ package com.guardlineascent.controller;
 import com.guardlineascent.Game;
 import com.guardlineascent.gui.GUI;
 
+import java.io.IOException;
+
 public abstract class Controller<T> {
     private final T model;
 
@@ -14,5 +16,5 @@ public abstract class Controller<T> {
         return model;
     }
 
-    public abstract void step(Game game, GUI.ACTION action, Character c, long time);
+    public abstract void step(Game game, GUI.ACTION action, Character c, long time) throws IOException;
 }

@@ -25,10 +25,10 @@ public class PauseController extends Controller<Pause> {
                         break;
                 }
                 break;
-            case LIST_UP:
+            case ARROW_UP:
                 getModel().selectPreviousOption();
                 break;
-            case LIST_DOWN:
+            case ARROW_DOWN:
                 getModel().selectNextOption();
                 break;
         }
