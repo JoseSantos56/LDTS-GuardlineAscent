@@ -14,6 +14,7 @@ public class Battlefield implements ObservableBattlefield, ShieldEventsListener 
     private List<Shooter> shooters;
     private List<Knight> knights;
     private List<Bullet> bullets = new ArrayList<>();
+    private Gem gem;
     private boolean hasShield = false;
     private int shieldHp = 1111;
     private int firstDelimiter;
@@ -65,6 +66,10 @@ public class Battlefield implements ObservableBattlefield, ShieldEventsListener 
         return knights;
     }
 
+    public Gem getGem() {
+        return gem;
+    }
+
     public void setShooters(List<Shooter> shooters) {
         this.shooters = shooters;
     }
@@ -85,6 +90,10 @@ public class Battlefield implements ObservableBattlefield, ShieldEventsListener 
         this.delimiters = delimiters;
     }
 
+    public void setGem(Gem gem) {
+        this.gem = gem;
+    }
+
     public void addListener(LevelEventsListener listener) {
         listeners.add(listener);
     }
@@ -95,8 +104,6 @@ public class Battlefield implements ObservableBattlefield, ShieldEventsListener 
             currentLevel = newLevel;
             notifyLevelChange();
         }
-
-        knights.removeIf(Knight::isDead);
     }
 
     private int calculatePlayerLevel(int playerY) {
@@ -117,6 +124,10 @@ public class Battlefield implements ObservableBattlefield, ShieldEventsListener 
 
     public boolean hasWon() {
         return hasWon;
+    }
+
+    public void won() {
+        hasWon = true;
     }
 
     public boolean isClearForPlayer(Position position) {
@@ -143,6 +154,7 @@ public class Battlefield implements ObservableBattlefield, ShieldEventsListener 
             if (k.getPosition().equals(position)) return false;
         }
         if (player.getPosition().equals(position)) return false;
+        if (gem.getPosition().equals(position)) return false;
         return true;
     }
 

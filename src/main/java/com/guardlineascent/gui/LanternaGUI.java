@@ -161,14 +161,18 @@ public class LanternaGUI implements GUI {
     }
 
     public void drawShooter(Position position, boolean dead) {
-        drawCharacter(dead ? "#000000": "#FFDD00", '~', position);
+        drawCharacter(dead ? "#000000" : "#FFDD00", '~', position);
     }
 
-    public void drawKnight(Position position) {
-        drawCharacter("#FF0000", '@', position);
+    public void drawKnight(Position position, boolean dead) {
+        drawCharacter(dead ? "#000000" : "#FF0000", '@', position);
     }
 
     public void drawBullet(Position position, boolean fromEnemy) {
         drawCharacter(fromEnemy ? "#FFDD00" : "#1100FF", '.', position);
+    }
+
+    public void drawGem(Position position) {
+        drawCharacter("#F652FF", 'Y', position);
     }
 }

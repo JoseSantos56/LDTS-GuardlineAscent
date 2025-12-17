@@ -2,6 +2,7 @@ package com.guardlineascent.controller;
 
 import com.guardlineascent.Game;
 import com.guardlineascent.gui.GUI;
+import com.guardlineascent.gui.LanternaGUI;
 import com.guardlineascent.model.*;
 import com.guardlineascent.state.PlayState;
 
@@ -15,6 +16,9 @@ public class GameOverController extends Controller<GameOver> {
         switch (action) {
             case SHUTDOWN:
                 game.setState(null);
+                break;
+            case SELECT:
+                game.setHomeState();
                 break;
         }
     }

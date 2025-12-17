@@ -29,19 +29,21 @@ public class KnightController extends Controller<Battlefield> {
         );
 
         for (Knight k : getModel().getKnights()) {
-            Position knightPos = k.getPosition();
-            if (adjacentPositions.contains(knightPos) && k.canStrike(time) && !k.isDead()) {
-                player.takeDamage(k.getDamagePerHit());
-            }
-            Position newPos;
-            if (knightPos.getX() > playerPos.getX()) newPos = knightPos.getLeft();
-            else if (knightPos.getX() < playerPos.getX()) newPos = knightPos.getRight();
-            else {
-                if (knightPos.getY() < playerPos.getY()) newPos = knightPos.getDown();
-                else newPos = knightPos.getUp();
-            }
-            if (getModel().isClearForKnight(newPos) && Math.abs(knightPos.getY() - playerPos.getY()) <= 8 && k.canMove(time)) {
-                k.setPosition(newPos);
+            if (!k.isDead()) {
+                Position knightPos = k.getPosition();
+                if (adjacentPositions.contains(knightPos) && k.canStrike(time)) {
+                    player.takeDamage(k.getDamagePerHit());
+                }
+                Position newPos;
+                if (knightPos.getX() > playerPos.getX()) newPos = knightPos.getLeft();
+                else if (knightPos.getX() < playerPos.getX()) newPos = knightPos.getRight();
+                else {
+                    if (knightPos.getY() < playerPos.getY()) newPos = knightPos.getDown();
+                    else newPos = knightPos.getUp();
+                }
+                if (getModel().isClearForKnight(newPos) && Math.abs(knightPos.getY() - playerPos.getY()) <= 10 && k.canMove(time)) {
+                    k.setPosition(newPos);
+                }
             }
         }
         getModel().update();

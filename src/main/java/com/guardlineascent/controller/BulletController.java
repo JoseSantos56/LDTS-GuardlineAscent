@@ -57,7 +57,7 @@ public class BulletController extends Controller<Battlefield> {
             for (Shooter s : getModel().getShooters()) {
                 if (s.getPosition().equals(b.getPosition()) && !b.isFromEnemy()) {
                     toRemove.add(b);
-                    s.takeDamage(b.getDamage());
+                    if (!s.isDead()) s.takeDamage(b.getDamage());
                     skipBullet = true;
                     break;
                 }
@@ -68,7 +68,7 @@ public class BulletController extends Controller<Battlefield> {
             for (Knight k : getModel().getKnights()) {
                 if (k.getPosition().equals(b.getPosition())) {
                     toRemove.add(b);
-                    k.takeDamage(b.getDamage());
+                    if (!k.isDead()) k.takeDamage(b.getDamage());
                     skipBullet = true;
                     break;
                 }

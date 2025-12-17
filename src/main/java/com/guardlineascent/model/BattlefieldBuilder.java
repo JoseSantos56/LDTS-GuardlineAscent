@@ -121,6 +121,18 @@ public class BattlefieldBuilder {
         return knights;
     }
 
+    private Gem createGem() {
+        for (int y = 1; y < secondDelimiter; y++) {
+            String line = lines.get(y);
+            for (int x = 1; x < line.length() - 1; x++) {
+                if (line.charAt(x) == 'G') {
+                    return new Gem(x, y);
+                }
+            }
+        }
+        return null;
+    }
+
     public Battlefield build(Player player, int screenHeight) {
         Viewport viewport = new Viewport(screenHeight, lines.size());
         Battlefield battlefield = new Battlefield(player, viewport, firstDelimiter, secondDelimiter);
@@ -129,6 +141,7 @@ public class BattlefieldBuilder {
         battlefield.setWalls(createWalls());
         battlefield.setObstacles(createObstacles());
         battlefield.setDelimiters(createDelimiters());
+        battlefield.setGem(createGem());
         return battlefield;
     }
 }

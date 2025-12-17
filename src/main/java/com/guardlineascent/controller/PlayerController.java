@@ -20,85 +20,90 @@ public class PlayerController extends Controller<Battlefield> {
 
         Player player = getModel().getPlayer();
         Position position = player.getPosition();
-        Position newPos;
 
-        switch (action) {
-            case ACTIVATE:
-                if (getModel().getPlayer() instanceof ShieldUser shieldUser) {
-                    shieldUser.changeShield();
-                }
-                break;
-            case SHOOT_UP:
-                if (time - lastShot >= player.getCooldown()) {
-                    getModel().addBullet(new Bullet(position, Direction.UP, player.getDamagePerBullet(), false));
-                    lastShot = time;
-                }
-                break;
-            case SHOOT_DOWN:
-                if (time - lastShot >= player.getCooldown()) {
-                    getModel().addBullet(new Bullet(position, Direction.DOWN, player.getDamagePerBullet(), false));
-                    lastShot = time;
-                }
-                break;
-            case SHOOT_LEFT:
-                if (time - lastShot >= player.getCooldown()) {
-                    getModel().addBullet(new Bullet(position, Direction.LEFT, player.getDamagePerBullet(), false));
-                    lastShot = time;
-                }
-                break;
-            case SHOOT_RIGHT:
-                if (time - lastShot >= player.getCooldown()) {
-                    getModel().addBullet(new Bullet(position, Direction.RIGHT, player.getDamagePerBullet(), false));
-                    lastShot = time;
-                }
-                break;
-            case ARROW_UP:
-                if (time - lastMovement >= player.getSpeed()) {
-                    newPos = position.getUp();
-                    if (getModel().isClearForPlayer(newPos)) {
-                        player.setPosition(newPos);
-                        lastMovement = time;
-                        Viewport vp = getModel().getViewport();
-                        if (
-                                (vp.getMapHeight() - position.getY() > vp.getScreenHeight() / 2) &&
-                                        (position.getY() > (vp.getScreenHeight() / 2) + 1 || vp.getOffset() < vp.getMapHeight() - vp.getScreenHeight())
-                        ) vp.incrementOffset();
+        if (position.equals(getModel().getGem().getPosition())) {
+            getModel().won();
+        } else {
+            Position newPos;
+
+            switch (action) {
+                case ACTIVATE:
+                    if (getModel().getPlayer() instanceof ShieldUser shieldUser) {
+                        shieldUser.changeShield();
                     }
-                }
-                break;
-            case ARROW_DOWN:
-                if (time - lastMovement >= player.getSpeed()) {
-                    newPos = position.getDown();
-                    if (getModel().isClearForPlayer(newPos)) {
-                        player.setPosition(newPos);
-                        lastMovement = time;
-                        Viewport vp = getModel().getViewport();
-                        if (
-                                (vp.getMapHeight() - position.getY() > (vp.getScreenHeight() / 2) + 1 || vp.getOffset() > 0) &&
-                                        (position.getY() > vp.getScreenHeight() / 2)
-                        ) vp.decrementOffset();
+                    break;
+                case SHOOT_UP:
+                    if (time - lastShot >= player.getCooldown()) {
+                        getModel().addBullet(new Bullet(position, Direction.UP, player.getDamagePerBullet(), false));
+                        lastShot = time;
                     }
-                }
-                break;
-            case ARROW_RIGHT:
-                if (time - lastMovement >= player.getSpeed()) {
-                    newPos = position.getRight();
-                    if (getModel().isClearForPlayer(newPos)) {
-                        player.setPosition(newPos);
-                        lastMovement = time;
+                    break;
+                case SHOOT_DOWN:
+                    if (time - lastShot >= player.getCooldown()) {
+                        getModel().addBullet(new Bullet(position, Direction.DOWN, player.getDamagePerBullet(), false));
+                        lastShot = time;
                     }
-                }
-                break;
-            case ARROW_LEFT:
-                if (time - lastMovement >= player.getSpeed()) {
-                    newPos = position.getLeft();
-                    if (getModel().isClearForPlayer(newPos)) {
-                        player.setPosition(newPos);
-                        lastMovement = time;
+                    break;
+                case SHOOT_LEFT:
+                    if (time - lastShot >= player.getCooldown()) {
+                        getModel().addBullet(new Bullet(position, Direction.LEFT, player.getDamagePerBullet(), false));
+                        lastShot = time;
                     }
-                }
-                break;
+                    break;
+                case SHOOT_RIGHT:
+                    if (time - lastShot >= player.getCooldown()) {
+                        getModel().addBullet(new Bullet(position, Direction.RIGHT, player.getDamagePerBullet(), false));
+                        lastShot = time;
+                    }
+                    break;
+                case ARROW_UP:
+                    if (time - lastMovement >= player.getSpeed()) {
+                        newPos = position.getUp();
+                        if (getModel().isClearForPlayer(newPos)) {
+                            player.setPosition(newPos);
+                            lastMovement = time;
+                            Viewport vp = getModel().getViewport();
+                            if (
+                                    (vp.getMapHeight() - position.getY() > vp.getScreenHeight() / 2) &&
+                                            (position.getY() > (vp.getScreenHeight() / 2) + 1 || vp.getOffset() < vp.getMapHeight() - vp.getScreenHeight())
+                            ) vp.incrementOffset();
+                        }
+                    }
+                    break;
+                case ARROW_DOWN:
+                    if (time - lastMovement >= player.getSpeed()) {
+                        newPos = position.getDown();
+                        if (getModel().isClearForPlayer(newPos)) {
+                            player.setPosition(newPos);
+                            lastMovement = time;
+                            Viewport vp = getModel().getViewport();
+                            if (
+                                    (vp.getMapHeight() - position.getY() > (vp.getScreenHeight() / 2) + 1 || vp.getOffset() > 0) &&
+                                            (position.getY() > vp.getScreenHeight() / 2)
+                            ) vp.decrementOffset();
+                        }
+                    }
+                    break;
+                case ARROW_RIGHT:
+                    if (time - lastMovement >= player.getSpeed()) {
+                        newPos = position.getRight();
+                        if (getModel().isClearForPlayer(newPos)) {
+                            player.setPosition(newPos);
+                            lastMovement = time;
+                        }
+                    }
+                    break;
+                case ARROW_LEFT:
+                    if (time - lastMovement >= player.getSpeed()) {
+                        newPos = position.getLeft();
+                        if (getModel().isClearForPlayer(newPos)) {
+                            player.setPosition(newPos);
+                            lastMovement = time;
+                        }
+                    }
+                    break;
+            }
+            getModel().update();
         }
-        getModel().update();
     }
 }

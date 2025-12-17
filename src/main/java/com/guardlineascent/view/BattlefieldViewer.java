@@ -53,8 +53,14 @@ public class BattlefieldViewer extends Viewer<Battlefield> {
             Position worldPos = k.getPosition();
             if (vp.isVisible(worldPos)) {
                 Position screenPos = vp.worldToScreen(worldPos);
-                gui.drawKnight(screenPos);
+                gui.drawKnight(screenPos, k.isDead());
             }
+        }
+
+        Position worldGemPos = model.getGem().getPosition();
+        if (vp.isVisible(worldGemPos)) {
+            Position screenGemPos = vp.worldToScreen(worldGemPos);
+            gui.drawGem(screenGemPos);
         }
 
         gui.drawPlayer(vp.worldToScreen(player.getPosition()));

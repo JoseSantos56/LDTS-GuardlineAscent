@@ -10,10 +10,14 @@ public class GameOverViewer extends Viewer<GameOver> {
     }
 
     public void drawModel(GUI gui) {
-        GameOver superpowerSelection = getModel();
+        GameOver model = getModel();
 
-        gui.drawFill(superpowerSelection.getBackgroundColor());
+        gui.drawFill(model.getBackgroundColor());
 
-        gui.drawText("GAME OVER PAGE", superpowerSelection.getStringColor(), superpowerSelection.getBackgroundColor(), new Position(27, 7));
+        gui.drawText("GAME OVER PAGE", model.getStringColor(), model.getBackgroundColor(), new Position(27, 7));
+
+        gui.drawText("Final HP: " + model.getFinalHp(), model.getStringColor(), model.getBackgroundColor(), new Position(27, 9));
+
+        gui.drawText("Press ENTER to return to the menu", model.getStringColor(), model.getBackgroundColor(), new Position(27, 11));
     }
 }
