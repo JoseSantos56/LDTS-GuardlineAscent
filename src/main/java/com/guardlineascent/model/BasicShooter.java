@@ -1,16 +1,13 @@
 package com.guardlineascent.model;
 
 public class BasicShooter extends Element implements Shooter {
-    private int hp;
-    private int damagePerBullet;
-    private long cooldown;
-    private long lastShot;
+    private int hp = 400;
+    private int damagePerBullet = 27;
+    private int cooldown = 2000;
+    private long lastShot = 0;
 
     public BasicShooter(int x, int y) {
         super(x, y);
-        hp = 400;
-        damagePerBullet = 27;
-        cooldown = 2000;
     }
 
     public int getHp() {
@@ -21,7 +18,7 @@ public class BasicShooter extends Element implements Shooter {
         return damagePerBullet;
     }
 
-    public long getCooldown() {
+    public int getCooldown() {
         return cooldown;
     }
 

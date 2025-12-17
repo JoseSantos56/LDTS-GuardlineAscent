@@ -4,7 +4,7 @@ public interface Shooter {
     int getHp();
     int getDamagePerBullet();
     void takeDamage(int amount);
-    long getCooldown();
+    int getCooldown();
     Position getPosition();
     boolean canShoot(long time);
     boolean isDead();

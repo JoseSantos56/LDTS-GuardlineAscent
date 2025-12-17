@@ -22,7 +22,7 @@ public interface GUI {
     void drawWall(Position position);
     void drawObstacle(Position position);
     void drawDelimiter(Position position);
-    void drawShooter(Position position);
+    void drawShooter(Position position, boolean dead);
     void drawKnight(Position position);
     void drawBullet(Position position, boolean fromEnemy);
     int getHeight();

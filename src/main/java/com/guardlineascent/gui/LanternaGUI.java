@@ -160,8 +160,8 @@ public class LanternaGUI implements GUI {
         return height;
     }
 
-    public void drawShooter(Position position) {
-        drawCharacter("#FFDD00", '~', position);
+    public void drawShooter(Position position, boolean dead) {
+        drawCharacter(dead ? "#000000": "#FFDD00", '~', position);
     }
 
     public void drawKnight(Position position) {

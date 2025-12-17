@@ -11,7 +11,7 @@ public class ShooterBoostDecorator extends ShooterDecorator{
     }
 
     @Override
-    public long getCooldown() {
+    public int getCooldown() {
         return decorated.getCooldown() / 2;
     }
 }

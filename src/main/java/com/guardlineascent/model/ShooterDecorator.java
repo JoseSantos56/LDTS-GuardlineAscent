@@ -2,6 +2,7 @@ package com.guardlineascent.model;
 
 public class ShooterDecorator implements Shooter {
     protected final Shooter decorated;
+    private long lastShot = 0;
 
     public ShooterDecorator(Shooter shooter) {
         decorated = shooter;
@@ -15,7 +16,7 @@ public class ShooterDecorator implements Shooter {
         return decorated.getDamagePerBullet();
     }
 
-    public long getCooldown() {
+    public int getCooldown() {
         return decorated.getCooldown();
     }
 
@@ -28,7 +29,11 @@ public class ShooterDecorator implements Shooter {
     }
 
     public boolean canShoot(long time) {
-        return decorated.canShoot(time);
+        if (time - lastShot >= getCooldown()) {
+            lastShot = time;
+            return true;
+        }
+        return false;
     }
 
     public boolean isDead() {

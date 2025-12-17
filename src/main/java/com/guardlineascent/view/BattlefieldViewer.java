@@ -29,7 +29,7 @@ public class BattlefieldViewer extends Viewer<Battlefield> {
             Position worldPos = s.getPosition();
             if (vp.isVisible(worldPos)) {
                 Position screenPos = vp.worldToScreen(worldPos);
-                gui.drawShooter(screenPos);
+                gui.drawShooter(screenPos, s.isDead());
             }
         }
 

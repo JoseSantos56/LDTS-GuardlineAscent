@@ -85,7 +85,6 @@ public class Battlefield implements ObservableBattlefield {
             notifyLevelChange();
         }
 
-        shooters.removeIf(Shooter::isDead);
         knights.removeIf(Knight::isDead);
     }
 
