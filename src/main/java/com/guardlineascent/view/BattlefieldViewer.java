@@ -22,6 +22,22 @@ public class BattlefieldViewer extends Viewer<Battlefield> {
             }
         }
 
+        for (Shooter s : model.getShooters()) {
+            Position worldPos = s.getPosition();
+            if (vp.isVisible(worldPos)) {
+                Position screenPos = vp.worldToScreen(worldPos);
+                gui.drawShooter(screenPos);
+            }
+        }
+
+        for (Knight k : model.getKnights()) {
+            Position worldPos = k.getPosition();
+            if (vp.isVisible(worldPos)) {
+                Position screenPos = vp.worldToScreen(worldPos);
+                gui.drawKnight(screenPos);
+            }
+        }
+
         for (Obstacle o : model.getObstacles()) {
             Position worldPos = o.getPosition();
             if (vp.isVisible(worldPos)) {

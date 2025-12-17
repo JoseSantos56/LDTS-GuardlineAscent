@@ -19,8 +19,8 @@ public class PlayerDecorator implements Player {
         return decorated.getSpeed();
     }
 
-    public long getRecoilTime() {
-        return decorated.getRecoilTime();
+    public long getCooldown() {
+        return decorated.getCooldown();
     }
 
     public Position getPosition() {

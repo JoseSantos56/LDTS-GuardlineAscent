@@ -11,7 +11,7 @@ public class WeaponBoostDecorator extends PlayerDecorator {
     }
 
     @Override
-    public long getRecoilTime() {
-        return decorated.getRecoilTime() / 2;
+    public long getCooldown() {
+        return decorated.getCooldown() / 2;
     }
 }

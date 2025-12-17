@@ -7,5 +7,5 @@ public interface Player {
     Position getPosition();
     void setPosition(Position position);
     void takeDamage(int amount);
-    long getRecoilTime();
+    long getCooldown();
 }

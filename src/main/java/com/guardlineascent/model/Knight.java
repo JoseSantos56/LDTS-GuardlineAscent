@@ -1,0 +1,11 @@
+package com.guardlineascent.model;
+
+public interface Knight {
+    int getHp();
+    int getDamagePerHit();
+    void takeDamage(int amount);
+    long getCooldown();
+    int getSpeed();
+    Position getPosition();
+    void setPosition(Position position);
+}

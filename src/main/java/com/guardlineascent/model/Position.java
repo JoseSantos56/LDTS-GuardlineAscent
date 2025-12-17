@@ -17,20 +17,20 @@ public class Position {
         return y;
     }
 
-    public Position getLeft(int speed) {
-        return new Position(x - speed, y);
+    public Position getLeft() {
+        return new Position(x - 1, y);
     }
 
-    public Position getRight(int speed) {
-        return new Position(x + speed, y);
+    public Position getRight() {
+        return new Position(x + 1, y);
     }
 
-    public Position getUp(int speed) {
-        return new Position(x, y - speed);
+    public Position getUp() {
+        return new Position(x, y - 1);
     }
 
-    public Position getDown(int speed) {
-        return new Position(x, y + speed);
+    public Position getDown() {
+        return new Position(x, y + 1);
     }
 
     @Override

@@ -11,6 +11,8 @@ public class Battlefield implements ObservableBattlefield {
     private List<Wall> walls;
     private List<Obstacle> obstacles;
     private List<Delimiter> delimiters;
+    private List<Shooter> shooters;
+    private List<Knight> knights;
     private int firstDelimiter;
     private int secondDelimiter;
     private int currentLevel = 0;
@@ -41,6 +43,22 @@ public class Battlefield implements ObservableBattlefield {
 
     public List<Delimiter> getDelimiters() {
         return delimiters;
+    }
+
+    public List<Shooter> getShooters() {
+        return shooters;
+    }
+
+    public List<Knight> getKnights() {
+        return knights;
+    }
+
+    public void setShooters(List<Shooter> shooters) {
+        this.shooters = shooters;
+    }
+
+    public void setKnights(List<Knight> knights) {
+        this.knights = knights;
     }
 
     public void setWalls(List<Wall> walls) {
@@ -92,6 +110,9 @@ public class Battlefield implements ObservableBattlefield {
         }
         for (Obstacle o : obstacles) {
             if (o.getPosition().equals(position)) return false;
+        }
+        for (Shooter s : shooters) {
+            if (s.getPosition().equals(position)) return false;
         }
         return true;
     }

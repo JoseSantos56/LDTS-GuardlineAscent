@@ -1,6 +1,5 @@
 package com.guardlineascent.gui;
 
-import com.googlecode.lanterna.input.KeyStroke;
 import com.guardlineascent.model.Position;
 import java.io.IOException;
 
@@ -23,5 +22,7 @@ public interface GUI {
     void drawWall(Position position);
     void drawObstacle(Position position);
     void drawDelimiter(Position position);
+    void drawShooter(Position position);
+    void drawKnight(Position position);
     int getHeight();
 }

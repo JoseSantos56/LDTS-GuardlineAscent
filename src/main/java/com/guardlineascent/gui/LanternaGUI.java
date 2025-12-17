@@ -140,7 +140,7 @@ public class LanternaGUI implements GUI {
     }
 
     public void drawPlayer(Position position) {
-        drawCharacter("#12BFFF", '!', position);
+        drawCharacter("#FFDD00", '@', position);
     }
 
     public void drawWall(Position position) {
@@ -148,14 +148,22 @@ public class LanternaGUI implements GUI {
     }
 
     public void drawObstacle(Position position) {
-        drawCharacter("#FFDD00", 'O', position);
+        drawCharacter("#12BFFF", '*', position);
     }
 
     public void drawDelimiter(Position position) {
-        drawCharacter("#FF0000", '_', position);
+        drawCharacter("#FFFFFF", '_', position);
     }
 
     public int getHeight() {
         return height;
+    }
+
+    public void drawShooter(Position position) {
+        drawCharacter("#BB42FF", '~', position);
+    }
+
+    public void drawKnight(Position position) {
+        drawCharacter("#FF0000", '!', position);
     }
 }

@@ -12,7 +12,7 @@ public class SuperpowerSelection {
 
     public SuperpowerSelection() {
         options = Arrays.asList(
-                "2x Speed",
+                "3x Speed",
                 "Shield",
                 "Deadlier Gun",
                 "Return"

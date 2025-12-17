@@ -44,9 +44,9 @@ public class BattlefieldBuilder {
     private List<Obstacle> createObstacles() {
         List<Obstacle> obstacles = new ArrayList<>();
 
-        for (int y = 0; y < lines.size(); y++) {
+        for (int y = 1; y < lines.size() - 1; y++) {
             String line = lines.get(y);
-            for (int x = 0; x < line.length(); x++)
+            for (int x = 1; x < line.length() - 1; x++)
                 if (line.charAt(x) == 'O') obstacles.add(new Obstacle(x, y));
         }
 
@@ -54,7 +54,7 @@ public class BattlefieldBuilder {
     }
 
     private void setDelimiters() {
-        for (int y = 0; y < lines.size(); y++) {
+        for (int y = 2; y < lines.size() - 2; y++) {
             String line = lines.get(y);
             if (line.charAt(1) == 'S') {
                 secondDelimiter = y;
@@ -77,9 +77,55 @@ public class BattlefieldBuilder {
         return delimiters;
     }
 
+    private List<Shooter> createShooters() {
+        List<Shooter> shooters = new ArrayList<>();
+
+        for (int y = 1; y < secondDelimiter; y++) {
+            String line = lines.get(y);
+            if (line.charAt(0) == 'A') shooters.add(new ShooterBoostDecorator(new ShooterBoostDecorator(new BasicShooter(0, y))));
+            if (line.charAt(line.length() - 1) == 'A') shooters.add(new ShooterBoostDecorator(new ShooterBoostDecorator(new BasicShooter(line.length() - 1, y))));
+        }
+        for (int y = secondDelimiter + 1; y < firstDelimiter; y++) {
+            String line = lines.get(y);
+            if (line.charAt(0) == 'A') shooters.add(new ShooterBoostDecorator(new BasicShooter(0, y)));
+            if (line.charAt(line.length() - 1) == 'A') shooters.add(new ShooterBoostDecorator(new BasicShooter(line.length() - 1, y)));
+        }
+        for (int y = firstDelimiter + 1; y < lines.size() - 1; y++) {
+            String line = lines.get(y);
+            if (line.charAt(0) == 'A') shooters.add(new BasicShooter(0, y));
+            if (line.charAt(line.length() - 1) == 'A') shooters.add(new BasicShooter(line.length() - 1, y));
+        }
+
+        return shooters;
+    }
+
+    private List<Knight> createKnights() {
+        List<Knight> knights = new ArrayList<>();
+
+        for (int y = 1; y < secondDelimiter; y++) {
+            String line = lines.get(y);
+            for (int x = 1; x < line.length() - 1; x++)
+                if (line.charAt(x) == 'C') knights.add(new KnightBoostDecorator(new KnightBoostDecorator(new BasicKnight(x, y))));
+        }
+        for (int y = secondDelimiter + 1; y < firstDelimiter; y++) {
+            String line = lines.get(y);
+            for (int x = 1; x < line.length() - 1; x++)
+                if (line.charAt(x) == 'C') knights.add(new KnightBoostDecorator(new BasicKnight(x, y)));
+        }
+        for (int y = firstDelimiter + 1; y < lines.size() - 1; y++) {
+            String line = lines.get(y);
+            for (int x = 1; x < line.length() - 1; x++)
+                if (line.charAt(x) == 'C') knights.add(new BasicKnight(x, y));
+        }
+
+        return knights;
+    }
+
     public Battlefield build(Player player, int screenHeight) {
         Viewport viewport = new Viewport(screenHeight, lines.size());
         Battlefield battlefield = new Battlefield(player, viewport, firstDelimiter, secondDelimiter);
+        battlefield.setShooters(createShooters());
+        battlefield.setKnights(createKnights());
         battlefield.setWalls(createWalls());
         battlefield.setObstacles(createObstacles());
         battlefield.setDelimiters(createDelimiters());
