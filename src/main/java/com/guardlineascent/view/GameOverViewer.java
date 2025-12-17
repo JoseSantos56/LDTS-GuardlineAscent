@@ -18,6 +18,8 @@ public class GameOverViewer extends Viewer<GameOver> {
 
         gui.drawText("Final HP: " + model.getFinalHp(), model.getStringColor(), model.getBackgroundColor(), new Position(27, 9));
 
-        gui.drawText("Press ENTER to return to the menu", model.getStringColor(), model.getBackgroundColor(), new Position(27, 11));
+        gui.drawText("Time spent: " + model.getTotalTime() / 1000 + " seconds", model.getStringColor(), model.getBackgroundColor(), new Position(27, 11));
+
+        gui.drawText("Press ESCAPE to return to the menu", model.getStringColor(), model.getBackgroundColor(), new Position(27, 13));
     }
 }

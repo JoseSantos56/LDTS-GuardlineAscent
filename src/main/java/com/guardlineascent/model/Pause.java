@@ -10,13 +10,19 @@ public class Pause {
     private String backgroundColor = "#000000";
     private String stringColor = "#FFFFFF";
     private String highlightColor = "#FFDD00";
+    private long initialTime;
 
-    public Pause(Battlefield callingBattlefield) {
+    public Pause(Battlefield callingBattlefield, long initialTime) {
         options = Arrays.asList(
                 "Resume",
                 "Quit"
         );
+        this.initialTime = initialTime;
         this.callingBattlefield = callingBattlefield;
+    }
+
+    public long getInitialTime() {
+        return initialTime;
     }
 
     public int getCurrentOption() {

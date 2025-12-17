@@ -15,6 +15,8 @@ public class Battlefield implements ObservableBattlefield, ShieldEventsListener 
     private List<Knight> knights;
     private List<Bullet> bullets = new ArrayList<>();
     private Gem gem;
+    private long initialBattlefieldTime;
+    private long totalPauseTime = 0;
     private boolean hasShield = false;
     private int shieldHp = 1111;
     private int firstDelimiter;
@@ -26,11 +28,12 @@ public class Battlefield implements ObservableBattlefield, ShieldEventsListener 
 
     private final List<LevelEventsListener> listeners = new ArrayList<>();
 
-    public Battlefield(Player player, Viewport viewport, int firstDelimiter, int secondDelimiter) {
+    public Battlefield(Player player, Viewport viewport, int firstDelimiter, int secondDelimiter, long initialTime) {
         this.player = player;
         this.viewport = viewport;
         this.firstDelimiter = firstDelimiter;
         this.secondDelimiter = secondDelimiter;
+        initialBattlefieldTime = initialTime;
 
         if (player instanceof ShieldUser user) {
             user.addListener(this);
@@ -68,6 +71,18 @@ public class Battlefield implements ObservableBattlefield, ShieldEventsListener 
 
     public Gem getGem() {
         return gem;
+    }
+
+    public void addPauseTime(long time) {
+        this.totalPauseTime += time;
+    }
+
+    public long getTotalPauseTime() {
+        return totalPauseTime;
+    }
+
+    public long getInitialBattlefieldTime() {
+        return initialBattlefieldTime;
     }
 
     public void setShooters(List<Shooter> shooters) {

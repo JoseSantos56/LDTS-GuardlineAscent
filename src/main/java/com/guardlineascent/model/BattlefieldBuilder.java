@@ -133,9 +133,9 @@ public class BattlefieldBuilder {
         return null;
     }
 
-    public Battlefield build(Player player, int screenHeight) {
+    public Battlefield build(Player player, int screenHeight, long time) {
         Viewport viewport = new Viewport(screenHeight, lines.size());
-        Battlefield battlefield = new Battlefield(player, viewport, firstDelimiter, secondDelimiter);
+        Battlefield battlefield = new Battlefield(player, viewport, firstDelimiter, secondDelimiter, time);
         battlefield.setShooters(createShooters());
         battlefield.setKnights(createKnights());
         battlefield.setWalls(createWalls());

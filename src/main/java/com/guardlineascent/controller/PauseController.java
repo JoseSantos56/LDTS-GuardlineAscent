@@ -18,6 +18,7 @@ public class PauseController extends Controller<Pause> {
             case SELECT:
                 switch (getModel().getCurrentOption()) {
                     case 0:
+                        getModel().getCallingBattlefield().addPauseTime(time-getModel().getInitialTime());
                         game.setState(new PlayState(getModel().getCallingBattlefield()));
                         break;
                     case 1:

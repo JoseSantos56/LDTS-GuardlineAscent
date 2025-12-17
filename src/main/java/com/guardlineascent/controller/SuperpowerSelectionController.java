@@ -28,13 +28,13 @@ public class SuperpowerSelectionController extends Controller<SuperpowerSelectio
             case SELECT:
                 switch (getModel().getCurrentOption()) {
                     case 0:
-                        game.setState(new PlayState(new BattlefieldBuilder().build(new SpeedBoostDecorator(new BasicPlayer()), screenHeight)));
+                        game.setState(new PlayState(new BattlefieldBuilder().build(new SpeedBoostDecorator(new BasicPlayer()), screenHeight, time)));
                         break;
                     case 1:
-                        game.setState(new PlayState(new BattlefieldBuilder().build(new ShieldDecorator(new BasicPlayer()), screenHeight)));
+                        game.setState(new PlayState(new BattlefieldBuilder().build(new ShieldDecorator(new BasicPlayer()), screenHeight, time)));
                         break;
                     case 2:
-                        game.setState(new PlayState(new BattlefieldBuilder().build(new WeaponBoostDecorator(new BasicPlayer()), screenHeight)));
+                        game.setState(new PlayState(new BattlefieldBuilder().build(new WeaponBoostDecorator(new BasicPlayer()), screenHeight, time)));
                         break;
                     case 3:
                         game.setHomeState();

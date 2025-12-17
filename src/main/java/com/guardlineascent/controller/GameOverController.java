@@ -17,7 +17,7 @@ public class GameOverController extends Controller<GameOver> {
             case SHUTDOWN:
                 game.setState(null);
                 break;
-            case SELECT:
+            case ESCAPE:
                 game.setHomeState();
                 break;
         }
