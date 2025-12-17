@@ -1,6 +1,6 @@
 package com.guardlineascent.model;
 
-public class LevelChangeEvent implements GameEvent {
+public class LevelChangeEvent {
     private int newLevel;
 
     public LevelChangeEvent(int newLevel) {

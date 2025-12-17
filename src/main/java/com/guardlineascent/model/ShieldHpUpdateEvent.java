@@ -1,6 +1,6 @@
 package com.guardlineascent.model;
 
-public class ShieldHpUpdateEvent implements GameEvent{
+public class ShieldHpUpdateEvent {
     private int newHp;
 
     public ShieldHpUpdateEvent(int newHp) {

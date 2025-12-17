@@ -66,3 +66,4 @@ que é similar.
 * Henrique Pinto - 35%
 * Inês Reis - 30%
 * José Dinis Santos - 35%
+* 

@@ -1,4 +1,4 @@
-package com.guardlineascent.model;
-
-public interface GameEvent {
-}
+//package com.guardlineascent.model;
+//
+//public interface GameEvent {
+//}
