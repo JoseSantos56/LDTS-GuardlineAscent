@@ -99,6 +99,6 @@ public class PlayerController extends Controller<Battlefield> {
                 }
                 break;
         }
-        getModel().updatePlayer(player);
+        getModel().update();
     }
 }

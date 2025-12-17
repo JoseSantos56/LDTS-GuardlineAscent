@@ -78,14 +78,15 @@ public class Battlefield implements ObservableBattlefield {
         listeners.add(listener);
     }
 
-    public void updatePlayer(Player player) {
+    public void update() {
         int newLevel = calculatePlayerLevel(player.getPosition().getY());
         if (newLevel != currentLevel) {
             currentLevel = newLevel;
             notifyLevelChange();
         }
 
-        // other update logic: enemies, bullets, collisions
+        shooters.removeIf(Shooter::isDead);
+        knights.removeIf(Knight::isDead);
     }
 
     private int calculatePlayerLevel(int playerY) {

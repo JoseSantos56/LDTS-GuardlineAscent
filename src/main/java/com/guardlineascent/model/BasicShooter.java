@@ -29,11 +29,15 @@ public class BasicShooter extends Element implements Shooter {
         hp = Math.max(0, hp - amount);
     }
 
-    public boolean canMove(long time) {
+    public boolean canShoot(long time) {
         if (time - lastShot >= cooldown) {
             lastShot = time;
             return true;
         }
         return false;
+    }
+
+    public boolean isDead() {
+        return hp == 0;
     }
 }

@@ -8,4 +8,5 @@ public interface Knight {
     int getSpeed();
     Position getPosition();
     void setPosition(Position position);
+    boolean isDead();
 }

@@ -34,4 +34,8 @@ public class PlayerDecorator implements Player {
     public void takeDamage(int amount) {
         decorated.takeDamage(amount);
     }
+
+    public boolean isDead() {
+        return decorated.isDead();
+    }
 }
