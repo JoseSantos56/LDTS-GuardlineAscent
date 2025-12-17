@@ -14,6 +14,9 @@ public interface GUI {
 
     void drawFill(String color);
     void drawText(String text, String fgColor, String bgColor, Position position);
+
+    void drawTextCentered(String text, String fgColor, String bgColor, int y);
+
     void clear();
     void refresh() throws IOException;
     void close() throws IOException;
@@ -25,5 +28,7 @@ public interface GUI {
     void drawShooter(Position position, boolean dead);
     void drawKnight(Position position);
     void drawBullet(Position position, boolean fromEnemy);
+
     int getHeight();
+    int getWidth();
 }

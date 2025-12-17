@@ -171,4 +171,15 @@ public class LanternaGUI implements GUI {
     public void drawBullet(Position position, boolean fromEnemy) {
         drawCharacter(fromEnemy ? "#FFDD00" : "#1100FF", '.', position);
     }
+    @Override
+    public void drawTextCentered(String textToDraw, String fgColor, String bgColor, int verticalPosition) {
+        int terminalWidth = screen.getTerminalSize().getColumns();
+        int centerHorizontalPosition = (terminalWidth - textToDraw.length()) / 2;
+
+        drawText(textToDraw, fgColor, bgColor, new Position(centerHorizontalPosition, verticalPosition));
+    }
+    @Override
+    public int getWidth() {
+        return width;
+    }
 }

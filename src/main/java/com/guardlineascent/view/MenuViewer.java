@@ -3,8 +3,6 @@ package com.guardlineascent.view;
 import com.guardlineascent.gui.GUI;
 import com.guardlineascent.model.Menu;
 
-import com.guardlineascent.model.Position;
-
 import java.util.List;
 
 public class MenuViewer extends Viewer<Menu> {
@@ -12,22 +10,21 @@ public class MenuViewer extends Viewer<Menu> {
         super(model);
     }
 
+    @Override
     public void drawModel(GUI gui) {
         Menu menu = getModel();
 
         gui.drawFill(menu.getBackgroundColor());
 
-        gui.drawText("HOME PAGE", menu.getStringColor(), menu.getBackgroundColor(), new Position(28, 10));
+        gui.drawTextCentered("HOME PAGE", menu.getStringColor(), menu.getBackgroundColor(), 10);
 
         List<String> options = menu.getOptions();
-        for (int i =  0; i < options.size(); i++){
-            int y = 15 + 3 * i;
-            if(i == menu.getCurrentOption()){
-                gui.drawText(options.get(i), menu.getHighlightColor(), menu.getBackgroundColor(), new Position(29, y));
-            }
-            else{
-                gui.drawText(options.get(i), menu.getStringColor(), menu.getBackgroundColor(), new Position(29, y));
-            }
+        for (int i = 0; i < options.size(); i++) {
+            int verticalPosition = 15 + 3 * i;
+            String highlightColor = (i == menu.getCurrentOption()) ? menu.getHighlightColor() : menu.getStringColor();
+
+            gui.drawTextCentered(options.get(i), highlightColor, menu.getBackgroundColor(), verticalPosition);
+
         }
     }
 }
