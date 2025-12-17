@@ -17,16 +17,16 @@ public class PauseViewer extends Viewer<Pause> {
 
         gui.drawFill(superpowerSelection.getBackgroundColor());
 
-        gui.drawText("PAUSE PAGE", superpowerSelection.getStringColor(), superpowerSelection.getBackgroundColor(), new Position(27, 7));
+        gui.drawCenteredText("PAUSE PAGE", superpowerSelection.getStringColor(), superpowerSelection.getBackgroundColor(), 7);
 
         List<String> options = superpowerSelection.getOptions();
         for (int i =  0; i < options.size(); i++){
             int y = 12 + 3 * i;
             if(i == superpowerSelection.getCurrentOption()){
-                gui.drawText(options.get(i), superpowerSelection.getHighlightColor(), superpowerSelection.getBackgroundColor(), new Position(24, y));
+                gui.drawCenteredText(options.get(i), superpowerSelection.getHighlightColor(), superpowerSelection.getBackgroundColor(), y);
             }
             else{
-                gui.drawText(options.get(i), superpowerSelection.getStringColor(), superpowerSelection.getBackgroundColor(), new Position(24, y));
+                gui.drawCenteredText(options.get(i), superpowerSelection.getStringColor(), superpowerSelection.getBackgroundColor(), y);
             }
         }
     }

@@ -14,12 +14,12 @@ public class GameOverViewer extends Viewer<GameOver> {
 
         gui.drawFill(model.getBackgroundColor());
 
-        gui.drawText("GAME OVER PAGE", model.getStringColor(), model.getBackgroundColor(), new Position(27, 7));
+        gui.drawCenteredText("GAME OVER PAGE", model.getStringColor(), model.getBackgroundColor(), 7);
 
-        gui.drawText("Final HP: " + model.getFinalHp(), model.getStringColor(), model.getBackgroundColor(), new Position(27, 9));
+        gui.drawCenteredText("Final HP: " + model.getFinalHp(), model.getStringColor(), model.getBackgroundColor(), 9);
 
-        gui.drawText("Time spent: " + model.getTotalTime() / 1000 + " seconds", model.getStringColor(), model.getBackgroundColor(), new Position(27, 11));
+        gui.drawCenteredText("Time spent: " + model.getTotalTime() / 1000 + " seconds", model.getStringColor(), model.getBackgroundColor(), 11);
 
-        gui.drawText("Press ESCAPE to return to the menu", model.getStringColor(), model.getBackgroundColor(), new Position(27, 13));
+        gui.drawCenteredText("Press ESCAPE to return to the menu", model.getStringColor(), model.getBackgroundColor(),13);
     }
 }

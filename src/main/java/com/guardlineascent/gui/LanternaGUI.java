@@ -135,13 +135,13 @@ public class LanternaGUI implements GUI {
 
     public void drawCharacter(String color, char c, Position position) {
         TextGraphics tg = screen.newTextGraphics();
-        tg.setBackgroundColor(TextColor.Factory.fromString("#303030"));
+        tg.setBackgroundColor(TextColor.Factory.fromString("#424242"));
         tg.setForegroundColor(TextColor.Factory.fromString(color));
         tg.putString(position.getX(), position.getY(), "" + c);
     }
 
     public void drawPlayer(Position position) {
-        drawCharacter("#1100FF", '&', position);
+        drawCharacter("#00E6FF", '!', position);
     }
 
     public void drawWall(Position position) {
@@ -149,7 +149,7 @@ public class LanternaGUI implements GUI {
     }
 
     public void drawObstacle(Position position) {
-        drawCharacter("#00BBFF", '*', position);
+        drawCharacter("#FFFFFF", '@', position);
     }
 
     public void drawDelimiter(Position position) {
@@ -161,18 +161,24 @@ public class LanternaGUI implements GUI {
     }
 
     public void drawShooter(Position position, boolean dead) {
-        drawCharacter(dead ? "#000000" : "#FFDD00", '~', position);
+        drawCharacter(dead ? "#000000" : "#FF0000", '~', position);
     }
 
     public void drawKnight(Position position, boolean dead) {
-        drawCharacter(dead ? "#000000" : "#FF0000", '@', position);
+        drawCharacter(dead ? "#000000" : "#FFDD00", '*', position);
     }
 
     public void drawBullet(Position position, boolean fromEnemy) {
-        drawCharacter(fromEnemy ? "#FFDD00" : "#1100FF", '.', position);
+        drawCharacter(fromEnemy ? "#FF0000" : "#00E6FF", '.', position);
     }
 
     public void drawGem(Position position) {
         drawCharacter("#F652FF", 'Y', position);
+    }
+
+    public void drawCenteredText(String text, String fgColor, String bgColor, int y) {
+        int horizontalCenter = (width - text.length()) / 2;
+
+        drawText(text, fgColor, bgColor, new Position(horizontalCenter, y));
     }
 }

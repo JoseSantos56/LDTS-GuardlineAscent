@@ -24,7 +24,7 @@ public class Game {
     private State currentState;
 
     public Game() throws IOException, FontFormatException, URISyntaxException {
-        gui = new LanternaGUI(66, 34);
+        gui = new LanternaGUI(69, 34);
 
         menu = new Menu();
         settings = new Settings();

@@ -13,17 +13,17 @@ public class ColorSelectionViewer extends Viewer<ColorSelection> {
     public void drawModel(GUI gui) {
         gui.drawFill("#000000");
 
-        gui.drawText("Color Selection Page", "#FFFFFF", "#000000", new Position(24, 5));
+        gui.drawCenteredText("Color Selection Page", "#FFFFFF", "#000000", 5);
 
-        gui.drawText("Current Value:", "#FFFFFF", "#000000", new Position(28, 10));
+        gui.drawCenteredText("Current Value:", "#FFFFFF", "#000000", 10);
 
-        if (!getModel().getCurrentColor().isEmpty()) gui.drawText(getModel().getCurrentColor(), "#FFFFFF", "#000000", new Position(30, 13));
-        else gui.drawText("None", "#FFFFFF", "#000000", new Position(31, 13));
+        if (!getModel().getCurrentColor().isEmpty()) gui.drawCenteredText(getModel().getCurrentColor(), "#FFFFFF", "#000000", 13);
+        else gui.drawCenteredText("None", "#FFFFFF", "#000000", 13);
 
-        gui.drawText("New Value:", "#FFFFFF", "#000000", new Position(30, 18));
-        if (!getModel().getNewColor().isEmpty()) gui.drawText(getModel().getNewColor(), "#FFFFFF", "#000000", new Position(32, 21));
-        else gui.drawText("None", "#FFFFFF", "#000000", new Position(32, 21));
+        gui.drawCenteredText("New Value:", "#FFFFFF", "#000000", 18);
+        if (!getModel().getNewColor().isEmpty()) gui.drawCenteredText(getModel().getNewColor(), "#FFFFFF", "#000000", 21);
+        else gui.drawCenteredText("None", "#FFFFFF", "#000000", 21);
 
-        if (getModel().isShowErrorMessage()) gui.drawText("Please provide a valid hex code.", "#FFFFFF", "#000000", new Position(20, 27));
+        if (getModel().isShowErrorMessage()) gui.drawCenteredText("Please provide a valid hex code.", "#FFFFFF", "#000000", 27);
     }
 }

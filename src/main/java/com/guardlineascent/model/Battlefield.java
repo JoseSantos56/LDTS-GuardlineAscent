@@ -23,7 +23,7 @@ public class Battlefield implements ObservableBattlefield, ShieldEventsListener 
     private int secondDelimiter;
     private int currentLevel = 0;
     private boolean hasWon = false;
-    private String backgroundColor = "#303030";
+    private String backgroundColor = "#424242";
     private String stringColor = "#FFFFFF";
 
     private final List<LevelEventsListener> listeners = new ArrayList<>();
