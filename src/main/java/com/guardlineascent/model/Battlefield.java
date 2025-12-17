@@ -5,7 +5,7 @@ import com.guardlineascent.view.Viewport;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Battlefield implements ObservableBattlefield {
+public class Battlefield implements ObservableBattlefield, ShieldEventsListener {
     private Viewport viewport;
     private Player player;
     private List<Wall> walls;
@@ -14,6 +14,8 @@ public class Battlefield implements ObservableBattlefield {
     private List<Shooter> shooters;
     private List<Knight> knights;
     private List<Bullet> bullets = new ArrayList<>();
+    private boolean hasShield = false;
+    private int shieldHp = 1111;
     private int firstDelimiter;
     private int secondDelimiter;
     private int currentLevel = 0;
@@ -28,6 +30,15 @@ public class Battlefield implements ObservableBattlefield {
         this.viewport = viewport;
         this.firstDelimiter = firstDelimiter;
         this.secondDelimiter = secondDelimiter;
+
+        if (player instanceof ShieldUser user) {
+            user.addListener(this);
+            hasShield = true;
+        }
+    }
+
+    public boolean hasShield() {
+        return hasShield;
     }
 
     public Player getPlayer() {
@@ -95,9 +106,12 @@ public class Battlefield implements ObservableBattlefield {
     }
 
     private void notifyLevelChange() {
-        LevelChangeEvent event = new LevelChangeEvent(currentLevel);
-        for (LevelEventsListener l : listeners) {
-            l.onLevelChange(event);
+//        LevelChangeEvent event = new LevelChangeEvent(currentLevel);
+//        for (LevelEventsListener l : listeners) {
+//            l.onLevelChange(event);
+//        }
+        if (player instanceof ShieldUser user) {
+            user.setLevel(currentLevel);
         }
     }
 
@@ -119,6 +133,25 @@ public class Battlefield implements ObservableBattlefield {
             if (k.getPosition().equals(position)) return false;
         }
         return true;
+    }
+
+    public boolean isClearForKnight(Position position) {
+        for (Obstacle o : obstacles) {
+            if (o.getPosition().equals(position)) return false;
+        }
+        for (Knight k : knights) {
+            if (k.getPosition().equals(position)) return false;
+        }
+        if (player.getPosition().equals(position)) return false;
+        return true;
+    }
+
+    public void onShieldHpUpdate(ShieldHpUpdateEvent event) {
+        shieldHp = event.getNewHp();
+    }
+
+    public int getShieldHp() {
+        return shieldHp;
     }
 
     public String getBackgroundColor() {

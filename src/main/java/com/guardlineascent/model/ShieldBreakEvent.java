@@ -1,4 +1,4 @@
-package com.guardlineascent.model;
-
-public class ShieldBreakEvent implements GameEvent {
-}
+//package com.guardlineascent.model;
+//
+//public class ShieldBreakEvent implements GameEvent {
+//}

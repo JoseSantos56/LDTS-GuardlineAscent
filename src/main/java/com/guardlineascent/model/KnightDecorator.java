@@ -2,6 +2,8 @@ package com.guardlineascent.model;
 
 public class KnightDecorator implements Knight {
     protected final Knight decorated;
+    private long lastStrike = 0;
+    private long lastMove = 0;
 
     public KnightDecorator(Knight knight) {
         decorated = knight;
@@ -37,5 +39,21 @@ public class KnightDecorator implements Knight {
 
     public boolean isDead() {
         return decorated.isDead();
+    }
+
+    public boolean canStrike(long time) {
+        if (time - lastStrike >= getCooldown()) {
+            lastStrike = time;
+            return true;
+        }
+        return false;
+    }
+
+    public boolean canMove(long time) {
+        if (time - lastMove >= getSpeed()) {
+            lastMove = time;
+            return true;
+        }
+        return false;
     }
 }

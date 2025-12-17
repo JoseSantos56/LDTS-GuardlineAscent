@@ -3,8 +3,8 @@ package com.guardlineascent.model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ShieldDecorator extends PlayerDecorator implements ShieldUser, LevelEventsListener, ObservableShieldDecorator {
-    private int shieldHp = 600;
+public class ShieldDecorator extends PlayerDecorator implements ShieldUser, ObservableShieldDecorator {
+    private int shieldHp = 1111;
     private boolean isActivated = false;
     private int level = 0;
 
@@ -18,10 +18,17 @@ public class ShieldDecorator extends PlayerDecorator implements ShieldUser, Leve
         super(player);
     }
 
-    private void notifyShieldBreak() {
-        ShieldBreakEvent event = new ShieldBreakEvent();
+//    private void notifyShieldBreak() {
+//        ShieldBreakEvent event = new ShieldBreakEvent();
+//        for (ShieldEventsListener l : listeners) {
+//            l.onShieldBreak(event);
+//        }
+//    }
+
+    private void notifyShieldHpUpdate() {
+        ShieldHpUpdateEvent event = new ShieldHpUpdateEvent(shieldHp);
         for (ShieldEventsListener l : listeners) {
-            l.onShieldBreak(event);
+            l.onShieldHpUpdate(event);
         }
     }
 
@@ -31,8 +38,8 @@ public class ShieldDecorator extends PlayerDecorator implements ShieldUser, Leve
         }
     }
 
-    public void onLevelChange(LevelChangeEvent event) {
-        level = event.getNewLevel();
+    public void setLevel(int level) {
+        this.level = level;
     }
 
     @Override
@@ -41,10 +48,11 @@ public class ShieldDecorator extends PlayerDecorator implements ShieldUser, Leve
             int initialHp = shieldHp;
             int reducedAmount = amount - level * 12;
             shieldHp = Math.max(0, initialHp - reducedAmount);
+            notifyShieldHpUpdate();
             if (shieldHp == 0) {
                 decorated.takeDamage(amount-initialHp);
                 isActivated = false;
-                notifyShieldBreak();
+//                notifyShieldBreak();
             }
         } else {
             decorated.takeDamage(amount);

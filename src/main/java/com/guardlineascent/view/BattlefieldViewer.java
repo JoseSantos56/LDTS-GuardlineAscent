@@ -33,27 +33,11 @@ public class BattlefieldViewer extends Viewer<Battlefield> {
             }
         }
 
-        for (Knight k : model.getKnights()) {
-            Position worldPos = k.getPosition();
-            if (vp.isVisible(worldPos)) {
-                Position screenPos = vp.worldToScreen(worldPos);
-                gui.drawKnight(screenPos);
-            }
-        }
-
         for (Obstacle o : model.getObstacles()) {
             Position worldPos = o.getPosition();
             if (vp.isVisible(worldPos)) {
                 Position screenPos = vp.worldToScreen(worldPos);
                 gui.drawObstacle(screenPos);
-            }
-        }
-
-        for (Bullet b : model.getBullets()) {
-            Position worldPos = b.getPosition();
-            if (vp.isVisible(worldPos)) {
-                Position screenPos = vp.worldToScreen(worldPos);
-                gui.drawBullet(screenPos, b.isFromEnemy());
             }
         }
 
@@ -65,9 +49,26 @@ public class BattlefieldViewer extends Viewer<Battlefield> {
             }
         }
 
+        for (Knight k : model.getKnights()) {
+            Position worldPos = k.getPosition();
+            if (vp.isVisible(worldPos)) {
+                Position screenPos = vp.worldToScreen(worldPos);
+                gui.drawKnight(screenPos);
+            }
+        }
+
         gui.drawPlayer(vp.worldToScreen(player.getPosition()));
 
-        gui.drawText("Health: " + player.getHp(), model.getStringColor(), model.getBackgroundColor(), new Position(54, 32));
-        gui.drawText("Level: " + model.getCurrentLevel(), model.getStringColor(), model.getBackgroundColor(), new Position(54, 30));
+        for (Bullet b : model.getBullets()) {
+            Position worldPos = b.getPosition();
+            if (vp.isVisible(worldPos)) {
+                Position screenPos = vp.worldToScreen(worldPos);
+                gui.drawBullet(screenPos, b.isFromEnemy());
+            }
+        }
+
+        if (model.hasShield() && model.getShieldHp() > 0) gui.drawText("Shield: " + model.getShieldHp(), model.getShieldHp() < 136 ? "#FF0000" : model.getStringColor(), model.getBackgroundColor(), new Position(54, 28));
+        gui.drawText("Health: " + player.getHp(), player.getHp() < 100 ? "#FF0000" : model.getStringColor(), model.getBackgroundColor(), new Position(54, 30));
+        gui.drawText("Level: " + model.getCurrentLevel(), model.getStringColor(), model.getBackgroundColor(), new Position(54, 32));
     }
 }

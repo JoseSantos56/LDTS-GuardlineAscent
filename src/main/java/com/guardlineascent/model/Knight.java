@@ -9,4 +9,6 @@ public interface Knight {
     Position getPosition();
     void setPosition(Position position);
     boolean isDead();
+    boolean canStrike(long time);
+    boolean canMove(long time);
 }

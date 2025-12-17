@@ -5,10 +5,12 @@ public class BasicKnight extends Element implements Knight {
     private int damagePerHit;
     private long cooldown;
     private int speed;
+    private long lastStrike;
+    private long lastMove;
 
     public BasicKnight(int x, int y) {
         super(x, y);
-        hp = 400;
+        hp = 160;
         damagePerHit = 27;
         cooldown = 2000;
         speed = 480;
@@ -36,5 +38,21 @@ public class BasicKnight extends Element implements Knight {
 
     public boolean isDead() {
         return hp == 0;
+    }
+
+    public boolean canStrike(long time) {
+        if (time - lastStrike >= cooldown) {
+            lastStrike = time;
+            return true;
+        }
+        return false;
+    }
+
+    public boolean canMove(long time) {
+        if (time - lastMove >= speed) {
+            lastMove = time;
+            return true;
+        }
+        return false;
     }
 }
