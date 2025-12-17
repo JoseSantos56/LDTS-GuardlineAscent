@@ -4,14 +4,14 @@ public class BasicPlayer extends Element implements Player {
     private int hp;
     private int damagePerBullet;
     private int speed;
-    private long cooldown;
+    private int cooldown;
 
     public BasicPlayer() {
         super(27, 46);
         hp = 400;
         damagePerBullet = 27;
         speed = 180;
-        cooldown = 2000;
+        cooldown = 1600;
     }
 
     public int getHp() {

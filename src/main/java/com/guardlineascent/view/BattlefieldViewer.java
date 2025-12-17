@@ -54,6 +54,14 @@ public class BattlefieldViewer extends Viewer<Battlefield> {
             }
         }
 
+        for (Bullet b : model.getBullets()) {
+            Position worldPos = b.getPosition();
+            if (vp.isVisible(worldPos)) {
+                Position screenPos = vp.worldToScreen(worldPos);
+                gui.drawBullet(screenPos, b.isFromEnemy());
+            }
+        }
+
         gui.drawPlayer(vp.worldToScreen(player.getPosition()));
 
         gui.drawText("Health: " + player.getHp(), model.getStringColor(), model.getBackgroundColor(), new Position(54, 32));

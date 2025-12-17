@@ -13,6 +13,7 @@ public class Battlefield implements ObservableBattlefield {
     private List<Delimiter> delimiters;
     private List<Shooter> shooters;
     private List<Knight> knights;
+    private List<Bullet> bullets = new ArrayList<>();
     private int firstDelimiter;
     private int secondDelimiter;
     private int currentLevel = 0;
@@ -114,6 +115,9 @@ public class Battlefield implements ObservableBattlefield {
         for (Shooter s : shooters) {
             if (s.getPosition().equals(position)) return false;
         }
+        for (Knight k : knights) {
+            if (k.getPosition().equals(position)) return false;
+        }
         return true;
     }
 
@@ -131,5 +135,17 @@ public class Battlefield implements ObservableBattlefield {
 
     public Viewport getViewport() {
         return viewport;
+    }
+
+    public void addBullet(Bullet bullet) {
+        bullets.add(bullet);
+    }
+
+    public void removeBullet(Bullet bullet) {
+        bullets.remove(bullet);
+    }
+
+    public List<Bullet> getBullets() {
+        return bullets;
     }
 }

@@ -24,5 +24,6 @@ public interface GUI {
     void drawDelimiter(Position position);
     void drawShooter(Position position);
     void drawKnight(Position position);
+    void drawBullet(Position position, boolean fromEnemy);
     int getHeight();
 }

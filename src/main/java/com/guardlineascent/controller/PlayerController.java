@@ -2,18 +2,17 @@ package com.guardlineascent.controller;
 
 import com.guardlineascent.Game;
 import com.guardlineascent.gui.GUI;
-import com.guardlineascent.model.Battlefield;
-import com.guardlineascent.model.Player;
-import com.guardlineascent.model.Position;
-import com.guardlineascent.model.ShieldUser;
+import com.guardlineascent.model.*;
 import com.guardlineascent.view.Viewport;
 
+import com.guardlineascent.model.Direction;
+
 public class PlayerController extends Controller<Battlefield> {
-    private long lastMovement;
+    private long lastMovement = 0;
+    private long lastShot = 0;
+
     public PlayerController(Battlefield battlefield) {
         super(battlefield);
-
-        lastMovement = 0;
     }
 
     @Override
@@ -29,8 +28,32 @@ public class PlayerController extends Controller<Battlefield> {
                     shieldUser.changeShield();
                 }
                 break;
+            case SHOOT_UP:
+                if (time - lastShot >= player.getCooldown()) {
+                    getModel().addBullet(new Bullet(position, Direction.UP, player.getDamagePerBullet(), false));
+                    lastShot = time;
+                }
+                break;
+            case SHOOT_DOWN:
+                if (time - lastShot >= player.getCooldown()) {
+                    getModel().addBullet(new Bullet(position, Direction.DOWN, player.getDamagePerBullet(), false));
+                    lastShot = time;
+                }
+                break;
+            case SHOOT_LEFT:
+                if (time - lastShot >= player.getCooldown()) {
+                    getModel().addBullet(new Bullet(position, Direction.LEFT, player.getDamagePerBullet(), false));
+                    lastShot = time;
+                }
+                break;
+            case SHOOT_RIGHT:
+                if (time - lastShot >= player.getCooldown()) {
+                    getModel().addBullet(new Bullet(position, Direction.RIGHT, player.getDamagePerBullet(), false));
+                    lastShot = time;
+                }
+                break;
             case ARROW_UP:
-                if (time - lastMovement > player.getSpeed()) {
+                if (time - lastMovement >= player.getSpeed()) {
                     newPos = position.getUp();
                     if (getModel().isClear(newPos)) {
                         player.setPosition(newPos);
@@ -44,7 +67,7 @@ public class PlayerController extends Controller<Battlefield> {
                 }
                 break;
             case ARROW_DOWN:
-                if (time - lastMovement > player.getSpeed()) {
+                if (time - lastMovement >= player.getSpeed()) {
                     newPos = position.getDown();
                     if (getModel().isClear(newPos)) {
                         player.setPosition(newPos);
@@ -58,7 +81,7 @@ public class PlayerController extends Controller<Battlefield> {
                 }
                 break;
             case ARROW_RIGHT:
-                if (time - lastMovement > player.getSpeed()) {
+                if (time - lastMovement >= player.getSpeed()) {
                     newPos = position.getRight();
                     if (getModel().isClear(newPos)) {
                         player.setPosition(newPos);
@@ -67,7 +90,7 @@ public class PlayerController extends Controller<Battlefield> {
                 }
                 break;
             case ARROW_LEFT:
-                if (time - lastMovement > player.getSpeed()) {
+                if (time - lastMovement >= player.getSpeed()) {
                     newPos = position.getLeft();
                     if (getModel().isClear(newPos)) {
                         player.setPosition(newPos);
