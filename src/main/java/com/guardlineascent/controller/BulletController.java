@@ -28,6 +28,12 @@ public class BulletController extends Controller<Battlefield> {
         for (Bullet b : getModel().getBullets()) {
             boolean skipBullet = false;
 
+            if (getModel().getPlayer().getPosition().equals(b.getPosition()) && b.isFromEnemy()) {
+                toRemove.add(b);
+                getModel().getPlayer().takeDamage(b.getDamage());
+                continue;
+            }
+
             for (Wall w : getModel().getWalls()) {
                 if (w.getPosition().equals(b.getPosition())) {
                     toRemove.add(b);
@@ -49,7 +55,7 @@ public class BulletController extends Controller<Battlefield> {
                 continue;
             }
             for (Shooter s : getModel().getShooters()) {
-                if (s.getPosition().equals(b.getPosition())) {
+                if (s.getPosition().equals(b.getPosition()) && !b.isFromEnemy()) {
                     toRemove.add(b);
                     s.takeDamage(b.getDamage());
                     skipBullet = true;

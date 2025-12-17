@@ -6,4 +6,5 @@ public interface Shooter {
     void takeDamage(int amount);
     long getCooldown();
     Position getPosition();
+    boolean canMove(long time);
 }

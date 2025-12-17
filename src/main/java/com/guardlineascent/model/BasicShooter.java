@@ -4,6 +4,7 @@ public class BasicShooter extends Element implements Shooter {
     private int hp;
     private int damagePerBullet;
     private long cooldown;
+    private long lastShot;
 
     public BasicShooter(int x, int y) {
         super(x, y);
@@ -26,5 +27,13 @@ public class BasicShooter extends Element implements Shooter {
 
     public void takeDamage(int amount) {
         hp = Math.max(0, hp - amount);
+    }
+
+    public boolean canMove(long time) {
+        if (time - lastShot >= cooldown) {
+            lastShot = time;
+            return true;
+        }
+        return false;
     }
 }

@@ -10,6 +10,9 @@ public class BattlefieldViewer extends Viewer<Battlefield> {
 
     public void drawModel(GUI gui) {
         Battlefield model = getModel();
+
+        gui.drawFill(model.getBackgroundColor());
+
         Player player = model.getPlayer();
 
         Viewport vp = model.getViewport();
@@ -46,19 +49,19 @@ public class BattlefieldViewer extends Viewer<Battlefield> {
             }
         }
 
-        for (Delimiter d : model.getDelimiters()) {
-            Position worldPos = d.getPosition();
-            if (vp.isVisible(worldPos)) {
-                Position screenPos = vp.worldToScreen(worldPos);
-                gui.drawDelimiter(screenPos);
-            }
-        }
-
         for (Bullet b : model.getBullets()) {
             Position worldPos = b.getPosition();
             if (vp.isVisible(worldPos)) {
                 Position screenPos = vp.worldToScreen(worldPos);
                 gui.drawBullet(screenPos, b.isFromEnemy());
+            }
+        }
+
+        for (Delimiter d : model.getDelimiters()) {
+            Position worldPos = d.getPosition();
+            if (vp.isVisible(worldPos)) {
+                Position screenPos = vp.worldToScreen(worldPos);
+                gui.drawDelimiter(screenPos);
             }
         }
 

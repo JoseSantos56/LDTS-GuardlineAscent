@@ -135,12 +135,13 @@ public class LanternaGUI implements GUI {
 
     public void drawCharacter(String color, char c, Position position) {
         TextGraphics tg = screen.newTextGraphics();
+        tg.setBackgroundColor(TextColor.Factory.fromString("#303030"));
         tg.setForegroundColor(TextColor.Factory.fromString(color));
         tg.putString(position.getX(), position.getY(), "" + c);
     }
 
     public void drawPlayer(Position position) {
-        drawCharacter("#FFDD00", '&', position);
+        drawCharacter("#1100FF", '&', position);
     }
 
     public void drawWall(Position position) {
@@ -148,7 +149,7 @@ public class LanternaGUI implements GUI {
     }
 
     public void drawObstacle(Position position) {
-        drawCharacter("#12BFFF", '*', position);
+        drawCharacter("#00BBFF", '*', position);
     }
 
     public void drawDelimiter(Position position) {
@@ -160,7 +161,7 @@ public class LanternaGUI implements GUI {
     }
 
     public void drawShooter(Position position) {
-        drawCharacter("#BB42FF", '~', position);
+        drawCharacter("#FFDD00", '~', position);
     }
 
     public void drawKnight(Position position) {
@@ -168,6 +169,6 @@ public class LanternaGUI implements GUI {
     }
 
     public void drawBullet(Position position, boolean fromEnemy) {
-        drawCharacter(fromEnemy ? "#BB42FF" : "#FFDD00", '.', position);
+        drawCharacter(fromEnemy ? "#FFDD00" : "#1100FF", '.', position);
     }
 }

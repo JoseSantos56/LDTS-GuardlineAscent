@@ -26,4 +26,8 @@ public class ShooterDecorator implements Shooter {
     public void takeDamage(int amount) {
         decorated.takeDamage(amount);
     }
+
+    public boolean canMove(long time) {
+        return decorated.canMove(time);
+    }
 }

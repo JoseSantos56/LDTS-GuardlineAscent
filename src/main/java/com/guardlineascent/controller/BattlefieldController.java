@@ -13,6 +13,7 @@ import static com.guardlineascent.gui.GUI.ACTION.SHUTDOWN;
 
 public class BattlefieldController extends Controller<Battlefield> {
     private final PlayerController playerController;
+    private final ShooterController shooterController;
     private final BulletController bulletController;
 
     public BattlefieldController(Battlefield model) {
@@ -20,6 +21,7 @@ public class BattlefieldController extends Controller<Battlefield> {
 
         playerController = new PlayerController(model);
         bulletController = new BulletController(model);
+        shooterController = new ShooterController(model);
     }
 
     @Override
@@ -30,6 +32,7 @@ public class BattlefieldController extends Controller<Battlefield> {
         else if (action == ESCAPE) game.setState(new PauseState(new Pause(getModel())));
         else {
             playerController.step(game, action, c, time, height);
+            shooterController.step(game, action, c, time, height);
             bulletController.step(game, action, c, time, height);
         }
     }

@@ -55,7 +55,7 @@ public class PlayerController extends Controller<Battlefield> {
             case ARROW_UP:
                 if (time - lastMovement >= player.getSpeed()) {
                     newPos = position.getUp();
-                    if (getModel().isClear(newPos)) {
+                    if (getModel().isClearForPlayer(newPos)) {
                         player.setPosition(newPos);
                         lastMovement = time;
                         Viewport vp = getModel().getViewport();
@@ -69,7 +69,7 @@ public class PlayerController extends Controller<Battlefield> {
             case ARROW_DOWN:
                 if (time - lastMovement >= player.getSpeed()) {
                     newPos = position.getDown();
-                    if (getModel().isClear(newPos)) {
+                    if (getModel().isClearForPlayer(newPos)) {
                         player.setPosition(newPos);
                         lastMovement = time;
                         Viewport vp = getModel().getViewport();
@@ -83,7 +83,7 @@ public class PlayerController extends Controller<Battlefield> {
             case ARROW_RIGHT:
                 if (time - lastMovement >= player.getSpeed()) {
                     newPos = position.getRight();
-                    if (getModel().isClear(newPos)) {
+                    if (getModel().isClearForPlayer(newPos)) {
                         player.setPosition(newPos);
                         lastMovement = time;
                     }
@@ -92,7 +92,7 @@ public class PlayerController extends Controller<Battlefield> {
             case ARROW_LEFT:
                 if (time - lastMovement >= player.getSpeed()) {
                     newPos = position.getLeft();
-                    if (getModel().isClear(newPos)) {
+                    if (getModel().isClearForPlayer(newPos)) {
                         player.setPosition(newPos);
                         lastMovement = time;
                     }

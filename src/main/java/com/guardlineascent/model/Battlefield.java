@@ -18,7 +18,7 @@ public class Battlefield implements ObservableBattlefield {
     private int secondDelimiter;
     private int currentLevel = 0;
     private boolean hasWon = false;
-    private String backgroundColor = "#000000";
+    private String backgroundColor = "#303030";
     private String stringColor = "#FFFFFF";
 
     private final List<LevelEventsListener> listeners = new ArrayList<>();
@@ -105,7 +105,7 @@ public class Battlefield implements ObservableBattlefield {
         return hasWon;
     }
 
-    public boolean isClear(Position position) {
+    public boolean isClearForPlayer(Position position) {
         for (Wall w : walls) {
             if (w.getPosition().equals(position)) return false;
         }
