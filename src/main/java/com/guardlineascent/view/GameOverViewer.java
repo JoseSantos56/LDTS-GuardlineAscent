@@ -16,10 +16,16 @@ public class GameOverViewer extends Viewer<GameOver> {
 
         gui.drawCenteredText("GAME OVER PAGE", model.getStringColor(), model.getBackgroundColor(), 7);
 
-        gui.drawCenteredText("Final HP: " + model.getFinalHp(), model.getStringColor(), model.getBackgroundColor(), 9);
+        long finalHp = model.getFinalHp();
 
-        gui.drawCenteredText("Time spent: " + model.getTotalTime() / 1000 + " seconds", model.getStringColor(), model.getBackgroundColor(), 11);
+        gui.drawCenteredText("Final HP: " + finalHp, model.getStringColor(), model.getBackgroundColor(), 9);
 
-        gui.drawCenteredText("Press ESCAPE to return to the menu", model.getStringColor(), model.getBackgroundColor(),13);
+        long secondsSpent = model.getTotalTime() / 1000;
+
+        gui.drawCenteredText("Time spent: " + secondsSpent + " seconds", model.getStringColor(), model.getBackgroundColor(), 11);
+
+        if (finalHp > 0) gui.drawCenteredText("Total points: " + 1000 * finalHp / secondsSpent + " seconds", model.getStringColor(), model.getBackgroundColor(), 13);
+
+        gui.drawCenteredText("Press ESCAPE to return to the menu", model.getStringColor(), model.getBackgroundColor(),16);
     }
 }

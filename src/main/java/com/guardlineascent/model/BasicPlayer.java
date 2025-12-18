@@ -8,8 +8,8 @@ public class BasicPlayer extends Element implements Player {
 
     public BasicPlayer() {
         super(33, 66);
-        hp = 777;
-        damagePerBullet = 69;
+        hp = 1500;
+        damagePerBullet = 120;
         speed = 180;
         cooldown = 1200;
     }
