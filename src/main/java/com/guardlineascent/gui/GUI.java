@@ -27,5 +27,6 @@ public interface GUI {
     void drawBullet(Position position, boolean fromEnemy);
     void drawGem(Position position);
     int getHeight();
-    void drawCenteredText(String text, String fgColor, String bgColor, int y);
+    int getWidth();
+    void drawTextCentered(String text, String fgColor, String bgColor, int y);
 }

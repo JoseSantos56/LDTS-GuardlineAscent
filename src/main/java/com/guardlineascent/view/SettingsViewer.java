@@ -14,14 +14,14 @@ public class SettingsViewer extends Viewer<Settings> {
 
         gui.drawFill(settings.getBackgroundColor());
 
-        gui.drawCenteredText("SETTINGS PAGE", settings.getStringColor(), settings.getBackgroundColor(), 3);
+        gui.drawTextCentered("SETTINGS PAGE", settings.getStringColor(), settings.getBackgroundColor(), 3);
 
         List<String> options = settings.getOptions();
         for (int i =  0; i < options.size(); i++){
             int y = 7 + 3 * i;
             String fgColor = (i == settings.getCurrentOption()) ? settings.getHighlightColor() : settings.getStringColor();
 
-            gui.drawCenteredText(options.get(i), fgColor, settings.getBackgroundColor(), y);
+            gui.drawTextCentered(options.get(i), fgColor, settings.getBackgroundColor(), y);
         }
     }
 }

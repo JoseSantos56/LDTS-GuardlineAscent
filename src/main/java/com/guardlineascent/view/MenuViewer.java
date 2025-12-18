@@ -12,12 +12,13 @@ public class MenuViewer extends Viewer<Menu> {
         super(model);
     }
 
+    @Override
     public void drawModel(GUI gui) {
         Menu menu = getModel();
 
         gui.drawFill(menu.getBackgroundColor());
 
-        gui.drawCenteredText("HOME PAGE", menu.getStringColor(), menu.getBackgroundColor(), 10);
+        gui.drawTextCentered("HOME PAGE", menu.getStringColor(), menu.getBackgroundColor(), 10);
 
         List<String> options = menu.getOptions();
 
@@ -25,7 +26,7 @@ public class MenuViewer extends Viewer<Menu> {
             int y = 15 + 3 * i;
             String fgColor = (i == menu.getCurrentOption()) ? menu.getHighlightColor() : menu.getStringColor();
 
-            gui.drawCenteredText(options.get(i), fgColor, menu.getBackgroundColor(), y);
+            gui.drawTextCentered(options.get(i), fgColor, menu.getBackgroundColor(), y);
 
         }
     }

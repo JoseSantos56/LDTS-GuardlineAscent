@@ -156,9 +156,6 @@ public class LanternaGUI implements GUI {
         drawCharacter("#FFFFFF", '_', position);
     }
 
-    public int getHeight() {
-        return height;
-    }
 
     public void drawShooter(Position position, boolean dead) {
         drawCharacter(dead ? "#000000" : "#FF0000", '~', position);
@@ -176,8 +173,20 @@ public class LanternaGUI implements GUI {
         drawCharacter("#F652FF", 'Y', position);
     }
 
-    public void drawCenteredText(String text, String fgColor, String bgColor, int y) {
-        int horizontalCenter = (width - text.length()) / 2;
+    @Override
+    public int getHeight(){
+        return height;
+    }
+
+    @Override
+    public int getWidth(){
+        return screen.getTerminalSize().getColumns();
+    }
+
+    @Override
+    public void drawTextCentered(String text, String fgColor, String bgColor, int y) {
+        int terminalWidth = screen.getTerminalSize().getColumns();
+        int horizontalCenter = (terminalWidth - text.length()) / 2;
 
         drawText(text, fgColor, bgColor, new Position(horizontalCenter, y));
     }
