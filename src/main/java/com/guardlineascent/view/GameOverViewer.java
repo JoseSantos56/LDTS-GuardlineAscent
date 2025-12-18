@@ -18,7 +18,7 @@ public class GameOverViewer extends Viewer<GameOver> {
 
         long secondsSpent = model.getTotalTime() / 1000;
 
-        gui.drawCenteredText("time spent: " + secondsSpent + " seconds", model.getStringColor(), model.getBackgroundColor(), 12);
+        gui.drawCenteredText("time spent: " + secondsSpent / 60 + " min " + secondsSpent % 60 + " sec", model.getStringColor(), model.getBackgroundColor(), 12);
 
         if (finalHp > 0) {
             gui.drawCenteredText("you WON!", model.getStringColor(), model.getBackgroundColor(), 6);
