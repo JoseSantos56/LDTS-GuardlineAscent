@@ -3,8 +3,10 @@ package com.guardlineascent.controller;
 import com.guardlineascent.Game;
 import com.guardlineascent.gui.GUI;
 import com.guardlineascent.model.Battlefield;
+import com.guardlineascent.model.Controls;
 import com.guardlineascent.model.Menu;
 import com.guardlineascent.model.SuperpowerSelection;
+import com.guardlineascent.state.ControlsState;
 import com.guardlineascent.state.PlayState;
 import com.guardlineascent.state.SuperpowerSelectionState;
 
@@ -31,9 +33,12 @@ public class MenuController extends Controller<Menu> {
                         game.setState(new SuperpowerSelectionState(new SuperpowerSelection()));
                         break;
                     case 1:
-                        game.setSettingsState();
+                        game.setState(new ControlsState(new Controls()));
                         break;
                     case 2:
+                        game.setSettingsState();
+                        break;
+                    case 3:
                         game.setState(null);
                         break;
                 }

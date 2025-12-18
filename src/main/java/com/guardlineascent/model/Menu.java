@@ -13,6 +13,7 @@ public class Menu implements Customizable {
     public Menu() {
         options = Arrays.asList(
                 "start",
+                "controls",
                 "settings",
                 "exit"
         );
