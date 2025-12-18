@@ -14,8 +14,8 @@ public class Pause {
 
     public Pause(Battlefield callingBattlefield, long initialTime) {
         options = Arrays.asList(
-                "Resume",
-                "Quit"
+                "resume",
+                "quit"
         );
         this.initialTime = initialTime;
         this.callingBattlefield = callingBattlefield;

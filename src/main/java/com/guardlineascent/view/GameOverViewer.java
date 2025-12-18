@@ -14,18 +14,21 @@ public class GameOverViewer extends Viewer<GameOver> {
 
         gui.drawFill(model.getBackgroundColor());
 
-        gui.drawCenteredText("GAME OVER PAGE", model.getStringColor(), model.getBackgroundColor(), 7);
-
         long finalHp = model.getFinalHp();
-
-        gui.drawCenteredText("Final HP: " + finalHp, model.getStringColor(), model.getBackgroundColor(), 9);
 
         long secondsSpent = model.getTotalTime() / 1000;
 
-        gui.drawCenteredText("Time spent: " + secondsSpent + " seconds", model.getStringColor(), model.getBackgroundColor(), 11);
+        gui.drawCenteredText("time spent: " + secondsSpent + " seconds", model.getStringColor(), model.getBackgroundColor(), 12);
 
-        if (finalHp > 0) gui.drawCenteredText("Total points: " + 1000 * finalHp / secondsSpent + " seconds", model.getStringColor(), model.getBackgroundColor(), 13);
+        if (finalHp > 0) {
+            gui.drawCenteredText("you WON!", model.getStringColor(), model.getBackgroundColor(), 6);
+            gui.drawCenteredText("final hp: " + finalHp, model.getStringColor(), model.getBackgroundColor(), 15);
+            gui.drawCenteredText("total points: " + 1000 * finalHp / secondsSpent, model.getStringColor(), model.getBackgroundColor(), 19);
+        } else {
+            gui.drawCenteredText("GAME OVER", model.getStringColor(), model.getBackgroundColor(), 6);
+            gui.drawCenteredText("better luck next time :)", model.getStringColor(), model.getBackgroundColor(), 16);
+        }
 
-        gui.drawCenteredText("Press ESCAPE to return to the menu", model.getStringColor(), model.getBackgroundColor(),16);
+        gui.drawCenteredText("press ESCAPE to return to the menu", model.getStringColor(), model.getBackgroundColor(),27);
     }
 }

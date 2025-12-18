@@ -12,13 +12,13 @@ public class Settings implements Customizable {
 
     public Settings() {
         options = Arrays.asList(
-                "Change Homepage Background Color",
-                "Change Homepage String Color",
-                "Change Homepage Highlight Color",
-                "Change Background Color",
-                "Change String Color",
-                "Change Highlight Color",
-                "Return"
+                "change homepage background color",
+                "change homepage string color",
+                "change homepage highlight color",
+                "change background color",
+                "change string color",
+                "change highlight color",
+                "return"
         );
     }
 

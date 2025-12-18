@@ -12,9 +12,9 @@ public class Menu implements Customizable {
 
     public Menu() {
         options = Arrays.asList(
-                "Start",
-                "Settings",
-                "Exit"
+                "start",
+                "settings",
+                "exit"
         );
         currentOption = 0;
         backgroundColor = "#000000";

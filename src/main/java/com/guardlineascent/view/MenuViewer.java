@@ -17,16 +17,18 @@ public class MenuViewer extends Viewer<Menu> {
 
         gui.drawFill(menu.getBackgroundColor());
 
-        gui.drawCenteredText("HOME PAGE", menu.getStringColor(), menu.getBackgroundColor(), 10);
+        gui.drawCenteredText("GUARDLINE ASCENT", menu.getStringColor(), menu.getBackgroundColor(), 7);
 
         List<String> options = menu.getOptions();
 
         for (int i = 0; i < options.size(); i++) {
-            int y = 15 + 3 * i;
+            int y = 14 + 3 * i;
             String fgColor = (i == menu.getCurrentOption()) ? menu.getHighlightColor() : menu.getStringColor();
 
             gui.drawCenteredText(options.get(i), fgColor, menu.getBackgroundColor(), y);
 
         }
+
+        gui.drawCenteredText("ldts 25/26 project | 15-03", "#FFFFFF", "#000000", 28);
     }
 }
