@@ -18,7 +18,7 @@ public class Battlefield implements ObservableBattlefield, ShieldEventsListener 
     private long initialBattlefieldTime;
     private long totalPauseTime = 0;
     private boolean hasShield = false;
-    private int shieldHp = 1111;
+    private int shieldHp = 1500;
     private int firstDelimiter;
     private int secondDelimiter;
     private int currentLevel = 0;
