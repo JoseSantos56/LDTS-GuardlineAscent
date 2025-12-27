@@ -14,15 +14,6 @@ public class BasicKnightTest {
     }
 
     @Test
-    public void BasicKnight(){
-        Assertions.assertEquals(new Position(4,6),knight.getPosition());
-        Assertions.assertEquals(240,knight.getHp());
-        Assertions.assertEquals(21,knight.getDamagePerHit());
-        Assertions.assertEquals(2000,knight.getCooldown());
-        Assertions.assertEquals(640,knight.getSpeed());
-    }
-
-    @Test
     public void getDamagePerHit(){
         int result = knight.getDamagePerHit();
         Assertions.assertEquals(21,result);
