@@ -1,6 +1,7 @@
 plugins {
     id 'java'
     id 'application'
+    id 'info.solidsoft.pitest' version '1.15.0'
 }
 
 group = 'com.guardlineascent'
@@ -24,4 +25,8 @@ test {
 
 application {
     mainClass.set("com.guardlineascent.Application")
+}
+
+pitest {
+    junit5PluginVersion = '1.0.0'
 }
