@@ -1,6 +1,5 @@
 package com.guardlineascent.model;
 
-import com.guardlineascent.model.Direction;
 
 public class Bullet extends Element {
 
