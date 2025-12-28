@@ -30,9 +30,9 @@ public class ShooterDecoratorTest {
     }
 
     @Test
-    public void canShootLogicTest() {
+    public void canShootTest() {
         Shooter shooterMock = mock(Shooter.class);
-        when(shooterMock.getHp()).thenReturn(100);
+        when(shooterMock.getCooldown()).thenReturn(100);
 
         ShooterDecorator shooterDecorator = new ShooterDecorator(shooterMock);
 
