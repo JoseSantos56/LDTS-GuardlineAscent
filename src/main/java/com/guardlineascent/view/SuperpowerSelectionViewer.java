@@ -1,8 +1,6 @@
 package com.guardlineascent.view;
 
 import com.guardlineascent.gui.GUI;
-import com.guardlineascent.model.Position;
-import com.guardlineascent.model.SuperpowerSelection;
 import com.guardlineascent.model.SuperpowerSelection;
 
 import java.util.List;

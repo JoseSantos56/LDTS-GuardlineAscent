@@ -1,7 +1,7 @@
 package com.guardlineascent.state;
 
-import com.guardlineascent.controller.BattlefieldController;
-import com.guardlineascent.model.Battlefield;
+import com.guardlineascent.controller.Battlefield.BattlefieldController;
+import com.guardlineascent.model.Battlefield.Battlefield;
 import com.guardlineascent.view.BattlefieldViewer;
 
 public class PlayState extends State<Battlefield> {

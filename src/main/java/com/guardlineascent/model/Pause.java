@@ -1,5 +1,7 @@
 package com.guardlineascent.model;
 
+import com.guardlineascent.model.Battlefield.Battlefield;
+
 import java.util.Arrays;
 import java.util.List;
 

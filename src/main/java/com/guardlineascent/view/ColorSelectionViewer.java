@@ -1,9 +1,7 @@
 package com.guardlineascent.view;
 
-import com.googlecode.lanterna.TextColor;
 import com.guardlineascent.gui.GUI;
 import com.guardlineascent.model.ColorSelection;
-import com.guardlineascent.model.Position;
 
 public class ColorSelectionViewer extends Viewer<ColorSelection> {
     public ColorSelectionViewer(ColorSelection model) {

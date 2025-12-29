@@ -2,8 +2,6 @@ package com.guardlineascent.view;
 
 import com.guardlineascent.gui.GUI;
 import com.guardlineascent.model.Pause;
-import com.guardlineascent.model.Pause;
-import com.guardlineascent.model.Position;
 
 import java.util.List;
 

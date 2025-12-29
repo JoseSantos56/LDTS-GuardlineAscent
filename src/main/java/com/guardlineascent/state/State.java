@@ -1,6 +1,5 @@
 package com.guardlineascent.state;
 
-import com.googlecode.lanterna.input.KeyStroke;
 import com.guardlineascent.Game;
 import com.guardlineascent.controller.Controller;
 import com.guardlineascent.gui.GUI;

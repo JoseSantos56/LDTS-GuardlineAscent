@@ -2,9 +2,13 @@ package com.guardlineascent.controller;
 
 import com.guardlineascent.Game;
 import com.guardlineascent.gui.GUI;
-import com.guardlineascent.model.*;
+import com.guardlineascent.model.Battlefield.BattlefieldBuilder;
+import com.guardlineascent.model.Battlefield.Player.BasicPlayer;
+import com.guardlineascent.model.Battlefield.Player.ShieldDecorator;
+import com.guardlineascent.model.Battlefield.Player.SpeedBoostDecorator;
+import com.guardlineascent.model.Battlefield.Player.WeaponBoostDecorator;
+import com.guardlineascent.model.SuperpowerSelection;
 import com.guardlineascent.state.PlayState;
-import com.guardlineascent.view.Viewport;
 
 import java.io.IOException;
 
