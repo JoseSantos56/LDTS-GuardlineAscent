@@ -7,6 +7,6 @@ public class SpeedBoostDecorator extends PlayerDecorator {
 
     @Override
     public int getSpeed() {
-        return decorated.getSpeed() / 3;
+        return decorated.getSpeed() / 4;
     }
 }
