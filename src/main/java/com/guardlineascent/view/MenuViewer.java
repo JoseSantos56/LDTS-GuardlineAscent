@@ -3,8 +3,6 @@ package com.guardlineascent.view;
 import com.guardlineascent.gui.GUI;
 import com.guardlineascent.model.Menu;
 
-import com.guardlineascent.model.Position;
-
 import java.util.List;
 
 public class MenuViewer extends Viewer<Menu> {

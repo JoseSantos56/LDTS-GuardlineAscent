@@ -2,7 +2,6 @@ package com.guardlineascent.view;
 
 import com.guardlineascent.gui.GUI;
 import com.guardlineascent.model.GameOver;
-import com.guardlineascent.model.Position;
 
 public class GameOverViewer extends Viewer<GameOver> {
     public GameOverViewer(GameOver model) {

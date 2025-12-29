@@ -2,12 +2,10 @@ package com.guardlineascent.controller;
 
 import com.guardlineascent.Game;
 import com.guardlineascent.gui.GUI;
-import com.guardlineascent.model.Battlefield;
 import com.guardlineascent.model.Controls;
 import com.guardlineascent.model.Menu;
 import com.guardlineascent.model.SuperpowerSelection;
 import com.guardlineascent.state.ControlsState;
-import com.guardlineascent.state.PlayState;
 import com.guardlineascent.state.SuperpowerSelectionState;
 
 public class MenuController extends Controller<Menu> {

@@ -1,7 +1,11 @@
 package com.guardlineascent.view;
 
 import com.guardlineascent.gui.GUI;
-import com.guardlineascent.model.*;
+import com.guardlineascent.model.Battlefield.*;
+import com.guardlineascent.model.Battlefield.Knight.Knight;
+import com.guardlineascent.model.Battlefield.Player.Player;
+import com.guardlineascent.model.Battlefield.Shooter.Shooter;
+import com.guardlineascent.model.Position;
 
 public class BattlefieldViewer extends Viewer<Battlefield> {
     public BattlefieldViewer(Battlefield model) {

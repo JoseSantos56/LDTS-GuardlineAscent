@@ -2,9 +2,7 @@ package com.guardlineascent.controller;
 
 import com.guardlineascent.Game;
 import com.guardlineascent.gui.GUI;
-import com.guardlineascent.gui.LanternaGUI;
-import com.guardlineascent.model.*;
-import com.guardlineascent.state.PlayState;
+import com.guardlineascent.model.GameOver;
 
 public class GameOverController extends Controller<GameOver> {
     public GameOverController(GameOver model) {
