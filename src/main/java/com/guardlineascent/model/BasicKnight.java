@@ -11,9 +11,9 @@ public class BasicKnight extends Element implements Knight {
     public BasicKnight(int x, int y) {
         super(x, y);
         hp = 240;
-        damagePerHit = 21;
-        cooldown = 2000;
-        speed = 640;
+        damagePerHit = 32;
+        cooldown = 2400;
+        speed = 480;
     }
 
     public int getHp() {

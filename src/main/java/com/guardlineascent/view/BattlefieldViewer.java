@@ -66,9 +66,9 @@ public class BattlefieldViewer extends Viewer<Battlefield> {
         gui.drawPlayer(vp.worldToScreen(player.getPosition()));
 
         String healthText = "health:" + player.getHp();
-        if (model.hasShield() && model.getShieldHp() > 0) gui.drawText("shield:" + model.getShieldHp(), model.getShieldHp() < 136 ? "#FF0000" : model.getStringColor(), model.getBackgroundColor(), new Position(4 + healthText.length(), 31));
         gui.drawText(healthText, player.getHp() < 100 ? "#FF0000" : model.getStringColor(), model.getBackgroundColor(), new Position(3, 31));
-        gui.drawText("level:" + (model.getCurrentLevel() + 1), model.getStringColor(), model.getBackgroundColor(), new Position(59, 31));
+        if (model.hasShield() && model.getShieldHp() > 0) gui.drawText("shield:" + model.getShieldHp(), model.getShieldHp() < 136 ? "#FF0000" : model.getStringColor(), model.getBackgroundColor(), new Position(4 + healthText.length(), 31));
+        gui.drawText("level:" + (model.getCurrentLevel() + 1), model.getStringColor(), model.getBackgroundColor(), new Position(51, 31));
 
         for (Bullet b : model.getBullets()) {
             Position worldPos = b.getPosition();
