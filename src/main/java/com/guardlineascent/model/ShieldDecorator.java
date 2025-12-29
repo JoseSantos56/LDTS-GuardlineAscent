@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ShieldDecorator extends PlayerDecorator implements ShieldUser, ObservableShieldDecorator {
-    private int shieldHp = 3600;
+    private int shieldHp = 3200;
     private boolean isActivated = false;
     private int level = 0;
 
