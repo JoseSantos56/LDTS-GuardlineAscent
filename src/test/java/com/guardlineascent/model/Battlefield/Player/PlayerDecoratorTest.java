@@ -44,6 +44,13 @@ public class PlayerDecoratorTest {
     }
 
     @Test
+    public void getPosition(){
+        Position position = new Position(40,70);
+        when(player.getPosition()).thenReturn(position);
+        Assertions.assertEquals(position,playerDecorator.getPosition());
+    }
+
+    @Test
     public void setPosition(){
         Position position = new Position(40,70);
         playerDecorator.setPosition(position);
