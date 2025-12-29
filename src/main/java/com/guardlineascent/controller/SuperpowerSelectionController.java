@@ -45,6 +45,8 @@ public class SuperpowerSelectionController extends Controller<SuperpowerSelectio
                         break;
                 }
                 break;
+            default:
+                break;
         }
     }
 }

@@ -10,6 +10,7 @@ public class SuperpowerSelectionViewer extends Viewer<SuperpowerSelection> {
         super(model);
     }
 
+    @Override
     public void drawModel(GUI gui) {
         SuperpowerSelection superpowerSelection = getModel();
 

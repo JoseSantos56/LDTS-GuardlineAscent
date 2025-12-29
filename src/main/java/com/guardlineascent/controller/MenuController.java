@@ -41,6 +41,8 @@ public class MenuController extends Controller<Menu> {
                         break;
                 }
                 break;
+            default:
+                break;
         }
     }
 }

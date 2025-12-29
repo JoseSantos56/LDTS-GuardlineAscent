@@ -32,6 +32,8 @@ public class PauseController extends Controller<Pause> {
             case ARROW_DOWN:
                 getModel().selectNextOption();
                 break;
+            default:
+                break;
         }
     }
 }

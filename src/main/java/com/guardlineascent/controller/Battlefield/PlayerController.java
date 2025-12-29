@@ -107,6 +107,8 @@ public class PlayerController extends Controller<Battlefield> {
                         }
                     }
                     break;
+                default:
+                    break;
             }
             getModel().update();
         }

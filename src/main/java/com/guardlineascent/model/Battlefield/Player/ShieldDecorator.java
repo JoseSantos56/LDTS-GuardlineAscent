@@ -3,13 +3,14 @@ package com.guardlineascent.model.Battlefield.Player;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ShieldDecorator extends PlayerDecorator implements ShieldUser, ObservableShieldDecorator {
+public class ShieldDecorator extends PlayerDecorator implements ShieldUser {
     private int shieldHp = 3200;
     private boolean isActivated = false;
     private int level = 0;
 
     private final List<ShieldEventsListener> listeners = new ArrayList<>();
 
+    @Override
     public void addListener(ShieldEventsListener listener) {
         listeners.add(listener);
     }
@@ -25,12 +26,14 @@ public class ShieldDecorator extends PlayerDecorator implements ShieldUser, Obse
         }
     }
 
+    @Override
     public void changeShield() {
         if (shieldHp > 0) {
             isActivated = !isActivated;
         }
     }
 
+    @Override
     public void setLevel(int level) {
         this.level = level;
     }

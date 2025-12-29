@@ -54,6 +54,8 @@ public class SettingsController extends Controller<Settings> {
                         break;
                 }
                 break;
+            default:
+                break;
         }
     }
 }

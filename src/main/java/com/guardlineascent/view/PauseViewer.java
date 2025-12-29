@@ -10,6 +10,7 @@ public class PauseViewer extends Viewer<Pause> {
         super(model);
     }
 
+    @Override
     public void drawModel(GUI gui) {
         Pause superpowerSelection = getModel();
 

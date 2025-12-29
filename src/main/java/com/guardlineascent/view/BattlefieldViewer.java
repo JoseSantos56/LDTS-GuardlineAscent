@@ -12,6 +12,7 @@ public class BattlefieldViewer extends Viewer<Battlefield> {
         super(model);
     }
 
+    @Override
     public void drawModel(GUI gui) {
         Battlefield model = getModel();
 

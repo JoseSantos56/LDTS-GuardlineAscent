@@ -9,6 +9,7 @@ public class SettingsViewer extends Viewer<Settings> {
         super(model);
     }
 
+    @Override
     public void drawModel(GUI gui) {
         Settings settings = getModel();
 

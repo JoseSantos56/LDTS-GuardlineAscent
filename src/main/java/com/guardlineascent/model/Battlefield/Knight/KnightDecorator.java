@@ -11,38 +11,47 @@ public class KnightDecorator implements Knight {
         decorated = knight;
     }
 
+    @Override
     public int getHp() {
         return decorated.getHp();
     }
 
+    @Override
     public int getDamagePerHit() {
         return decorated.getDamagePerHit();
     }
 
+    @Override
     public long getCooldown() {
         return decorated.getCooldown();
     }
 
+    @Override
     public int getSpeed() {
         return decorated.getSpeed();
     }
 
+    @Override
     public Position getPosition() {
         return decorated.getPosition();
     }
 
+    @Override
     public void setPosition(Position position) {
         decorated.setPosition(position);
     }
 
+    @Override
     public void takeDamage(int amount) {
         decorated.takeDamage(amount);
     }
 
+    @Override
     public boolean isDead() {
         return decorated.isDead();
     }
 
+    @Override
     public boolean canStrike(long time) {
         if (time - lastStrike >= getCooldown()) {
             lastStrike = time;
@@ -51,6 +60,7 @@ public class KnightDecorator implements Knight {
         return false;
     }
 
+    @Override
     public boolean canMove(long time) {
         if (time - lastMove >= getSpeed()) {
             lastMove = time;

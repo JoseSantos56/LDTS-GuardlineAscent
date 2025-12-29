@@ -258,7 +258,6 @@ public class BattlefieldTest {
         battlefield.setObstacles(Obstacles);
         List<Knight> knights = Arrays.asList(new BasicKnight(5, 4), new KnightDecorator(new BasicKnight(20, 3)), new KnightBoostDecorator(new BasicKnight(2, 7)));
         battlefield.setKnights(knights);
-        mockPlayer.setPosition(new Position(4, 4));
         battlefield.setGem(new Gem(10, 10));
         Assertions.assertFalse(battlefield.isClearForKnight(new Position(4, 6)));
         Assertions.assertFalse(battlefield.isClearForKnight(new Position(2, 7)));

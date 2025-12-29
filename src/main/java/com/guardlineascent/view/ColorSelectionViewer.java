@@ -8,6 +8,7 @@ public class ColorSelectionViewer extends Viewer<ColorSelection> {
         super(model);
     }
 
+    @Override
     public void drawModel(GUI gui) {
         gui.drawFill("#000000");
 

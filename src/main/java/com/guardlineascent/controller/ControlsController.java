@@ -18,6 +18,8 @@ public class ControlsController extends Controller<Controls> {
             case ESCAPE:
                 game.setHomeState();
                 break;
+            default:
+                break;
         }
     }
 }

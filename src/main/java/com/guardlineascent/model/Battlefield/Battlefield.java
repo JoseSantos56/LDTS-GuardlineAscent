@@ -169,6 +169,7 @@ public class Battlefield implements ShieldEventsListener {
         return true;
     }
 
+    @Override
     public void onShieldHpUpdate(ShieldHpUpdateEvent event) {
         shieldHp = event.getNewHp();
     }

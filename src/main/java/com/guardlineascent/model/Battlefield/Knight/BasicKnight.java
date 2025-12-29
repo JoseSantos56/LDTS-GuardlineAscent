@@ -18,30 +18,37 @@ public class BasicKnight extends Element implements Knight {
         speed = 480;
     }
 
+    @Override
     public int getHp() {
         return hp;
     }
 
+    @Override
     public int getDamagePerHit() {
         return damagePerHit;
     }
 
+    @Override
     public long getCooldown() {
         return cooldown;
     }
 
+    @Override
     public int getSpeed() {
         return speed;
     }
 
+    @Override
     public void takeDamage(int amount) {
         hp = Math.max(0, hp - amount);
     }
 
+    @Override
     public boolean isDead() {
         return hp == 0;
     }
 
+    @Override
     public boolean canStrike(long time) {
         if (time - lastStrike >= cooldown) {
             lastStrike = time;
@@ -50,6 +57,7 @@ public class BasicKnight extends Element implements Knight {
         return false;
     }
 
+    @Override
     public boolean canMove(long time) {
         if (time - lastMove >= speed) {
             lastMove = time;

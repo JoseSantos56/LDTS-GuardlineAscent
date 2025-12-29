@@ -10,6 +10,7 @@ public class ControlsViewer extends Viewer<Controls> {
         super(model);
     }
 
+    @Override
     public void drawModel(GUI gui) {
         Controls model = getModel();
 

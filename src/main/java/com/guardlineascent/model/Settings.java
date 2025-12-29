@@ -60,14 +60,17 @@ public class Settings implements Customizable {
         currentOption = newOption;
     }
 
+    @Override
     public void setBackgroundColor(String newBackgroundColor) {
         backgroundColor = newBackgroundColor;
     }
 
+    @Override
     public void setStringColor(String newStringColor) {
         stringColor = newStringColor;
     }
 
+    @Override
     public void setHighlightColor(String newHighlightColor) {
         highlightColor = newHighlightColor;
     }

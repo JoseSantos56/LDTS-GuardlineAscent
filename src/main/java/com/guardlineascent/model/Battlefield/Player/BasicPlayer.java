@@ -16,26 +16,32 @@ public class BasicPlayer extends Element implements Player {
         cooldown = 1000;
     }
 
+    @Override
     public int getHp() {
         return hp;
     }
 
+    @Override
     public int getDamagePerBullet() {
         return damagePerBullet;
     }
 
+    @Override
     public int getSpeed() {
         return speed;
     }
 
+    @Override
     public long getCooldown() {
         return cooldown;
     }
 
+    @Override
     public void takeDamage(int amount) {
         hp = Math.max(0, hp - amount);
     }
 
+    @Override
     public boolean isDead() {
         return hp == 0;
     }

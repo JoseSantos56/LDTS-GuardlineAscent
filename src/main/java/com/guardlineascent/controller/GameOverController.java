@@ -18,6 +18,8 @@ public class GameOverController extends Controller<GameOver> {
             case ESCAPE:
                 game.setHomeState();
                 break;
+            default:
+                break;
         }
     }
 }

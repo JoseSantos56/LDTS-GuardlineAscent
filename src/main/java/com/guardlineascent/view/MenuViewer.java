@@ -10,6 +10,7 @@ public class MenuViewer extends Viewer<Menu> {
         super(model);
     }
 
+    @Override
     public void drawModel(GUI gui) {
         Menu menu = getModel();
 

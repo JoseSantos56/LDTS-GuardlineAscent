@@ -65,6 +65,7 @@ public class LanternaGUI implements GUI {
         return fontConfig;
     }
 
+    @Override
     public ACTION getAction() throws IOException {
         KeyStroke keyStroke = screen.pollInput();
         if (keyStroke == null) return ACTION.NONE;
@@ -90,6 +91,7 @@ public class LanternaGUI implements GUI {
         return ACTION.INVALID;
     }
 
+    @Override
     public Input getActionAndChar() throws IOException {
         KeyStroke k = screen.pollInput();
 
@@ -108,18 +110,22 @@ public class LanternaGUI implements GUI {
         return new Input(ACTION.INVALID, null);
     }
 
+    @Override
     public void clear() {
         screen.clear();
     }
 
+    @Override
     public void refresh() throws IOException {
         screen.refresh();
     }
 
+    @Override
     public void close() throws IOException {
         screen.close();
     }
 
+    @Override
     public void drawText(String text, String fgColor, String bgColor, Position position) {
         TextGraphics tg = screen.newTextGraphics();
         tg.setForegroundColor(TextColor.Factory.fromString(fgColor));
@@ -127,12 +133,14 @@ public class LanternaGUI implements GUI {
         tg.putString(position.getX(), position.getY(), text);
     }
 
+    @Override
     public void drawFill(String color) {
         TextGraphics tg = screen.newTextGraphics();
         tg.setBackgroundColor(TextColor.Factory.fromString(color));
         tg.fill(' ');
     }
 
+    @Override
     public void drawCharacter(String color, char c, Position position) {
         TextGraphics tg = screen.newTextGraphics();
         tg.setBackgroundColor(TextColor.Factory.fromString("#424242"));
@@ -140,42 +148,52 @@ public class LanternaGUI implements GUI {
         tg.putString(position.getX(), position.getY(), "" + c);
     }
 
+    @Override
     public void drawPlayer(Position position) {
         drawCharacter("#00E6FF", '!', position);
     }
 
+    @Override
     public void drawWall(Position position) {
         drawCharacter("#FFFFFF", '+', position);
     }
 
+    @Override
     public void drawObstacle(Position position) {
         drawCharacter("#FFFFFF", '@', position);
     }
 
+    @Override
     public void drawDelimiter(Position position) {
         drawCharacter("#FFFFFF", '_', position);
     }
 
+    @Override
     public int getHeight() {
         return height;
     }
 
+    @Override
     public void drawShooter(Position position, boolean dead) {
         drawCharacter(dead ? "#000000" : "#FF0000", '~', position);
     }
 
+    @Override
     public void drawKnight(Position position, boolean dead) {
         drawCharacter(dead ? "#000000" : "#FFDD00", '*', position);
     }
 
+    @Override
     public void drawBullet(Position position, boolean fromEnemy) {
         drawCharacter(fromEnemy ? "#FF0000" : "#00E6FF", '.', position);
     }
 
+    @Override
     public void drawGem(Position position) {
         drawCharacter("#F652FF", 'Y', position);
     }
 
+    @Override
     public void drawCenteredText(String text, String fgColor, String bgColor, int y) {
         int horizontalCenter = (width - text.length()) / 2;
 

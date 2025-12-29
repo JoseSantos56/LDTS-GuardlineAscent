@@ -6,6 +6,8 @@ import com.guardlineascent.model.ColorSelection;
 import com.guardlineascent.model.Customizable;
 import com.guardlineascent.model.Customizable.TYPE;
 
+import java.util.Locale;
+
 public class ColorSelectionController extends Controller<ColorSelection> {
     private Customizable changingModel;
     private TYPE type;
@@ -25,7 +27,9 @@ public class ColorSelectionController extends Controller<ColorSelection> {
         String newColor = getModel().getNewColor();
         if (c != null) {
             if (newColor.length() < 6) {
-                getModel().setNewColor(newColor.concat(String.valueOf(c).toUpperCase()));
+                getModel().setNewColor(
+                        newColor.concat(String.valueOf(c).toUpperCase(Locale.ROOT))
+                );
                 getModel().setShowErrorMessage(false);
             }
         } else {
@@ -61,6 +65,8 @@ public class ColorSelectionController extends Controller<ColorSelection> {
                     } else {
                         getModel().setShowErrorMessage(true);
                     }
+                    break;
+                default:
                     break;
             }
         }

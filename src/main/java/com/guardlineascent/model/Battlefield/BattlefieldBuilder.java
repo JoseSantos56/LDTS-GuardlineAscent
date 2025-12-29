@@ -12,6 +12,9 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,7 +25,8 @@ public class BattlefieldBuilder {
 
     public BattlefieldBuilder() throws IOException {
         URL resource = BattlefieldBuilder.class.getResource("/map");
-        BufferedReader br = new BufferedReader(new FileReader(resource.getFile()));
+        BufferedReader br =
+                Files.newBufferedReader(Paths.get(resource.getFile()), StandardCharsets.UTF_8);
 
         lines = readLines(br);
         setDelimiters();
