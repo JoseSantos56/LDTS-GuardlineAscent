@@ -12,22 +12,21 @@ This project was developed by Henrique Pinto (up202404812@up.pt), Inês Reis (up
 
 For a more detailed version of this description click [here](./docs/README.md).
 
-## Screenshots
+## Visualization
 
-The following screenshots ilustrate the general look of our game, as well as the divergent functionalities:
+The following screenshots and gifs illustrate the general look of our game, as well as the divergent functionalities:
 ### Game preview
 
 <p align="center" justify="center">
   <img src="docs/gifs/preview.gif"/>
 </p>
 <p align="center">
-  <b><i>Gif 1. Sneak peak into Guardline Ascent</i></b>
+  <b><i>Gif 1. Sneak peek into the gameplay </i></b>
 </p>
 <br>
 <br />
 
-
-### Menus
+### Screens
 
 <p align="center" justify="center">
   <img src="docs/images/screenshots/mainMenu.png"/>
@@ -40,30 +39,70 @@ The following screenshots ilustrate the general look of our game, as well as the
 <br />
 
 <p align="center" justify="center">
-  <img src="docs/images/screenshots/instructionsMenu.png"/>
+  <img src="docs/images/screenshots/settingsPage.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 2. Instructions Menu </i></b>  
+  <b><i>Fig 2. Settings Page </i></b>  
 </p>  
 
 <br>
 <br />
 
 <p align="center" justify="center">
-  <img src="docs/images/screenshots/pauseMenu.png"/>
+  <img src="docs/images/screenshots/colorSelectionPage.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 3. Pause Menu </i></b>
+  <b><i>Fig 3. Color Selection Page </i></b>
 </p>  
 
 <br>
 <br />
 
 <p align="center" justify="center">
-  <img src="docs/images/screenshots/store.png"/>
+  <img src="docs/images/screenshots/controlsPage.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 4. Store Menu </i></b>
+  <b><i>Fig 4. Controls Page </i></b>
+</p>
+
+<br>
+<br />
+
+<p align="center" justify="center">
+  <img src="docs/images/screenshots/superpowerSelectionPage.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 5. Superpower Selection Page </i></b>
+</p>
+
+<br>
+<br />
+
+<p align="center" justify="center">
+  <img src="docs/images/screenshots/battlefieldBottom.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 6. Battlefield Bottom </i></b>
+</p>
+
+<br>
+<br />
+
+<p align="center" justify="center">
+  <img src="docs/images/screenshots/battlefieldTop.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 7. Battlefield Top </i></b>
+</p>
+
+<br>
+<br />
+
+<p align="center" justify="center">
+  <img src="docs/images/screenshots/pausePage.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 8. Pause Page </i></b>
 </p>
 
 <br>
@@ -72,68 +111,50 @@ The following screenshots ilustrate the general look of our game, as well as the
 ### Levels
 
 <p align="center" justify="center">
-  <img src="docs/images/screenshots/level3.png"/>
+  <img src="docs/images/screenshots/firstLevel.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 5. Level 3 </i></b>
+  <b><i>Fig 9. First Level </i></b>
 </p>
 
 <br>
 <br />
 
 <p align="center" justify="center">
-  <img src="docs/images/screenshots/level5.png"/>
+  <img src="docs/images/screenshots/secondLevel.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 6. Level 5 </i></b>
+  <b><i>Fig 10. Second Level </i></b>
 </p>
 
 <br>
 <br />
 
 <p align="center" justify="center">
-  <img src="docs/images/screenshots/level7.png"/>
+  <img src="docs/images/screenshots/thirdLevel.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 7. Level 7 </i></b>
+  <b><i>Fig 11. Third Level </i></b>
 </p>
 
 
 ### Animations
 
 <p align="center" justify="center">
-  <img src="docs/gifs/bombs.gif"/>
+  <img src="docs/gifs/playerAndKnightGettingShot.gif"/>
 </p>
 <p align="center">
-  <b><i>Gif 2. Bombs exploding</i></b>
+  <b><i>Gif 2. Getting Shot </i></b>
 </p>
 
 <br>
 <br />
 
 <p align="center" justify="center">
-  <img src="docs/gifs/potionEffect.gif"/>
+  <img src="docs/gifs/knightAndShooterDeath.gif"/>
 </p>
 <p align="center">
-  <b><i>Gif 3. Potion color effect </i></b>
-</p>
-
-<br>
-<br />
-
-<p align="center" justify="center">
-  <img src="docs/gifs/loading.gif"/>
-</p>
-<p align="center">
-  <b><i>Gif 4. Loading </i></b>
-</p>
-
-
-<p align="center" justify="center">
-  <img src="docs/gifs/store.gif"/>
-</p>
-<p align="center">
-  <b><i>Gif 5. Purchasing items </i></b>
+  <b><i>Gif 3. Enemies Death </i></b>
 </p>
 
 <br>
@@ -142,18 +163,18 @@ The following screenshots ilustrate the general look of our game, as well as the
 ### End Game
 
 <p align="center" justify="center">
-  <img src="docs/images/screenshots/YOUWON.png"/>
+  <img src="docs/images/screenshots/youWon.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 8. Won message</i></b>
+  <b><i>Fig 12. Won message </i></b>
 </p>
 
 <br>
 <br />
 
 <p align="center" justify="center">
-  <img src="docs/images/screenshots/YOULOST.png"/>
+  <img src="docs/images/screenshots/gameOver.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 9. Lost message</i></b>
+  <b><i>Fig 13. Lost message </i></b>
 </p>
