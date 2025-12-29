@@ -111,7 +111,7 @@ The following screenshots and gifs illustrate the general look of our game, as w
 ### Levels
 
 <p align="center" justify="center">
-  <img src="docs/images/screenshots/firstLevel.png"/>
+  <img src="docs/images/screenshots/firstLevel.png" width="500"/>
 </p>
 <p align="center">
   <b><i>Fig 9. First Level </i></b>
@@ -121,7 +121,7 @@ The following screenshots and gifs illustrate the general look of our game, as w
 <br />
 
 <p align="center" justify="center">
-  <img src="docs/images/screenshots/secondLevel.png"/>
+  <img src="docs/images/screenshots/secondLevel.png" width="500"/>
 </p>
 <p align="center">
   <b><i>Fig 10. Second Level </i></b>
@@ -131,7 +131,7 @@ The following screenshots and gifs illustrate the general look of our game, as w
 <br />
 
 <p align="center" justify="center">
-  <img src="docs/images/screenshots/thirdLevel.png"/>
+  <img src="docs/images/screenshots/thirdLevel.png" width="500"/>
 </p>
 <p align="center">
   <b><i>Fig 11. Third Level </i></b>
