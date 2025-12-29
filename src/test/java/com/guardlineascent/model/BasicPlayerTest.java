@@ -28,13 +28,13 @@ public class BasicPlayerTest {
     @Test
     public void getCooldown(){
         long result = player.getCooldown();
-        Assertions.assertEquals(1200,result);
+        Assertions.assertEquals(1000,result);
     }
 
     @Test
     public void getSpeed(){
         int result = player.getSpeed();
-        Assertions.assertEquals(180,result);
+        Assertions.assertEquals(200,result);
     }
 
     @Test

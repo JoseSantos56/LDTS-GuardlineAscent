@@ -50,7 +50,7 @@ public class ShieldDecoratorTest {
         shieldDecorator.changeShield();
         shieldDecorator.setLevel(0);
 
-        shieldDecorator.takeDamage(1600);
+        shieldDecorator.takeDamage(3300);
 
         verify(playerMock, times(1)).takeDamage(100);
 

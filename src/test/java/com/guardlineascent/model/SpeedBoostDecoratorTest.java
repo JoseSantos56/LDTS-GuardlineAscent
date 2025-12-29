@@ -10,7 +10,7 @@ public class SpeedBoostDecoratorTest {
     public void speedDecorateGetSpeedBoost() {
         Player playerMock = mock(Player.class);
 
-        when(playerMock.getSpeed()).thenReturn(30);
+        when(playerMock.getSpeed()).thenReturn(40);
 
         SpeedBoostDecorator speedBoostDecorator = new SpeedBoostDecorator(playerMock);
 

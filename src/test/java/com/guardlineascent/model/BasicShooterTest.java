@@ -15,52 +15,52 @@ public class BasicShooterTest {
     @Test
     public void getDamagePerBullet(){
         int result = shooter.getDamagePerBullet();
-        Assertions.assertEquals(36,result);
+        Assertions.assertEquals(44,result);
     }
 
     @Test
     public void getHp(){
         int result = shooter.getHp();
-        Assertions.assertEquals(600,result);
+        Assertions.assertEquals(240,result);
     }
 
     @Test
     public void getCooldown(){
         long result = shooter.getCooldown();
-        Assertions.assertEquals(2420,result);
+        Assertions.assertEquals(2800,result);
     }
 
     @Test
     public void takeDamage_high(){
-        shooter.takeDamage(601);
+        shooter.takeDamage(241);
         Assertions.assertEquals(0,shooter.getHp());
     }
 
     @Test
     public void takeDamage(){
-        shooter.takeDamage(600);
+        shooter.takeDamage(240);
         Assertions.assertEquals(0,shooter.getHp());
     }
 
     @Test
     public void takeDamage_low(){
-        shooter.takeDamage(599);
+        shooter.takeDamage(239);
         Assertions.assertEquals(1,shooter.getHp());
     }
 
     @Test
     public void canShootHigh(){
-        Assertions.assertTrue(shooter.canShoot(2421));
+        Assertions.assertTrue(shooter.canShoot(2801));
     }
 
     @Test
     public void canShoot(){
-        Assertions.assertTrue(shooter.canShoot(2420));
+        Assertions.assertTrue(shooter.canShoot(2800));
     }
 
     @Test
     public void canShootLow(){
-        Assertions.assertFalse(shooter.canShoot(2419));
+        Assertions.assertFalse(shooter.canShoot(2799));
     }
 
     @Test

@@ -16,7 +16,7 @@ public class BasicKnightTest {
     @Test
     public void getDamagePerHit(){
         int result = knight.getDamagePerHit();
-        Assertions.assertEquals(21,result);
+        Assertions.assertEquals(32,result);
     }
 
     @Test
@@ -28,13 +28,13 @@ public class BasicKnightTest {
     @Test
     public void getCooldown(){
         long result = knight.getCooldown();
-        Assertions.assertEquals(2000,result);
+        Assertions.assertEquals(2400,result);
     }
 
     @Test
     public void getSpeed(){
         int result = knight.getSpeed();
-        Assertions.assertEquals(640,result);
+        Assertions.assertEquals(480,result);
     }
 
     @Test
@@ -68,37 +68,37 @@ public class BasicKnightTest {
 
     @Test
     public void canStrikeHigh(){
-        boolean result = knight.canStrike(2001);
+        boolean result = knight.canStrike(2401);
         Assertions.assertTrue(result);
     }
 
     @Test
     public void canStrike(){
-        boolean result = knight.canStrike(2000);
+        boolean result = knight.canStrike(2400);
         Assertions.assertTrue(result);
     }
 
     @Test
     public void canStrikeLow(){
-        boolean result = knight.canStrike(1999);
+        boolean result = knight.canStrike(2399);
         Assertions.assertFalse(result);
     }
 
     @Test
     public void canMoveHigh(){
-        boolean result = knight.canMove(641);
+        boolean result = knight.canMove(481);
         Assertions.assertTrue(result);
     }
 
     @Test
     public void canMove(){
-        boolean result = knight.canMove(640);
+        boolean result = knight.canMove(480);
         Assertions.assertTrue(result);
     }
 
     @Test
     public void canMoveLow(){
-        boolean result = knight.canMove(639);
+        boolean result = knight.canMove(479);
         Assertions.assertFalse(result);
     }
 
