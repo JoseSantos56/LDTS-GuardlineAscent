@@ -35,13 +35,12 @@ public class ControlsViewerTest {
         when(model.getStringColor()).thenReturn(stringColor);
 
         when(model.getControls()).thenReturn(controls);
-        int y = 13;
 
         controlsViewer.drawModel(gui);
 
         verify(gui,times(1)).drawFill(backColor);
         verify(gui,times(1)).drawCenteredText("CONTROLS",stringColor,backColor,7);
-        verify(gui,times(1)).drawCenteredText("Test",stringColor,backColor,y);
+        verify(gui,times(1)).drawCenteredText("Test",stringColor,backColor,13);
         verify(gui,times(1)).drawCenteredText("press ESCAPE to return to the menu",stringColor,backColor,27);
     }
 
