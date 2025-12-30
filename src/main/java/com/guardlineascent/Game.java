@@ -14,12 +14,12 @@ import java.net.URISyntaxException;
 
 public class Game {
     private final GUI gui;
+    private final Settings settings;
+    private final Menu menu;
 
     // storing of persistent states (personalizable)
     private final HomeState homeState;
     private final SettingsState settingsState;
-    private final Settings settings;
-    private final Menu menu;
 
     private State currentState;
 

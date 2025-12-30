@@ -57,6 +57,12 @@ public class Menu implements Customizable {
         return highlightColor;
     }
 
+    public void resetColors() {
+        backgroundColor = "#000000";
+        stringColor = "#FFFFFF";
+        highlightColor = "#FFDD00";
+    }
+
     @Override
     public void setBackgroundColor(String newBackgroundColor) {
         backgroundColor = newBackgroundColor;

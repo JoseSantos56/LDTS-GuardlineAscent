@@ -2,14 +2,8 @@
 
 ## Implemented Features
 
-- **Connected Menus** - The user has the capability of browsing through different pages. (Main Menu, Settings, 
+- **Screen Navigation** - The user is able to browse through different pages (Main Menu, Settings, 
 Color Selection, Controls, Superpower Selection, Battlefield and Pause).
-- **Mouse and Keyboard control** - The mouse and keyboard inputs are handled through the respective events and 
-interpreted according to the current game state.
-- **Player control** - The player may move with the keyboard control and shoot his gun when the left mouse button is pressed.
-- **Collisions detection** - Collisions between different objects are verified. (Ex: Player, Bombs, Enemies, Obstacles).
-- **Different levels** - 7 different levels with an increasing difficulty were implemented.
-- **Animations** - Several animations are incorporated in this game, from bomb explosions to level loading and the effects of consuming potions.
 
 ## Planned Features
 
@@ -155,7 +149,7 @@ The use of the Facade Pattern in the current design allows the following benefit
 
 ## Known-code smells
 
-We have fixed all the errors reported by error-prone. No other major code smells identified.
+
 
 ## Testing
 
@@ -171,9 +165,6 @@ We have fixed all the errors reported by error-prone. No other major code smells
 [Mutation tests](../build/reports/pitest/202105302045/index.html)
 
 ## Self-evaluation
-
-The work was divided in a mutual way and we all contributed with our best. It helped us enrich a lot our java and 
-principle/pattern knowledge, as well as our team work.
 
 - Henrique Pinto: 33.3%
 - Inês Reis: 33.3%

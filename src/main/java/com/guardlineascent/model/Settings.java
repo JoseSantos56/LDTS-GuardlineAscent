@@ -18,6 +18,7 @@ public class Settings implements Customizable {
                 "change background color",
                 "change string color",
                 "change highlight color",
+                "reset all",
                 "return"
         );
     }
@@ -34,6 +35,12 @@ public class Settings implements Customizable {
             currentOption = 0;
         }
         else currentOption++;
+    }
+
+    public void resetColors() {
+        backgroundColor = "#000000";
+        stringColor = "#FFFFFF";
+        highlightColor = "#FFDD00";
     }
 
     public int getCurrentOption() {

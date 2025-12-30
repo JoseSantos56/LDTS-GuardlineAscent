@@ -15,20 +15,20 @@ public class SettingsViewer extends Viewer<Settings> {
 
         gui.drawFill(settings.getBackgroundColor());
 
-        gui.drawCenteredText("SETTINGS", settings.getStringColor(), settings.getBackgroundColor(), 4);
+        gui.drawCenteredText("SETTINGS", settings.getStringColor(), settings.getBackgroundColor(), 3);
 
         List<String> options = settings.getOptions();
         for (int i =  0; i < options.size() - 1; i++){
-            int y = 9 + 3 * i;
+            int y = 8 + 3 * i;
             String fgColor = (i == settings.getCurrentOption()) ? settings.getHighlightColor() : settings.getStringColor();
 
             gui.drawCenteredText(options.get(i), fgColor, settings.getBackgroundColor(), y);
         }
-        if(6 == settings.getCurrentOption()){
-            gui.drawCenteredText(options.get(6), settings.getHighlightColor(), settings.getBackgroundColor(), 29);
+        if(7 == settings.getCurrentOption()){
+            gui.drawCenteredText(options.get(7), settings.getHighlightColor(), settings.getBackgroundColor(), 30);
         }
         else{
-            gui.drawCenteredText(options.get(6), settings.getStringColor(), settings.getBackgroundColor(), 29);
+            gui.drawCenteredText(options.get(7), settings.getStringColor(), settings.getBackgroundColor(), 30);
         }
     }
 }

@@ -28,6 +28,6 @@ public class MenuViewer extends Viewer<Menu> {
 
         }
 
-        gui.drawCenteredText("ldts 25/26 project | 15-03", "#FFFFFF", "#000000", 29);
+        gui.drawCenteredText("ldts 25/26 project | 15-03", menu.getStringColor(), menu.getBackgroundColor(), 29);
     }
 }
