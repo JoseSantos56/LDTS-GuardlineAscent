@@ -48,30 +48,38 @@ All the planned features were successfully implemented.
 
 ## Design
 
-### General Structure
+### Main Structure
 #### Problem in Context:
-The first concern of our project was how the structure would look like. Since our game is dealling with a GUI and is divided by different gameStates some specific patterns came to mind in order to fullfil our needs the best way possible.
+After the first submission, we realized that our game, being GUI-based, needed a clear separation between data 
+representation, logic and visual presentation. We also knew that in order to have multiple distinct screens, each with 
+completely different rendering logic, input handling and behavior, we needed something to help us deal with that.
 
-#### The Pattern:
-Two main patterns were applied to the project, the **_Architectural Pattern_**, more specifically the Model-View-Controller style which is commonly used in a GUI and the **_State Pattern_** which is a behavioral design pattern that lets an object alter its behavior when its internal state changes.
+#### The Patterns:
+We decided to implement two patterns for this problem:
+- the State pattern, a behavioral design pattern that lets an object alter its behavior when its internal state changes
+- the Model-View-Controller Architectural Pattern, that divides the app into three interconnected components
 
 #### Implementation:
-Regarding the implementation, we now have classes which main purpose is to store data (model), classes that control the logic of the game (controllers) and classes that are responsible for the visual effects on the screen (viewers), these types of classes associate with each other in the following manner:
+Each game page is now represented by a concrete state class that implements a common interface. The Game class maintains 
+a reference to the current state and delegates all rendering and input handling to it. Additionally, the storage of 
+data, the control of the game logic and the presentation of the visual effects on the screen are now separated.
 
-<p align="center" justify="center">
-  <img src="images/UML/MVC.png"/>
-</p>
-<p align="center">
-  <b><i>Fig 1. Model, Controller and Viewer pattern design</i></b>
-</p>
+In [this](images/UML/manualSimplifiedUML.png) image you can visualize a high-level representation of these patterns.
 
-As for the different states, they are divided with the same methodology as the mvc style, and permite the game to alter its behavior in a simple and efficient way.
+And the relevant classes can be found in the following files:
+- [Game](../src/main/java/com/guardlineascent/Game.java)
+- [Menu](../src/main/java/com/guardlineascent/model/Menu.java)
+- [State](../src/main/java/com/guardlineascent/state/State.java)
+- [HomeState](../src/main/java/com/guardlineascent/state/HomeState.java)
+- [Controller](../src/main/java/com/guardlineascent/controller/Controller.java)
+- [MenuController](../src/main/java/com/guardlineascent/controller/MenuController.java)
+- [Viewer](../src/main/java/com/guardlineascent/view/Viewer.java)
+- [MenuViewer](../src/main/java/com/guardlineascent/view/MenuViewer.java)
 
 #### Consequences:
 The use of these patterns in the current design allow the following benefits:
-- The several states that represent the different menus become explicit in the code, instead of relying on a series of flags.
-- A well organized code acknowledging the Single Responsibility Principle.
-- Easy to add new features throughout the development stage.
+- Each state encapsulates its own behavior, promoting the SRP
+- Adding new pages is straightforward—simply create a new state class without modifying existing code (OCP)
 
 ### GUI
 #### Problem in Context:
