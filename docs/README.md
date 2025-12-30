@@ -5,6 +5,42 @@
 - **Screen Navigation** - The user is able to browse through different pages (Main Menu, Settings, 
 Color Selection, Controls, Superpower Selection, Battlefield and Pause).
 
+- **Color Personalization** - The user is capable of changing the colors for the main menu and settings pages by
+providing a valid hex code, as well as resetting them to the default ones.
+
+- **Superpower Selection** - The user can choose one from three superpowers (quadruple its speed, gain a shield or 
+double the damage dealt by each bullet and halve the cooldown time of the weapon).
+
+- **Shield Complexity** - Our shield must be used cleverly and not immediately activated in order to get the most out of 
+it, since it loses less hp from higher leveled bullets and strikes.
+
+- **Shooting Mechanics** - Both the player and the shooters have a gun that is capable of firing bullets at any wanted
+speed and with any shot cooldown (provided that these values are compatible with the game fps), which deal a specific
+amount of damage (unless it hits an obstacle or a wall).
+
+- **Enemy Reactions** - While the shooters are stationary and keep firing in the direction they are facing at a constant 
+rate, whenever the player is vertically closer than 11 pixels, the knights pursue the player (catching up horizontally 
+first) whenever the same condition is true and strike him with their swords if they are 1 pixel away from him (diagonal 
+counts too), respecting the cooldown associated with them.
+
+- **Soldiers Death** - The player is able to kill every enemy and use the knights bodies as cover from the gunfire.
+
+- **Dynamic Map Rendering** - As the player goes up, the battlefield is revealed, which allows the map height to be 
+bigger than the terminal's. To do so we implemented a Viewport that transforms "world" coordinates to screen ones.
+
+- **Levels Implementation** - There are three levels in our game, each associated with a different difficulty that is 
+reflected by the shots and knights speed, strikes and bullets damage and the amount of knights on the field. The game 
+gets progressively harder.
+
+- **Time Tracking** - Our program keeps track of the game's total duration, excluding the time spent on the pause page.
+
+- **Game Conclusion** - When the player reaches the jewel or loses all its health points, the game ends and a final 
+screen appears with a message and information about that game.
+
+- **Points Calculation** - We came up with a simple formula to estimate the player's performance, that takes into 
+consideration the time spent and the hp left. Its result is printed together with those values.
+
+
 ## Planned Features
 
 All the planned features were successfully implemented.
