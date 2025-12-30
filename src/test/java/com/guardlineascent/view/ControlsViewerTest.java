@@ -17,22 +17,22 @@ public class ControlsViewerTest {
 
     @BeforeEach
     void setUp(){
+        gui = mock(GUI.class);
         model = mock(Controls.class);
         controlsViewer = new ControlsViewer(model);
-        gui = mock(GUI.class);
     }
 
     @Test
     void drawModel(){
         String backColor = "#FFFFFF";
-        String strgColor = "#000000";
+        String stringColor = "#000000";
 
         String test = "Test";
         List<String> controls = Arrays.asList(test);
 
         when(model.getBackgroundColor()).thenReturn(backColor);
 
-        when(model.getStringColor()).thenReturn(strgColor);
+        when(model.getStringColor()).thenReturn(stringColor);
 
         when(model.getControls()).thenReturn(controls);
         int y = 13;
@@ -40,9 +40,9 @@ public class ControlsViewerTest {
         controlsViewer.drawModel(gui);
 
         verify(gui,times(1)).drawFill(backColor);
-        verify(gui,times(1)).drawCenteredText("CONTROLS",strgColor,backColor,7);
-        verify(gui,times(1)).drawCenteredText("Test",strgColor,backColor,y);
-        verify(gui,times(1)).drawCenteredText("press ESCAPE to return to the menu",strgColor,backColor,27);
+        verify(gui,times(1)).drawCenteredText("CONTROLS",stringColor,backColor,7);
+        verify(gui,times(1)).drawCenteredText("Test",stringColor,backColor,y);
+        verify(gui,times(1)).drawCenteredText("press ESCAPE to return to the menu",stringColor,backColor,27);
     }
 
 }
