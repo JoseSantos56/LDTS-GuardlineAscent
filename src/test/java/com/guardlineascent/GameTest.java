@@ -1,8 +1,10 @@
 package com.guardlineascent;
 
+import com.guardlineascent.gui.GUI;
 import com.guardlineascent.state.State;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
+import org.mockito.Mockito;
 
 import java.awt.*;
 import java.io.IOException;
@@ -12,11 +14,13 @@ import static org.mockito.Mockito.*;
 
 public class GameTest {
     private Game game;
+    private GUI gui;
     private State state;
 
     @BeforeEach
     public void setUp() throws IOException, URISyntaxException, FontFormatException {
         game = new Game();
+        gui = mock(GUI.class);
         state = mock(State.class);
     }
 
