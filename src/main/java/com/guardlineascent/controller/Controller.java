@@ -16,5 +16,5 @@ public abstract class Controller<T> {
         return model;
     }
 
-    public abstract void step(Game game, GUI.ACTION action, Character c, long time, int screenHeight) throws IOException;
+    public abstract void step(Game game, GUI.ACTION action, Character character, long time, int screenHeight) throws IOException;
 }

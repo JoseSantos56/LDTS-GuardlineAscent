@@ -24,7 +24,7 @@ public class Battlefield implements ShieldEventsListener {
     private long initialBattlefieldTime;
     private long totalPauseTime = 0;
     private boolean hasShield = false;
-    private int shieldHp = 1500;
+    private int shieldHp = 3200;
     private int firstDelimiter;
     private int secondDelimiter;
     private int currentLevel = 0;
@@ -117,7 +117,9 @@ public class Battlefield implements ShieldEventsListener {
         int newLevel = calculatePlayerLevel(player.getPosition().getY());
         if (newLevel != currentLevel) {
             currentLevel = newLevel;
-            notifyLevelChange();
+            if (player instanceof ShieldUser user) {
+                user.setLevel(currentLevel);
+            }
         }
     }
 
@@ -125,12 +127,6 @@ public class Battlefield implements ShieldEventsListener {
         if (playerY < secondDelimiter) return 2;
         else if (playerY < firstDelimiter) return 1;
         else return 0;
-    }
-
-    private void notifyLevelChange() {
-        if (player instanceof ShieldUser user) {
-            user.setLevel(currentLevel);
-        }
     }
 
     public boolean hasWon() {
