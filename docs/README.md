@@ -308,19 +308,26 @@ whenever it decides to change it.
 
 ## Testing
 
-### Screenshot of coverage report
+### Coverage Report
+
 <p align="center" justify="center">
-  <img src="images/screenshots/codeCoverage"/>
+  <img src="images/screenshots/codeCoverage.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 1. Code coverage screenshot</i></b>
+  <b><i>Fig 1. Code Coverage </i></b>
 </p>
 
-### Link to mutation testing report
-[Mutation tests](../build/reports/pitest/202105302045/index.html)
+### Mutation Testing Report
+
+<p align="center" justify="center">
+  <img src="images/screenshots/pitestReport.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 2. Pitest Report </i></b>
+</p>
 
 ## Self-evaluation
 
-- Henrique Pinto: 33.3%
-- Inês Reis: 33.3%
-- José Dinis Santos: 33.3%
+- Henrique Pinto: 35%
+- Inês Reis: 30%
+- José Dinis Santos: 35%
