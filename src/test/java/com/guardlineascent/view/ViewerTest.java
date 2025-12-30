@@ -11,7 +11,7 @@ import java.io.IOException;
 import static org.mockito.Mockito.*;
 
 public class ViewerTest {
-    private class StringViewer extends Viewer<String>{
+    private static class StringViewer extends Viewer<String>{
         StringViewer(String model){
             super(model);
         }

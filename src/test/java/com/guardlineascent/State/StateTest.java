@@ -20,7 +20,8 @@ import static org.mockito.Mockito.*;
 
 public class StateTest {
 
-    private class StringTestState extends State<String>{
+    @SuppressWarnings("unchecked")
+    private static class StringTestState extends State<String>{
         StringTestState(String model) {
             super(model);
         }
@@ -36,7 +37,8 @@ public class StateTest {
         }
     }
 
-    private class ColorTestState extends State<ColorSelection>{
+    @SuppressWarnings("unchecked")
+    private static class ColorTestState extends State<ColorSelection>{
         ColorTestState(ColorSelection model){
             super(model);
         }
