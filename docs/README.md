@@ -141,6 +141,7 @@ And the relevant classes can be found in the following files:
 The use of this pattern in the current design allow the following benefits:
 - User input is processed regularly without blocking game updates or rendering
 - Physics, movement, and timing are consistent and predictable across different execution environments
+- Additional complexity, but worth it
 
 ### Map Construction
 #### Problem in Context:
@@ -173,6 +174,45 @@ understand and maintain
 - New element types can be added by creating new create*() methods without disrupting existing construction logic
 - File reading, parsing and object instantiation are separated from the Battlefield's operational logic, respecting the 
 Single Responsibility Principle
+- The construction process is tightly coupled to the map file format
+
+### Shield Monitoring
+#### Problem in Context:
+The player's shield has HP that decreases when the player takes damage while the shield is activated. The Battlefield 
+model needs to track the current shield HP to display it in the UI and potentially trigger game events when the shield 
+is damaged or broken. Without a proper notification mechanism, the Battlefield would need to constantly poll the 
+shield's status by repeatedly calling getter methods, which is inefficient and creates tight coupling between the shield 
+decorator and the battlefield.
+
+#### The Pattern:
+We decided to implement the following pattern for this problem:
+- the Observer pattern, a behavioral design pattern that allows all the dependents from an object that had its state 
+changed to be notified and updated automatically
+
+#### Implementation:
+The ShieldDecorator implements the ShieldUser interface, which extends the observer pattern by providing the 
+addListener() method for registration. The decorator maintains a list of ShieldEventsListener objects and notifies them 
+whenever the shield HP changes by calling their onShieldHpUpdate() method with a ShieldHpUpdateEvent containing the new 
+HP value. The Battlefield class implements the ShieldEventsListener interface and registers itself as an observer during 
+construction if the player has a shield. When notified, the battlefield updates its local shieldHp variable.
+
+In [this](images/UML/manualSimplifiedUML.png) image you can visualize a high-level representation of these patterns.
+
+And the relevant classes can be found in the following files:
+- [ShieldHpUpdateEvent](../src/main/java/com/guardlineascent/model/Battlefield/Player/ShieldHpUpdateEvent.java)
+- [ShieldUser](../src/main/java/com/guardlineascent/model/Battlefield/Player/ShieldUser.java)
+- [ShieldDecorator](../src/main/java/com/guardlineascent/model/Battlefield/Player/ShieldDecorator.java)
+- [ShieldEventsListener](../src/main/java/com/guardlineascent/model/Battlefield/Player/ShieldEventsListener.java)
+- [Battlefield](../src/main/java/com/guardlineascent/model/Battlefield/Battlefield.java)
+
+#### Consequences:
+The use of this pattern in the current design allow the following benefits:
+- The ShieldDecorator doesn't need to know about the Battlefield class or any other specific observers—it only knows 
+about the ShieldEventsListener interface
+- New observers (such as UI components for shield bar animation, sound effects, or achievement systems) can be added 
+without modifying the ShieldDecorator code
+- Additional classes for the event system needed
+- Slightly more complex initialization in the battlefield class
 
 
 ## Known-code smells
