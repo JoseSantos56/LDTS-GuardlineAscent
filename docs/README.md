@@ -96,9 +96,9 @@ We decided to implement two patterns for this problem:
 #### Implementation:
 We created a GUI interface that defines all the operations our game needs. The LanternaGUI class implements it and 
 internally uses Lanterna's Screen and TextGraphics classes. This way, the Game class depends only on the GUI interface, 
-not on the concrete Lanterna implementation. Moreover, the LanternaGUI class contains adapter methods getNextAction() 
-and getActionAndChar() which read KeyStroke objects from Lanterna and translate them into ACTION enums or Input records. 
-The translation logic is centralized in one place, and the rest of the game code works exclusively with our domain types.
+not on the concrete Lanterna implementation. Moreover, the LanternaGUI class contains adapter methods getAction() and 
+getActionAndChar() which read KeyStroke objects from Lanterna and translate them into ACTION enums or Input records. The 
+translation logic is centralized in one place, and the rest of the game code works exclusively with our domain types.
 
 In [this](images/UML/manualSimplifiedUML.png) image you can visualize a high-level representation of these patterns.
 
@@ -113,29 +113,34 @@ The use of these patterns in the current design allow the following benefits:
 terminal system, was made much easier
 - The graphics library can be swapped by creating a new GUI implementation without changing game code
 
-### GUI
+### Game Progression
 #### Problem in Context:
-Aiming for a structured and unstable (easy to change) code, we tried to make it as general as possible. The lanterna library contains various functions that aren't useful to our program, Interface Segregation Principle violation, and lacks some other functions that our interface needs. Also, if using the raw library, our game (high level module) would be directly depending on a low level module. This is a violation of the Dependency Inversion Principle (DIP). A need to implement an interface that solves these problems was born.
+The game needed to run continuously, updating game state and rendering frames at a consistent rate regardless of varying 
+input speeds or processor performance. Without a proper game loop, the game would be tied to the frame rate—faster 
+computers would run the game faster, and slower ones would lag. Additionally, the game needed to handle user input, 
+update game logic and render graphics in a coordinated manner without one blocking the others.
 
 #### The Pattern:
-We have applied the **_Facade_** pattern. A facade provides a simple interface to a complex subsystem which contains lots of moving parts, allowing us to only include the features that really matter.
+We decided to implement the following pattern for this problem:
+- the Game Loop pattern, that decouples the progression of game time from user input and processor speed
 
 #### Implementation:
-<p align="center" justify="center">
-  <img src="images/UML/GUI.png"/>
-</p>
-<p align="center">
-  <b><i>Fig 5. Observers and Listeners screenshot</i></b>
-</p>
+The main game loop runs continuously in the start() method of the Game class. Each iteration processes input through the 
+current state, updates the game state with a fixed time step which we decided to be the equivalent to 20 fps, and 
+renders the current frame. The loop continues until an exit condition is met, which in this case is the user quitting.
 
-These classes can be found in the following files:
-- [LanternaGUI](../src/main/java/com/guardlineascent/gui/LanternaGUI.java)
+In [this](images/UML/manualSimplifiedUML.png) image you can visualize a high-level representation of these patterns.
+
+And the relevant classes can be found in the following files:
+- [Game](../src/main/java/com/guardlineascent/Game.java)
+- [State](../src/main/java/com/guardlineascent/state/State.java)
+- [Controller](../src/main/java/com/guardlineascent/controller/Controller.java)
+- [Viewer](../src/main/java/com/guardlineascent/view/Viewer.java)
 
 #### Consequences:
-The use of the Facade Pattern in the current design allows the following benefits:
-- Isolate code from the complexity of a subsystem.
-- Promotes testability and replaceability.
-- Expand lanterna functionalities as well as respecting the Interface Segregation Principle.
+The use of this pattern in the current design allow the following benefits:
+- User input is processed regularly without blocking game updates or rendering
+- Physics, movement, and timing are consistent and predictable across different execution environments
 
 
 ## Known-code smells
