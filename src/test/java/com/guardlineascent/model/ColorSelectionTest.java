@@ -2,12 +2,17 @@ package com.guardlineascent.model;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 public class ColorSelectionTest {
 
     @Test
     public void colorSelectionTest() {
-        ColorSelection colorSelection = new ColorSelection("#FF0000");
+        Customizable mock = mock(Customizable.class);
+        when(mock.getBackgroundColor()).thenReturn("#FF0000");
+
+        ColorSelection colorSelection = new ColorSelection(mock, Customizable.TYPE.BACKGROUND);
 
         assertEquals("#FF0000", colorSelection.getCurrentColor());
         assertEquals("", colorSelection.getNewColor());

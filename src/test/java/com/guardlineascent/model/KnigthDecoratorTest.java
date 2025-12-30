@@ -1,5 +1,7 @@
 package com.guardlineascent.model;
 
+import com.guardlineascent.model.Battlefield.Knight.Knight;
+import com.guardlineascent.model.Battlefield.Knight.KnightDecorator;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -26,7 +28,7 @@ public class KnigthDecoratorTest {
         assertEquals(1000L, knightDecorator.getCooldown());
         assertEquals(100, knightDecorator.getSpeed());
         assertEquals(position, knightDecorator.getPosition());
-        assertTrue(knightDecorator.isDead());
+        assertFalse(knightDecorator.isDead());
 
         Position newPosition = new Position(10,10);
         knightDecorator.setPosition(newPosition);

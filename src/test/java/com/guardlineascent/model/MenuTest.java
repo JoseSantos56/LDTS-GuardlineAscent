@@ -33,10 +33,11 @@ public class MenuTest {
         menu.selectNextOption();
         assertEquals(1, menu.getCurrentOption());
 
-        menu.setCurrentOption(lastIndex);
+        while(menu.getCurrentOption() != lastIndex){
+            menu.selectNextOption();
+        }
         menu.selectNextOption();
         assertEquals(0, menu.getCurrentOption());
-
     }
 
     @Test
@@ -64,7 +65,5 @@ public class MenuTest {
         menu.setHighlightColor("#AABBCC");
         assertEquals("#AABBCC", menu.getHighlightColor());
 
-        menu.setCurrentOption(2);
-        assertEquals(2, menu.getCurrentOption());
     }
 }
