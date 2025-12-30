@@ -34,6 +34,12 @@ public class LanternaGUI implements GUI {
         this.screen = createScreen(terminal);
     }
 
+    public LanternaGUI(Screen screen, int width, int height) {
+        this.screen = screen;
+        this.width = width;
+        this.height = height;
+    }
+
     private Screen createScreen(Terminal terminal) throws IOException {
         Screen screen = new TerminalScreen(terminal);
         screen.setCursorPosition(null);
