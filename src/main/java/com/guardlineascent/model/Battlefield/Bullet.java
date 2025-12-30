@@ -1,10 +1,7 @@
 package com.guardlineascent.model.Battlefield;
-
-
 import com.guardlineascent.model.Position;
 
 public class Bullet extends Element {
-
     private final Direction direction;
     private int damage;
     private boolean fromEnemy;

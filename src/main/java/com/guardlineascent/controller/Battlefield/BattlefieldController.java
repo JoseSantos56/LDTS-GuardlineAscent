@@ -30,7 +30,11 @@ public class BattlefieldController extends Controller<Battlefield> {
     @Override
     public void step(Game game, GUI.ACTION action, Character c, long time, int height) {
         if (action == SHUTDOWN) game.setState(null);
-        else if (getModel().getPlayer().isDead() || getModel().hasWon()) game.setState(new GameOverState(new GameOver(getModel().getPlayer().getHp(), time - getModel().getInitialBattlefieldTime() - getModel().getTotalPauseTime())));
+        else if (getModel().getPlayer().isDead() || getModel().hasWon())
+            game.setState(new GameOverState(new GameOver(
+                    getModel().getPlayer().getHp(),
+                    time - getModel().getInitialBattlefieldTime() - getModel().getTotalPauseTime()
+            )));
         else if (action == ESCAPE) game.setState(new PauseState(new Pause(getModel(), time)));
         else {
             playerController.step(game, action, c, time, height);
