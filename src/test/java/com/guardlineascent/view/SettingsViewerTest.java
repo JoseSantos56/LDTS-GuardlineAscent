@@ -1,9 +1,7 @@
 package com.guardlineascent.view;
 
 import com.guardlineascent.gui.GUI;
-import com.guardlineascent.model.Pause;
 import com.guardlineascent.model.Settings;
-import com.guardlineascent.view.PauseViewer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
