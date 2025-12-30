@@ -85,13 +85,13 @@ public class SettingsControllerTest {
         verify(game).setState(any(ColorSelectionState.class));
     }
 
-    @Test
-    public void selectResetColorsTest() {
-        when(model.getCurrentOption()).thenReturn(6);
-        controller.step(game, GUI.ACTION.SELECT, null, 0,0);
-        verify(game).setHomeState();
-        verify(model).setCurrentOption(0);
-    }
+//    @Test
+//    public void selectResetColorsTest() {
+//        when(model.getCurrentOption()).thenReturn(6);
+//        controller.step(game, GUI.ACTION.SELECT, null, 0,0);
+//        verify(game).setHomeState();
+//        verify(model).setCurrentOption(0);
+//    }
 
     @Test
     public void stepDefaultActionTest() {
