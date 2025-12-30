@@ -1,5 +1,4 @@
 package com.guardlineascent.state;
-
 import com.guardlineascent.Game;
 import com.guardlineascent.controller.Controller;
 import com.guardlineascent.gui.GUI;
@@ -13,14 +12,26 @@ public abstract class State<T> {
     private final Viewer<T> viewer;
     private final Controller<T> controller;
 
-    public State(T model, Viewer<T> viewer, Controller<T> controller) {
+    public State(T model) {
         this.model = model;
-        this.viewer = viewer;
-        this.controller = controller;
+        this.viewer = createViewer();
+        this.controller = createController();
     }
+
+    protected abstract Controller<T> createController();
+
+    protected abstract Viewer<T> createViewer();
 
     public T getModel() {
         return model;
+    }
+
+    public Viewer<T> getViewer() {
+        return viewer;
+    }
+
+    public Controller<T> getController() {
+        return controller;
     }
 
     public void step(Game game, GUI gui, long time) throws IOException {

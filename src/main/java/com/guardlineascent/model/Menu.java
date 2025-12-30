@@ -45,14 +45,17 @@ public class Menu implements Customizable {
         return options;
     }
 
+    @Override
     public String getBackgroundColor() {
         return backgroundColor;
     }
 
+    @Override
     public String getStringColor() {
         return stringColor;
     }
 
+    @Override
     public String getHighlightColor() {
         return highlightColor;
     }

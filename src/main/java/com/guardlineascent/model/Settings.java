@@ -6,11 +6,12 @@ import java.util.List;
 public class Settings implements Customizable {
     private List<String> options;
     private int currentOption = 0;
+    private Menu homeStateModel;
     private String backgroundColor = "#000000";
     private String stringColor = "#FFFFFF";
     private String highlightColor = "#FFDD00";
 
-    public Settings() {
+    public Settings(Menu model) {
         options = Arrays.asList(
                 "change homepage background color",
                 "change homepage string color",
@@ -21,6 +22,11 @@ public class Settings implements Customizable {
                 "reset all",
                 "return"
         );
+        homeStateModel = model;
+    }
+
+    public Menu getHomeStateModel() {
+        return homeStateModel;
     }
 
     public void selectPreviousOption (){
@@ -51,14 +57,17 @@ public class Settings implements Customizable {
         return options;
     }
 
+    @Override
     public String getBackgroundColor() {
         return backgroundColor;
     }
 
+    @Override
     public String getStringColor() {
         return stringColor;
     }
 
+    @Override
     public String getHighlightColor() {
         return highlightColor;
     }

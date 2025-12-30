@@ -12,10 +12,10 @@ public class ColorSelectionController extends Controller<ColorSelection> {
     private Customizable changingModel;
     private TYPE type;
 
-    public ColorSelectionController(ColorSelection model, Customizable changingModel, TYPE type) {
+    public ColorSelectionController(ColorSelection model) {
         super(model);
-        this.changingModel = changingModel;
-        this.type = type;
+        this.changingModel = model.getChangingModel();
+        this.type = model.getType();
     }
 
     private boolean isValidColor(String color) {

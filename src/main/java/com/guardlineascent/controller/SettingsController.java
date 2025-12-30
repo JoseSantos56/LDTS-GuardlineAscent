@@ -11,9 +11,9 @@ import static com.guardlineascent.model.Customizable.TYPE;
 
 public class SettingsController extends Controller<Settings> {
     private Menu homeStateModel;
-    public SettingsController(Settings model, Menu homeStateModel) {
+    public SettingsController(Settings model) {
         super(model);
-        this.homeStateModel = homeStateModel;
+        this.homeStateModel = model.getHomeStateModel();
     }
 
     @Override
@@ -31,22 +31,22 @@ public class SettingsController extends Controller<Settings> {
             case SELECT:
                 switch (getModel().getCurrentOption()) {
                     case 0:
-                        game.setState(new ColorSelectionState(new ColorSelection(homeStateModel.getBackgroundColor()), homeStateModel, TYPE.BACKGROUND));
+                        game.setState(new ColorSelectionState(new ColorSelection(homeStateModel, TYPE.BACKGROUND)));
                         break;
                     case 1:
-                        game.setState(new ColorSelectionState(new ColorSelection(homeStateModel.getStringColor()), homeStateModel, TYPE.STRING));
+                        game.setState(new ColorSelectionState(new ColorSelection(homeStateModel, TYPE.STRING)));
                         break;
                     case 2:
-                        game.setState(new ColorSelectionState(new ColorSelection(homeStateModel.getHighlightColor()), homeStateModel, TYPE.HIGHLIGHT));
+                        game.setState(new ColorSelectionState(new ColorSelection(homeStateModel, TYPE.HIGHLIGHT)));
                         break;
                     case 3:
-                        game.setState(new ColorSelectionState(new ColorSelection(getModel().getBackgroundColor()), getModel(), TYPE.BACKGROUND));
+                        game.setState(new ColorSelectionState(new ColorSelection(getModel(), TYPE.BACKGROUND)));
                         break;
                     case 4:
-                        game.setState(new ColorSelectionState(new ColorSelection(getModel().getStringColor()), getModel(), TYPE.STRING));
+                        game.setState(new ColorSelectionState(new ColorSelection(getModel(), TYPE.STRING)));
                         break;
                     case 5:
-                        game.setState(new ColorSelectionState(new ColorSelection(getModel().getHighlightColor()), getModel(), TYPE.HIGHLIGHT));
+                        game.setState(new ColorSelectionState(new ColorSelection(getModel(), TYPE.HIGHLIGHT)));
                         break;
                     case 6:
                         getModel().resetColors();

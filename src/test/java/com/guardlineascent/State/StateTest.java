@@ -2,9 +2,12 @@ package com.guardlineascent.State;
 
 import com.guardlineascent.Game;
 import com.guardlineascent.controller.Controller;
+import com.guardlineascent.controller.SettingsController;
 import com.guardlineascent.gui.GUI;
 import com.guardlineascent.model.ColorSelection;
+import com.guardlineascent.model.Settings;
 import com.guardlineascent.state.State;
+import com.guardlineascent.view.SettingsViewer;
 import com.guardlineascent.view.Viewer;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -18,14 +21,34 @@ import static org.mockito.Mockito.*;
 public class StateTest {
 
     private class StringTestState extends State<String>{
-        StringTestState(String model, Viewer<String> viewer, Controller<String> controller){
-            super(model, viewer, controller);
+        StringTestState(String model) {
+            super(model);
+        }
+
+        @Override
+        protected Viewer<String> createViewer() {
+            return mock(Viewer.class);
+        }
+
+        @Override
+        protected Controller<String> createController() {
+            return mock(Controller.class);
         }
     }
 
     private class ColorTestState extends State<ColorSelection>{
-        ColorTestState(ColorSelection model, Viewer<ColorSelection> viewer, Controller<ColorSelection> controller){
-            super(model, viewer, controller);
+        ColorTestState(ColorSelection model){
+            super(model);
+        }
+
+        @Override
+        protected Viewer<ColorSelection> createViewer() {
+            return mock(Viewer.class);
+        }
+
+        @Override
+        protected Controller<ColorSelection> createController() {
+            return mock(Controller.class);
         }
     }
 
@@ -43,18 +66,14 @@ public class StateTest {
     @Test
     public void getModel(){
         String model = "Teste";
-        Viewer<String> viewer = mock(Viewer.class);
-        Controller<String> controller = mock(Controller.class);
-        state = new StringTestState(model,viewer,controller);
+        state = new StringTestState(model);
         Assertions.assertEquals(model,state.getModel());
     }
 
     @Test
     public void step() throws IOException {
         String model = "Teste";
-        Viewer<String> viewer = mock(Viewer.class);
-        Controller<String> controller = mock(Controller.class);
-        state = new StringTestState(model,viewer,controller);
+        state = new StringTestState(model);
 
         when(gui.getHeight()).thenReturn(10);
         when(gui.getAction()).thenReturn(GUI.ACTION.ARROW_UP);
@@ -62,16 +81,14 @@ public class StateTest {
         state.step(game,gui,1000);
 
         verify(gui,times(1)).getAction();
-        verify(controller,times(1)).step(game,GUI.ACTION.ARROW_UP,null,1000,10);
-        verify(viewer,times(1)).draw(gui);
+        verify(state.getController(),times(1)).step(game,GUI.ACTION.ARROW_UP,null,1000,10);
+        verify(state.getViewer(),times(1)).draw(gui);
     }
 
     @Test
     public void stepColorSelection() throws IOException {
         ColorSelection model = mock(ColorSelection.class);
-        Viewer<ColorSelection> viewer = mock(Viewer.class);
-        Controller<ColorSelection> controller = mock(Controller.class);
-        state = new ColorTestState(model,viewer,controller);
+        state = new ColorTestState(model);
 
         when(gui.getHeight()).thenReturn(10);
         when(gui.getActionAndChar()).thenReturn(new GUI.Input(GUI.ACTION.SELECT, 'J'));
@@ -79,7 +96,7 @@ public class StateTest {
         state.step(game,gui,1000);
 
         verify(gui,times(1)).getActionAndChar();
-        verify(controller,times(1)).step(game,GUI.ACTION.SELECT,'J',1000,10);
-        verify(viewer,times(1)).draw(gui);
+        verify(state.getController(),times(1)).step(game,GUI.ACTION.SELECT,'J',1000,10);
+        verify(state.getViewer(),times(1)).draw(gui);
     }
 }

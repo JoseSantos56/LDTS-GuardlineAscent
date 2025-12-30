@@ -27,10 +27,10 @@ public class Game {
         gui = new LanternaGUI(61, 34);
 
         menu = new Menu();
-        settings = new Settings();
+        settings = new Settings(menu);
 
         homeState = new HomeState(menu);
-        settingsState = new SettingsState(settings, menu);
+        settingsState = new SettingsState(settings);
 
         currentState = homeState;
     }
