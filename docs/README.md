@@ -142,6 +142,38 @@ The use of this pattern in the current design allow the following benefits:
 - User input is processed regularly without blocking game updates or rendering
 - Physics, movement, and timing are consistent and predictable across different execution environments
 
+### Map Construction
+#### Problem in Context:
+Creating the battlefield, which consists of a complex assembly of elements (soldiers, walls, obstacles, the player and 
+the gem), directly in a constructor would be inflexible and would mix the construction logic with the battlefield's 
+operational logic, violating the Single Responsibility Principle. We needed a way to construct complex battlefields 
+step-by-step in a clean, flexible manner that separates "what" to build from "how" to build it.
+
+#### The Pattern:
+We decided to implement the following pattern for this problem:
+- the Builder pattern, a creational design pattern that lets you construct complex objects step by step
+
+#### Implementation:
+The BattlefieldBuilder class encapsulates all battlefield construction logic. It reads the map file in its constructor, 
+storing the lines for processing. The builder identifies delimiter positions that divide the map into difficulty zones. 
+Private methods handle the creation of each element type and the public build() method orchestrates the entire 
+construction process, calling each creation method in sequence and assembling the complete battlefield.
+
+In [this](images/UML/manualSimplifiedUML.png) image you can visualize a high-level representation of these patterns.
+
+And the relevant classes can be found in the following files:
+- [SuperpowerSelectionController](../src/main/java/com/guardlineascent/controller/SuperpowerSelectionController.java)
+- [BattlefieldBuilder](../src/main/java/com/guardlineascent/model/Battlefield/BattlefieldBuilder.java)
+- [Battlefield](../src/main/java/com/guardlineascent/model/Battlefield/Battlefield.java)
+
+#### Consequences:
+The use of this pattern in the current design allow the following benefits:
+- The complex battlefield is built incrementally through clearly named methods, making the construction process easy to 
+understand and maintain
+- New element types can be added by creating new create*() methods without disrupting existing construction logic
+- File reading, parsing and object instantiation are separated from the Battlefield's operational logic, respecting the 
+Single Responsibility Principle
+
 
 ## Known-code smells
 
