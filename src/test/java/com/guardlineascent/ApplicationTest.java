@@ -1,8 +1,7 @@
-/*package com.guardlineascent;
+package com.guardlineascent;
 
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedConstruction;
-import org.mockito.MockedStatic;
 
 import java.awt.*;
 import java.io.IOException;
@@ -22,4 +21,3 @@ public class ApplicationTest {
         }
     }
 }
-*/
