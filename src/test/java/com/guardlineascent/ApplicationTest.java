@@ -2,7 +2,6 @@
 
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedConstruction;
-import org.mockito.MockedStatic;
 
 import java.awt.*;
 import java.io.IOException;

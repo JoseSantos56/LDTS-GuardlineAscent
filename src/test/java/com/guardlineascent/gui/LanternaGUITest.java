@@ -93,4 +93,4 @@ public class LanternaGUITest {
         verify(screen,times(1)).close();
     }
 }
- */
+*/

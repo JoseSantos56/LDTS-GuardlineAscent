@@ -1,4 +1,4 @@
-/*package com.guardlineascent;
+package com.guardlineascent;
 
 import com.guardlineascent.gui.GUI;
 import com.guardlineascent.state.State;
@@ -50,4 +50,3 @@ public class GameTest {
         verify(spyState, times(1)).step(eq(game), any(), anyLong());
     }
 }
-*/
