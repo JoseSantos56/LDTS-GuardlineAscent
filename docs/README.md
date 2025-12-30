@@ -313,7 +313,7 @@ whenever it decides to change it.
   <img src="images/screenshots/codeCoverage"/>
 </p>
 <p align="center">
-  <b><i>Fig 6. Code coverage screenshot</i></b>
+  <b><i>Fig 1. Code coverage screenshot</i></b>
 </p>
 
 ### Link to mutation testing report
