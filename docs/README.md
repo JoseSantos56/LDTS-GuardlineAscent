@@ -83,6 +83,38 @@ The use of these patterns in the current design allow the following benefits:
 
 ### GUI
 #### Problem in Context:
+Lanterna's input system returns KeyStroke objects that contain low-level keyboard information specific to the Lanterna 
+library. Our game logic shouldn't need to understand Lanterna-specific data structures since this would create tight 
+coupling and violate the Dependency Inversion Principle. Additionally, while powerful, it exposes a complex API with 
+many methods and classes that are not relevant to our game's needs.
+
+#### The Patterns:
+We decided to implement two patterns for this problem:
+- the Facade pattern, a structural design pattern that provides a simplified interface to a complex subsystem
+- the Adapter pattern, a structural design pattern that allows objects with incompatible interfaces to collaborate
+
+#### Implementation:
+We created a GUI interface that defines all the operations our game needs. The LanternaGUI class implements it and 
+internally uses Lanterna's Screen and TextGraphics classes. This way, the Game class depends only on the GUI interface, 
+not on the concrete Lanterna implementation. Moreover, the LanternaGUI class contains adapter methods getNextAction() 
+and getActionAndChar() which read KeyStroke objects from Lanterna and translate them into ACTION enums or Input records. 
+The translation logic is centralized in one place, and the rest of the game code works exclusively with our domain types.
+
+In [this](images/UML/manualSimplifiedUML.png) image you can visualize a high-level representation of these patterns.
+
+And the relevant classes can be found in the following files:
+- [Game](../src/main/java/com/guardlineascent/Game.java)
+- [GUI](../src/main/java/com/guardlineascent/gui/GUI.java)
+- [LanternaGUI](../src/main/java/com/guardlineascent/gui/LanternaGUI.java)
+
+#### Consequences:
+The use of these patterns in the current design allow the following benefits:
+- Testing, which would be difficult without an abstraction layer as it would require initializing the entire Lanterna 
+terminal system, was made much easier
+- The graphics library can be swapped by creating a new GUI implementation without changing game code
+
+### GUI
+#### Problem in Context:
 Aiming for a structured and unstable (easy to change) code, we tried to make it as general as possible. The lanterna library contains various functions that aren't useful to our program, Interface Segregation Principle violation, and lacks some other functions that our interface needs. Also, if using the raw library, our game (high level module) would be directly depending on a low level module. This is a violation of the Dependency Inversion Principle (DIP). A need to implement an interface that solves these problems was born.
 
 #### The Pattern:
