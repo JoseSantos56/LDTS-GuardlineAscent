@@ -258,6 +258,37 @@ codebase
 collection during gameplay
 - Debugging slightly more complex, requires instanceof checks
 
+### State Components Creation
+#### Problem in Context:
+Each game state needs to create its own specific controller and viewer. However, the base State class needs to 
+coordinate the execution flow using these components without knowing the concrete types. Hard-coding the creation of 
+specific controllers and viewers in each state would work but would be inflexible since the exact type of controller or 
+viewer might need to vary. We needed a way for the base class to use controllers and viewers without knowing their 
+concrete types, while allowing subclasses to specify which concrete types to instantiate.
+
+#### The Pattern:
+We decided to implement the following pattern for this problem:
+- the Factory Method pattern, a creational design pattern that provides an interface for creating objects in a 
+superclass but allows subclasses to alter the type of objects that will be created
+
+#### Implementation:
+The abstract State<T> class declares abstract factory methods createController() and createViewer(). Each concrete state 
+overrides these methods to instantiate and return its specific controller and viewer types. The base class uses these 
+factory methods during initialization but works with the components through their interfaces.
+
+In [this](images/UML/manualSimplifiedUML.png) image you can visualize a high-level representation of these patterns.
+
+And the relevant classes can be found in the following files:
+- [State](../src/main/java/com/guardlineascent/state/State.java)
+- [HomeState](../src/main/java/com/guardlineascent/state/HomeState.java)
+
+#### Consequences:
+The use of this pattern in the current design allow the following benefits:
+- All states follow the same pattern for component creation
+- New state types can introduce new controller/viewer types without modifying the base State class
+- Subclasses must implement the factory methods even if the implementation is straightforward, but it is a minor 
+inconvenience
+
 
 ## Known-code smells
 
