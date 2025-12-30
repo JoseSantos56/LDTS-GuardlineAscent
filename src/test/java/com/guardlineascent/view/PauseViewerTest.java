@@ -42,7 +42,7 @@ public class PauseViewerTest {
 
         pauseViewer.drawModel(gui);
 
-        verify(gui,times(1)).drawFill(backColor);//
+        verify(gui,times(1)).drawFill(backColor);
         verify(gui,times(1)).drawCenteredText("PAUSE PAGE", stringColor, backColor, 10);
         verify(gui,times(1)).drawCenteredText(test,highLightColor,backColor,17);
     }
