@@ -214,6 +214,50 @@ without modifying the ShieldDecorator code
 - Additional classes for the event system needed
 - Slightly more complex initialization in the battlefield class
 
+### Boosting Attributes
+#### Problem in Context:
+The game features multiple playable characters, each with a unique superpower that modifies their abilities. Enemies 
+also become progressively stronger as they appear in higher zones of the map, with their attributes being boosted to 
+increase difficulty. Creating separate classes for every possible combination would lead to a class explosion. 
+Therefore, we needed a flexible way to dynamically add abilities to players and boost enemy attributes without modifying 
+base classes or creating dozens of specialized subclasses.
+
+#### The Pattern:
+We decided to implement the following pattern for this problem:
+- the Decorator pattern, a structural design pattern that lets you attach new behaviors to objects by placing them 
+inside wrapper objects that contain these behaviors
+
+#### Implementation:
+We created abstract decorator classes that implement the same interfaces as the base entities. Each decorator maintains 
+a reference to a wrapped object and delegates most method calls directly to it. Concrete decorators override specific 
+methods to modify behavior. For instance, WeaponBoostDecorator doubles the damage and halves the cooldown, while 
+KnightBoostDecorator doubles damage, halves cooldown, and halves movement delay. Multiple decorators can wrap the same 
+object (nesting), which looks like this: new KnightBoostDecorator(new KnightBoostDecorator(new BasicKnight(x, y))).
+
+In [this](images/UML/manualSimplifiedUML.png) image you can visualize a high-level representation of these patterns.
+
+And the relevant classes can be found in the following files:
+- [Player](../src/main/java/com/guardlineascent/model/Battlefield/Player/Player.java)
+- [PlayerDecorator](../src/main/java/com/guardlineascent/model/Battlefield/Player/PlayerDecorator.java)
+- [WeaponBoostDecorator](../src/main/java/com/guardlineascent/model/Battlefield/Player/WeaponBoostDecorator.java)
+- [SpeedBoostDecorator](../src/main/java/com/guardlineascent/model/Battlefield/Player/SpeedBoostDecorator.java)
+- [ShieldDecorator](../src/main/java/com/guardlineascent/model/Battlefield/Player/ShieldDecorator.java)
+- [Knight](../src/main/java/com/guardlineascent/model/Battlefield/Knight/Knight.java)
+- [KnightDecorator](../src/main/java/com/guardlineascent/model/Battlefield/Knight/KnightDecorator.java)
+- [KnightBoostDecorator](../src/main/java/com/guardlineascent/model/Battlefield/Knight/KnightBoostDecorator.java)
+- [Shooter](../src/main/java/com/guardlineascent/model/Battlefield/Shooter/Shooter.java)
+- [ShooterDecorator](../src/main/java/com/guardlineascent/model/Battlefield/Shooter/ShooterDecorator.java)
+- [ShooterBoostDecorator](../src/main/java/com/guardlineascent/model/Battlefield/Shooter/ShooterBoostDecorator.java)
+
+#### Consequences:
+The use of this pattern in the current design allow the following benefits:
+- New superpowers or boost types can be added by creating new decorator classes without touching existing code
+- Decorated objects implement the same interface as base objects, so they can be used interchangeably throughout the 
+codebase
+- Character abilities are determined at object creation time, allowing for potential future features like power-up 
+collection during gameplay
+- Debugging slightly more complex, requires instanceof checks
+
 
 ## Known-code smells
 
