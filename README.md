@@ -14,7 +14,21 @@ For the details of our implementation, design and testing click [here](docs/READ
 
 ## Visualization
 
-The following screenshots and gifs illustrate the general look of our game, as well as the divergent functionalities:
+The following images and gifs illustrate the general look of our game, as well as the divergent functionalities.
+
+### UML Class Diagram
+
+An automatically generated full UML is accessible [here](docs/images/UML/automaticFullUML.png).
+
+<p align="center" justify="center">
+  <img src="docs/images/UML/manualSimplifiedUML.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 1. Simplified UML showcasing used Design Patterns </i></b>
+</p>
+<br>
+<br />
+
 ### Game preview
 
 <p align="center" justify="center">
@@ -32,7 +46,7 @@ The following screenshots and gifs illustrate the general look of our game, as w
   <img src="docs/images/screenshots/mainMenu.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 1. Main Menu </i></b>
+  <b><i>Fig 2. Main Menu </i></b>
 </p>  
 
 <br>
@@ -42,7 +56,7 @@ The following screenshots and gifs illustrate the general look of our game, as w
   <img src="docs/images/screenshots/settingsPage.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 2. Settings Page </i></b>  
+  <b><i>Fig 3. Settings Page </i></b>  
 </p>  
 
 <br>
@@ -52,7 +66,7 @@ The following screenshots and gifs illustrate the general look of our game, as w
   <img src="docs/images/screenshots/colorSelectionPage.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 3. Color Selection Page </i></b>
+  <b><i>Fig 4. Color Selection Page </i></b>
 </p>  
 
 <br>
@@ -62,7 +76,7 @@ The following screenshots and gifs illustrate the general look of our game, as w
   <img src="docs/images/screenshots/controlsPage.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 4. Controls Page </i></b>
+  <b><i>Fig 5. Controls Page </i></b>
 </p>
 
 <br>
@@ -72,7 +86,7 @@ The following screenshots and gifs illustrate the general look of our game, as w
   <img src="docs/images/screenshots/superpowerSelectionPage.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 5. Superpower Selection Page </i></b>
+  <b><i>Fig 6. Superpower Selection Page </i></b>
 </p>
 
 <br>
@@ -82,7 +96,7 @@ The following screenshots and gifs illustrate the general look of our game, as w
   <img src="docs/images/screenshots/battlefieldBottom.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 6. Battlefield Bottom </i></b>
+  <b><i>Fig 7. Battlefield Bottom </i></b>
 </p>
 
 <br>
@@ -92,7 +106,7 @@ The following screenshots and gifs illustrate the general look of our game, as w
   <img src="docs/images/screenshots/battlefieldTop.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 7. Battlefield Top </i></b>
+  <b><i>Fig 8. Battlefield Top </i></b>
 </p>
 
 <br>
@@ -102,7 +116,7 @@ The following screenshots and gifs illustrate the general look of our game, as w
   <img src="docs/images/screenshots/pausePage.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 8. Pause Page </i></b>
+  <b><i>Fig 9. Pause Page </i></b>
 </p>
 
 <br>
@@ -114,7 +128,7 @@ The following screenshots and gifs illustrate the general look of our game, as w
   <img src="docs/images/screenshots/firstLevel.png" width="500"/>
 </p>
 <p align="center">
-  <b><i>Fig 9. First Level </i></b>
+  <b><i>Fig 10. First Level </i></b>
 </p>
 
 <br>
@@ -124,7 +138,7 @@ The following screenshots and gifs illustrate the general look of our game, as w
   <img src="docs/images/screenshots/secondLevel.png" width="500"/>
 </p>
 <p align="center">
-  <b><i>Fig 10. Second Level </i></b>
+  <b><i>Fig 11. Second Level </i></b>
 </p>
 
 <br>
@@ -134,7 +148,7 @@ The following screenshots and gifs illustrate the general look of our game, as w
   <img src="docs/images/screenshots/thirdLevel.png" width="500"/>
 </p>
 <p align="center">
-  <b><i>Fig 11. Third Level </i></b>
+  <b><i>Fig 12. Third Level </i></b>
 </p>
 
 
@@ -166,7 +180,7 @@ The following screenshots and gifs illustrate the general look of our game, as w
   <img src="docs/images/screenshots/youWon.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 12. Won message </i></b>
+  <b><i>Fig 13. Won message </i></b>
 </p>
 
 <br>
@@ -176,5 +190,5 @@ The following screenshots and gifs illustrate the general look of our game, as w
   <img src="docs/images/screenshots/gameOver.png"/>
 </p>
 <p align="center">
-  <b><i>Fig 13. Lost message </i></b>
+  <b><i>Fig 14. Lost message </i></b>
 </p>

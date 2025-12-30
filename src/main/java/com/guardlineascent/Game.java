@@ -13,24 +13,19 @@ import java.io.IOException;
 import java.net.URISyntaxException;
 
 public class Game {
+    private State currentState;
     private final GUI gui;
-    private final Settings settings;
-    private final Menu menu;
 
     // storing of persistent states (personalizable)
     private final HomeState homeState;
     private final SettingsState settingsState;
 
-    private State currentState;
-
     public Game() throws IOException, FontFormatException, URISyntaxException {
         gui = new LanternaGUI(61, 34);
 
-        menu = new Menu();
-        settings = new Settings(menu);
-
+        Menu menu = new Menu();
         homeState = new HomeState(menu);
-        settingsState = new SettingsState(settings);
+        settingsState = new SettingsState(new Settings(menu));
 
         currentState = homeState;
     }
