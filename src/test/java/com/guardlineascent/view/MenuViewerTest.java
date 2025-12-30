@@ -52,7 +52,7 @@ public class MenuViewerTest {
     void drawModelElse(){
         String backColor = "#FFFFFF";
         String stringColor = "#000000";
-        
+
         String test = "Test";
         List<String> options = Arrays.asList(test);
 
